@@ -31,7 +31,7 @@ All code comes from the Lecture 11 notebooks and slides and the Lab 11 notebooks
    - `images/sheep.jpg` - from https://commons.wikimedia.org/wiki/File:Sheep_eating_grass_edit02.jpg
 
    (Open the page, click the picture or "Original file", then right-click → Save image as.) If you use other pictures, update the links in Step 2 and the sentences in Step 3 of the notebook.
-4. Open the notebook in Colab, **Runtime → Change runtime type → CPU** is enough, then **Runtime → Run all**. The Drive cell asks for permission to mount Drive. Problem 2 downloads the CLIP model (about 600 MB) the first time.
+4. Open the notebook in Colab, **Runtime → Change runtime type → CPU** is enough, then **Runtime → Run all**. The first cell after the install mounts Google Drive (Colab asks for permission) and moves into the HW11 folder. In Problem 2 it also creates the `images` folder if it is not there yet. Problem 2 downloads the CLIP model (about 600 MB) the first time.
 5. **File → Download → Download .ipynb**.
 
 ## Problems 4 and 5 - how to run them (my Windows PC, Anaconda + Ollama)

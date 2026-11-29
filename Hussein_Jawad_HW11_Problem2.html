@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1389fd42">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9153ec6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7808,6 +7808,7 @@ a.anchor-link {
 <p><strong>Where the code comes from:</strong> <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The one-line NumPy check of the cosine formula is my own. The Colab / Drive set-up is from my Assignment 10 notebooks.</p>
 <p>Contents:</p>
 <ul>
+<li>Approach</li>
 <li>Step 1 - Set up</li>
 <li>Step 2 - The two images</li>
 <li>Step 3 - Two sentences for each image</li>
@@ -7821,17 +7822,24 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4bd94370">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69c85bfb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Approach">Approach<a class="anchor-link" href="#Approach">¶</a></h2><ol>
+<li><strong>Two pictures.</strong> Save a cat photo and a sheep photo from Wikimedia Commons in the <code>images</code> folder of my HW11 folder in Google Drive, and open them with <code>Image.open()</code>.</li>
+<li><strong>Two descriptions.</strong> Write two short sentences about each picture. Each description is one text, so there are two image vectors and two text vectors, and 2 x 2 = 4 pairs.</li>
+<li><strong>Embeddings in one space.</strong> Encode the pictures and the descriptions with CLIP (<code>openai/clip-vit-base-patch32</code>), using the code from the lecture slide. CLIP's image encoder and text encoder were trained together, so a picture and a sentence about the same thing get vectors that point in a similar direction.</li>
+<li><strong>Four cosine similarities.</strong> <code>model.similarity(image_emb, text_emb)</code> gives a 2 x 2 table of cosine similarities, as on the slide. I check one value with the cosine formula in NumPy.</li>
+<li><strong>Answer the question.</strong> Compare the matching pairs (cat-cat, sheep-sheep) with the mixed pairs (cat-sheep, sheep-cat), from the image side and from the sentence side.</li>
+</ol>
 <h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p><code>sentence-transformers</code> loads CLIP from Hugging Face (the lecture uses this library for CLIP). No API key is needed: the model (about 600 MB) is downloaded once and runs on the Colab machine. A CPU runtime is enough for two images.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=62d64459">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fd99c806">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7847,17 +7855,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb09cb9c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eaff8ee7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>I run this notebook in Google Colab. The notebook and the <code>images</code> folder are in my Google Drive folder <code>MyDrive/CSCI-E-89-1-Deep-Learning/HW11</code>. Colab starts in <code>/content</code>, so I mount Drive and change into that folder first. If the notebook runs on my own computer instead, the Drive part is skipped.</p>
+<p>I run this notebook in Google Colab. The notebook and the <code>images</code> folder are in my Google Drive folder <code>MyDrive/CSCI-E-89-1-Deep-Learning/HW11</code>. Colab starts in its own folder <code>/content</code>, so first I connect (mount) my Google Drive and then move into that folder. Colab asks for permission the first time.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a0617e4a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=35d3b144">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,26 +7873,22 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>   <span class="c1"># file and folder functions</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
+<span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>    <span class="c1"># asks for permission, then shows my Drive at /content/drive/MyDrive</span>
 
-<span class="n">PROJECT_DIR</span> <span class="o">=</span> <span class="s2">"/content/drive/MyDrive/CSCI-E-89-1-Deep-Learning/HW11"</span>   <span class="c1"># Drive folder with this notebook and the images folder</span>
-
-<span class="k">try</span><span class="p">:</span>   <span class="c1"># works only in Colab</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># this import only works inside Colab</span>
-    <span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>    <span class="c1"># connect my Google Drive to the Colab machine</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">PROJECT_DIR</span><span class="p">)</span>            <span class="c1"># work inside the project folder so images/ is found</span>
-<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>   <span class="c1"># not in Colab</span>
-    <span class="k">pass</span>                             <span class="c1"># not in Colab: stay in the current folder</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Working folder:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>               <span class="c1"># show the folder we are working in</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"images found  :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"images"</span><span class="p">))</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"no images folder"</span><span class="p">)</span>   <span class="c1"># the two pictures</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>                                                                <span class="c1"># file and folder functions</span>
+<span class="n">PROJECT_DIR</span> <span class="o">=</span> <span class="s2">"/content/drive/MyDrive/CSCI-E-89-1-Deep-Learning/HW11"</span>    <span class="c1"># my HW11 folder in Google Drive</span>
+<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">PROJECT_DIR</span><span class="p">)</span>                                                    <span class="c1"># work inside it so images/ is found</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Working folder:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>                                    <span class="c1"># check that we are in the right folder</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                                    <span class="c1"># create the images folder if it is not there yet</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"images folder :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)))</span>                    <span class="c1"># should list cat.jpg and sheep.jpg</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5b63b9a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fee783da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7899,7 +7903,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3036578f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bf4a7dee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7911,7 +7915,7 @@ a.anchor-link {
 
 <span class="n">IMAGE_FILES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"images/cat.jpg"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"images/sheep.jpg"</span><span class="p">}</span>   <span class="c1"># animal -&gt; picture file</span>
 <span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">IMAGE_FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># stop with a clear message if a picture is missing</span>
-    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> not found - save the </span><span class="si">{</span><span class="n">animal</span><span class="si">}</span><span class="s2"> picture there first"</span>
+    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> not found - save the </span><span class="si">{</span><span class="n">animal</span><span class="si">}</span><span class="s2"> picture there first"</span>   <span class="c1"># stop if missing</span>
 
 <span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">IMAGE_FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># show each picture</span>
     <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>                                    <span class="c1"># open the picture</span>
@@ -7925,7 +7929,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c60b4b8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0dee924">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7935,7 +7939,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a87198b2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3711a112">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7944,18 +7948,18 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">SENTENCES</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># animal -&gt; the two short sentences about its picture</span>
-    <span class="s2">"cat"</span><span class="p">:</span>   <span class="s2">"A cat is outside in the white snow. It has thick fur, pointed ears and long whiskers."</span><span class="p">,</span>
-    <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"A sheep is eating green grass in a field. Its body is covered with thick wool."</span><span class="p">,</span>
+    <span class="s2">"cat"</span><span class="p">:</span>   <span class="s2">"A cat is outside in the white snow. It has thick fur, pointed ears and long whiskers."</span><span class="p">,</span>   <span class="c1"># cat picture</span>
+    <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"A sheep is eating green grass in a field. Its body is covered with thick wool."</span><span class="p">,</span>            <span class="c1"># sheep picture</span>
 <span class="p">}</span>
 <span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">SENTENCES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># show them</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>        <span class="c1"># animal and its description</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ac96686">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4000032f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7966,7 +7970,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7a27c403">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4eec6422">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7993,7 +7997,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7be5e4c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a43e3076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8005,7 +8009,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2d0bfa87">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1b208ead">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8016,10 +8020,10 @@ a.anchor-link {
 <div class="highlight hl-python"><pre><span></span><span class="c1">#Compute cosine similarities (lecture slide)</span>
 <span class="n">similarity_scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">image_emb</span><span class="p">,</span> <span class="n">text_emb</span><span class="p">)</span>   <span class="c1"># 2 x 2: rows = images, columns = sentences</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">)</span>                                     <span class="c1"># printed the same way as on the slide</span>
-<span class="nb">print</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">image_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>          <span class="c1"># the four values with labels</span>
-    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">text_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> image vs </span><span class="si">{</span><span class="n">text_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> sentences: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>                                             <span class="c1"># empty line</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">image_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>          <span class="c1"># row i = picture i</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">text_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>       <span class="c1"># column j = description j</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> image vs </span><span class="si">{</span><span class="n">text_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> sentences: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># one value with its label</span>
 
 <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">image_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">text_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                         <span class="c1"># cat image and cat sentences</span>
 <span class="n">check</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>           <span class="c1"># the formula above</span>
@@ -8030,7 +8034,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb3a1c9a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33691f12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8040,7 +8044,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=431f1a01">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=97e3d5d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8050,19 +8054,19 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">similarity_scores</span>   <span class="c1"># S[image][sentence]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"cat image   closer to cat sentences than to sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image closer to sheep sentences than to cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"cat sentences   closer to cat image than to sheep image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep sentences closer to sheep image than to cat image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"both matching pairs higher than both mixed pairs          :"</span><span class="p">,</span>
-      <span class="nb">bool</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])))</span>   <span class="c1"># the strictest version of the question</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat image   closer to cat sentences than to sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># row 0: cat image</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image closer to sheep sentences than to cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># row 1: sheep image</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat sentences   closer to cat image than to sheep image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># column 0: cat sentences</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep sentences closer to sheep image than to cat image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># column 1: sheep sentences</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"both matching pairs higher than both mixed pairs          :"</span><span class="p">,</span>                            <span class="c1"># the strictest version:</span>
+      <span class="nb">bool</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])))</span>   <span class="c1"># lowest matching value &gt; highest mixed value</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f8d7acd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=854023d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8073,7 +8077,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31245466">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff83051c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
