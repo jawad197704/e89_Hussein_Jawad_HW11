@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73f4ec9d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50b5ed32">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7811,7 +7811,7 @@ a.anchor-link {
 </ol>
 <p>Comparing the two shows whether the explanation the model gives matches the way it actually worked.</p>
 <p>This notebook is self-contained: Steps 1-2 rebuild the same retriever as in Problem 4 (same PDFs, same chunks, same k = 4), so the questions get the same context.</p>
-<p><strong>Where the code comes from:</strong></p>
+<p><strong>Where the code comes from:</strong> first the lecture and its notebooks, then the Lab 11 notebooks for what the lecture doesn't cover, then simple code of my own. Every code cell starts with a <code># Source:</code> line.</p>
 <table>
 <thead>
 <tr>
@@ -7822,15 +7822,19 @@ a.anchor-link {
 <tbody>
 <tr>
 <td>install lines, model names and check, imports, <code>process_pdf</code> (as <code>process_folder</code>)</td>
-<td><code>Lab11_RAG_with_Ollama.ipynb</code> (Problem 4)</td>
+<td><code>Lecture11_RAG_with_Ollama.ipynb</code>, model names from <code>Lab11_RAG_with_Ollama.ipynb</code> (as in Problem 4)</td>
 </tr>
 <tr>
 <td><code>ollama.chat(..., think=True)</code>, <code>response["message"]["thinking"]</code>, printing the first 800 characters of the chain of thought</td>
-<td><code>Lab11_RAG_with_Ollama.ipynb</code>, Part 1, Step 3</td>
+<td><code>Lecture11_RAG_with_Ollama.ipynb</code>, Part 1, Step 3</td>
 </tr>
 <tr>
 <td><code>format_context</code>, <code>GROUNDING_INSTRUCTIONS</code> (extended here), returning the answer with its sources</td>
 <td><code>Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb</code></td>
+</tr>
+<tr>
+<td>GPU check, Colab / Google Drive set-up, starting the Ollama server in the background, the questions, loops and result tables</td>
+<td>my own simple code</td>
 </tr>
 </tbody>
 </table>
@@ -7849,7 +7853,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1b65001">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d7da68d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7867,7 +7871,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a1dc359c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b8d9da13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7875,7 +7879,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Name and memory of the GPU (fails if the runtime has no GPU: then change the runtime type)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
+<span class="c1"># Name and memory of the GPU (fails if the runtime has no GPU: then change the runtime type)</span>
 <span class="err">!</span><span class="n">nvidia</span><span class="o">-</span><span class="n">smi</span> <span class="o">--</span><span class="n">query</span><span class="o">-</span><span class="n">gpu</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="n">memory</span><span class="o">.</span><span class="n">total</span> <span class="o">--</span><span class="nb">format</span><span class="o">=</span><span class="n">csv</span>
 </pre></div>
 </div>
@@ -7883,7 +7888,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96cb9bbd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0103463b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7893,7 +7898,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1410e9df">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=80d25e13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7901,7 +7906,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># The lab's install lines (Part 1 + Part 2), plus langchain-classic, which the lab's PyMuPDFLoader import needs</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture), pip install lines (without gradio, + langchain-classic for its import)</span>
+<span class="c1"># The lab's install lines (Part 1 + Part 2), plus langchain-classic, which the lab's PyMuPDFLoader import needs</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">ollama</span>
 <span class="c1"># LangChain, its PDF loader, splitter, Ollama and Chroma packages, Chroma itself and PyMuPDF (the lab's list without gradio)</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="n">langchain</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">pymupdf</span>
@@ -7911,7 +7917,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36e92832">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd9fa47c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7921,7 +7927,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a2007ca1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bac46b5d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7929,7 +7935,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code (Colab / Google Drive set-up, as in Assignment 10)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
 <span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>    <span class="c1"># asks for permission, then shows my Drive at /content/drive/MyDrive</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>                                                                <span class="c1"># file and folder functions</span>
@@ -7943,7 +7950,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f776261">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c8503db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7958,7 +7965,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f4acb13b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=765d48f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7966,7 +7973,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Tools the Ollama installer needs: zstd (unpacks the download) and pciutils (finds the GPU)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture), Part 1 Linux install command (+ zstd and pciutils, which the installer needs)</span>
+<span class="c1"># Tools the Ollama installer needs: zstd (unpacks the download) and pciutils (finds the GPU)</span>
 <span class="err">!</span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="o">-</span><span class="n">qq</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">zstd</span> <span class="n">pciutils</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">null</span>
 <span class="c1"># The lab's Linux install command</span>
 <span class="err">!</span><span class="n">curl</span> <span class="o">-</span><span class="n">fsSL</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">ollama</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">install</span><span class="o">.</span><span class="n">sh</span> <span class="o">|</span> <span class="n">bash</span>
@@ -7977,7 +7985,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2ef6c48">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13680303">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7985,7 +7993,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>   <span class="c1"># start programs, wait, and make web requests</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lab11_RAG_LangGraph_Ollama notebooks (lab) (ollama serve, check /api/tags) + my own simple code to run it in the background</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>   <span class="c1"># start programs, wait, and make web requests</span>
 
 <span class="n">server</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">([</span><span class="s2">"ollama"</span><span class="p">,</span> <span class="s2">"serve"</span><span class="p">],</span>                       <span class="c1"># start the Ollama server in the background</span>
                           <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s2">"/content/ollama.log"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span>   <span class="c1"># its messages go to a log file</span>
@@ -8005,7 +8014,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18f0bbb4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e7ad6923">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8013,7 +8022,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Download the chat model (about 5.2 GB); only the last progress line is shown</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture), Part 1 (ollama pull, ollama list)</span>
+<span class="c1"># Download the chat model (about 5.2 GB); only the last progress line is shown</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="n">pull</span> <span class="n">deepseek</span><span class="o">-</span><span class="n">r1</span><span class="p">:</span><span class="mi">8</span><span class="n">b</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> <span class="o">|</span> <span class="n">tail</span> <span class="o">-</span><span class="mi">1</span>
 <span class="c1"># Download the embedding model (about 274 MB)</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="n">pull</span> <span class="n">nomic</span><span class="o">-</span><span class="n">embed</span><span class="o">-</span><span class="n">text</span><span class="p">:</span><span class="n">latest</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> <span class="o">|</span> <span class="n">tail</span> <span class="o">-</span><span class="mi">1</span>
@@ -8024,7 +8034,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14b619b8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=debe09f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8032,7 +8042,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions (Lab11_RAG_with_Ollama, Part 1)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture), with the model names from Lab11_RAG_with_Ollama.ipynb (lab)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions (Lab11_RAG_with_Ollama, Part 1)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>            <span class="c1"># talks to the Ollama server started above (localhost:11434)</span>
 
 <span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1:8b"</span>       <span class="c1"># reasoning model (":latest" is the 8B version here)</span>
@@ -8049,7 +8060,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ba27c789">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e79f1585">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8057,7 +8068,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page (lab, Part 2 imports)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page (lab, Part 2 imports)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>   <span class="c1"># Documents -&gt; chunks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>                      <span class="c1"># the vector database</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_ollama.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaEmbeddings</span>              <span class="c1"># embeddings from the local Ollama server</span>
@@ -8067,7 +8079,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8e7059b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe7e35f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8077,7 +8089,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=116d2d38">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=06cf00d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8085,7 +8097,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>   <span class="c1"># file paths that work on Windows, Mac and Linux</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb (lab), optional PDF block (glob over a folder)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>   <span class="c1"># file paths that work on Windows, Mac and Linux</span>
 
 <span class="n">PDF_FILES</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># every PDF in the subfolders of data/ (glob as in the Qwen lab)</span>
 <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">PDF_FILES</span><span class="p">:</span>                              <span class="c1"># show what was found</span>
@@ -8096,7 +8109,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14b715a2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2091c3ac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8104,7 +8117,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random collection names (Lab 11 LangGraph notebooks)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_Ollama.ipynb (lecture) (process_pdf, changed for a folder) + Lab11_RAG_LangGraph_Ollama notebooks (lab) (uuid collection)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random collection names (Lab 11 LangGraph notebooks)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">process_folder</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>   <span class="c1"># the lab's process_pdf, for a whole folder</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># changed: load every PDF in the subfolders</span>
@@ -8129,7 +8143,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fba0c961">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=192ce6da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8137,7 +8151,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code; _collection.count() as in the Lab 11 notebooks</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Chunks in the vector store:"</span><span class="p">,</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">_collection</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>   <span class="c1"># as in the Lab 11 notebooks</span>
 </pre></div>
 </div>
@@ -8145,7 +8160,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0024296c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85a135fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8155,7 +8170,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=16acec8f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2ff4aad0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8163,17 +8178,35 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab: label every chunk with its source and chunk number</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb (lab)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab: label every chunk with its source and chunk number</span>
     <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>    <span class="c1"># chunks separated by an empty line</span>
         <span class="sa">f</span><span class="s2">"[Source: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="si">}</span><span class="s2">; chunk: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'chunk_id'</span><span class="p">,</span><span class="w"> </span><span class="s1">'?'</span><span class="p">)</span><span class="si">}</span><span class="s2">]</span><span class="se">\n</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># label + text</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span>        <span class="c1"># one entry per retrieved chunk</span>
     <span class="p">)</span>
-
-<span class="c1"># Qwen LangChain lab's prompt; {context} and {question} are filled in by .format()</span>
-<span class="n">GROUNDING_INSTRUCTIONS</span> <span class="o">=</span> <span class="s2">"""Answer using ONLY the context below. Cite each factual claim with the</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=47119ebf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb (lab) (GROUNDING_INSTRUCTIONS) + one paragraph of my own</span>
+<span class="c1"># Problem 4's prompt (the Qwen lab's GROUNDING_INSTRUCTIONS) + one new paragraph asking for the reasoning</span>
+<span class="n">REASONING_INSTRUCTIONS</span> <span class="o">=</span> <span class="s2">"""Answer using ONLY the context below. Cite each factual claim with the</span>
 <span class="s2">source filename in square brackets, e.g. [file_name.pdf]. If the context does not</span>
 <span class="s2">provide the requested answer, say exactly: I don't know based on the provided documents.</span>
 <span class="s2">Do not invent sources or facts.</span>
+
+<span class="s2">After the answer, add a section that starts with "Reasoning:" and explain step by step</span>
+<span class="s2">how you reached the answer: which passages you used, what they say, and how they lead</span>
+<span class="s2">to the answer.</span>
 
 <span class="s2">Context:</span>
 <span class="si">{context}</span>
@@ -8185,29 +8218,8 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4a8d8774">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">REASONING_INSTRUCTIONS</span> <span class="o">=</span> <span class="n">GROUNDING_INSTRUCTIONS</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>   <span class="c1"># Problem 4's prompt + one paragraph before the context</span>
-    <span class="s2">"Do not invent sources or facts.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>                                                         <span class="c1"># find this line...</span>
-    <span class="s2">"Do not invent sources or facts.</span><span class="se">\n\n</span><span class="s2">"</span>                                                       <span class="c1"># ...and replace it with itself</span>
-    <span class="s2">"After the answer, add a section that starts with </span><span class="se">\"</span><span class="s2">Reasoning:</span><span class="se">\"</span><span class="s2"> and explain step by step</span><span class="se">\n</span><span class="s2">"</span>   <span class="c1"># + the new paragraph</span>
-    <span class="s2">"how you reached the answer: which passages you used, what they say, and how they lead</span><span class="se">\n</span><span class="s2">"</span>   <span class="c1"># (continued)</span>
-    <span class="s2">"to the answer.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>                                                                         <span class="c1"># (end of the paragraph)</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">REASONING_INSTRUCTIONS</span><span class="p">)</span>   <span class="c1"># the whole prompt, with the placeholders still in it</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6798ca45">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5075ebe6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8217,7 +8229,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=352e17c0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=73f79fac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8225,7 +8237,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># the Qwen lab's ask_with_sources, with think=True from the Ollama lab</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb (lab) (ask_with_sources) + Lecture11_RAG_with_Ollama.ipynb (lecture) (think=True, Part 1)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># the Qwen lab's ask_with_sources, with think=True from the Ollama lab</span>
     <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                                                         <span class="c1"># the 4 most similar chunks</span>
     <span class="n">prompt</span> <span class="o">=</span> <span class="n">REASONING_INSTRUCTIONS</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">),</span> <span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>   <span class="c1"># fill in the extended prompt</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">}],</span> <span class="n">think</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># think=True: thinking comes back separately</span>
@@ -8242,7 +8255,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80a67a4c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67a61b67">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8252,7 +8265,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ae7537c4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c5c318f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8260,7 +8273,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">QUESTIONS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (subject, question, file that contains the answer)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
+<span class="n">QUESTIONS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (subject, question, file that contains the answer)</span>
     <span class="p">(</span><span class="s2">"politics"</span><span class="p">,</span> <span class="s2">"How many votes does Congress need to override a presidential veto?"</span><span class="p">,</span>          <span class="c1"># politics question</span>
      <span class="s2">"politics_us_congress.pdf"</span><span class="p">),</span>                                                               <span class="c1"># its expected file</span>
     <span class="p">(</span><span class="s2">"sport"</span><span class="p">,</span>    <span class="s2">"Why is the official marathon distance 42.195 kilometres?"</span><span class="p">,</span>                    <span class="c1"># sport question</span>
@@ -8275,7 +8289,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0827bac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1fb36913">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8283,7 +8297,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">replies</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_reasoning returned</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
+<span class="n">replies</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_reasoning returned</span>
 <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># four model calls</span>
     <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>   <span class="c1"># one model call</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] done"</span><span class="p">)</span>                        <span class="c1"># progress, since each call takes a while</span>
@@ -8293,7 +8308,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f13d236e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba33e6c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8303,7 +8318,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3f3bfaab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=28466232">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8311,7 +8326,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>                  <span class="c1"># the four subjects</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code (loop); first 800 characters of the thinking as in Lecture11_RAG_with_Ollama.ipynb (lecture), Part 1</span>
+<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>                  <span class="c1"># the four subjects</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>                                         <span class="c1"># what ask_with_reasoning returned</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>                                             <span class="c1"># separator line</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                             <span class="c1"># subject and question</span>
@@ -8326,7 +8342,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ad1e71e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a925b79d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8337,7 +8353,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17d66a6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a295e87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
