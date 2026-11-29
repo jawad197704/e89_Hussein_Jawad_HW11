@@ -2,8 +2,6 @@
 
 **Name:** Hussein Jawad
 
-All code comes from the Lecture 11 notebooks and slides and the Lab 11 notebooks wherever they have it; each notebook starts with a "Where the code comes from" table.
-
 ## Files
 
 | File | Problem |
