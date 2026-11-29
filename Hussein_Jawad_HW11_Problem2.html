@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38f82b5f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5f4933d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7805,7 +7805,7 @@ a.anchor-link {
 <h1 id="Assignment-11---Problem-2">Assignment 11 - Problem 2<a class="anchor-link" href="#Assignment-11---Problem-2">¶</a></h1><h2 id="Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">Image and sentence embeddings with CLIP: a cat and a sheep<a class="anchor-link" href="#Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: find two images on the Internet, one with a cat and one with a sheep, write two short sentences describing each image, generate embeddings for the images and for the sentences, and compute the cosine similarities between the image embeddings and the sentence embeddings (four values). Then answer: is each image more similar to the sentences about its own animal than to the sentences about the other animal?</p>
 <p>To put images and text in the <strong>same</strong> vector space I use OpenAI's CLIP model, exactly as in the lecture slides "Use CLIP for Image Embeddings" and "Generating Embeddings from Images". CLIP has an image encoder and a text encoder that were trained together, so an image and a sentence that describe the same thing get vectors that point in a similar direction. OpenAI's <code>text-embedding-3-small</code> model from Problem 3 can't be used here because it only embeds text.</p>
-<p><strong>Where the code comes from:</strong> every code cell starts with a <code># Source:</code> line. <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The Colab / Drive set-up and the comparisons in Step 6 are simple code of my own.</p>
+<p><strong>Where the code comes from:</strong> <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The Colab / Drive set-up and the comparisons in Step 6 are simple code of my own.</p>
 <p>Contents:</p>
 <ul>
 <li>Approach</li>
@@ -7822,7 +7822,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a26baf25">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87bf868e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7839,7 +7839,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=53958e1f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5a21fc84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7847,8 +7847,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture 11 slide 46, 'Generating Embeddings from Images' (lecture), the libraries it uses</span>
-<span class="c1"># sentence-transformers runs the CLIP model; Pillow opens the images (both used on the lecture slide)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># sentence-transformers runs the CLIP model; Pillow opens the images (both used on the lecture slide)</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">sentence</span><span class="o">-</span><span class="n">transformers</span> <span class="n">pillow</span>
 </pre></div>
 </div>
@@ -7856,7 +7855,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45a9b951">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dcf41ec1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7866,7 +7865,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=aee949e2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=230d9dc5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7874,8 +7873,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code (Colab / Google Drive set-up, as in Assignment 10)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
 <span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>    <span class="c1"># asks for permission, then shows my Drive at /content/drive/MyDrive</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>                                                                <span class="c1"># file and folder functions</span>
@@ -7889,7 +7887,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3d2175b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d72a5b06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7902,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=308b6a10">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b3d6c940">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7912,8 +7910,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture 11 slide 46, 'Generating Embeddings from Images' (lecture) (Image.open) + my own simple code to show the pictures</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>   <span class="c1"># opens images (same import as on the lecture slide)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>   <span class="c1"># opens images (same import as on the lecture slide)</span>
 
 <span class="n">IMAGE_FILES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"images/cat.jpg"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"images/sheep.jpg"</span><span class="p">}</span>   <span class="c1"># animal -&gt; picture file</span>
 
@@ -7929,7 +7926,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6493429d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3857683">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7939,7 +7936,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=10f3257c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5a60cefb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7947,8 +7944,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
-<span class="n">SENTENCES</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># animal -&gt; the two short sentences about its picture</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">SENTENCES</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># animal -&gt; the two short sentences about its picture</span>
     <span class="s2">"cat"</span><span class="p">:</span>   <span class="s2">"A cat is outside in the white snow. It has thick fur, pointed ears and long whiskers."</span><span class="p">,</span>   <span class="c1"># cat picture</span>
     <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"A sheep is eating green grass in a field. Its body is covered with thick wool."</span><span class="p">,</span>            <span class="c1"># sheep picture</span>
 <span class="p">}</span>
@@ -7960,7 +7956,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06dbb643">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f093f69e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7971,7 +7967,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=53e15490">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=91a6c42f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7979,8 +7975,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture 11 slide 46, 'Generating Embeddings from Images' (lecture)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># lecture slide</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># lecture slide</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">'openai/clip-vit-base-patch32'</span><span class="p">)</span>   <span class="c1"># the lecture's model: CLIP ViT-B/32 (downloaded once)</span>
 
@@ -7998,7 +7993,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de4c56c9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdadf501">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8010,7 +8005,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5b1ecef2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5981d480">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8018,8 +8013,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture 11 slide 46, 'Generating Embeddings from Images' (lecture) + my own simple code to label the four values</span>
-<span class="c1">#Compute cosine similarities (lecture slide)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1">#Compute cosine similarities (lecture slide)</span>
 <span class="n">similarity_scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">image_emb</span><span class="p">,</span> <span class="n">text_emb</span><span class="p">)</span>   <span class="c1"># 2 x 2: rows = images, columns = sentences</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">)</span>                                     <span class="c1"># printed the same way as on the slide</span>
 <span class="nb">print</span><span class="p">()</span>                                             <span class="c1"># empty line</span>
@@ -8032,7 +8026,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2aa4c1f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3371263">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8042,7 +8036,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=944fb3f4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5a6ca0f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8050,8 +8044,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
-<span class="n">S</span> <span class="o">=</span> <span class="n">similarity_scores</span>   <span class="c1"># S[image][sentence]</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">similarity_scores</span>   <span class="c1"># S[image][sentence]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"cat image:   cat sentences more similar than sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># row 0: cat image</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image: sheep sentences more similar than cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># row 1: sheep image</span>
@@ -8063,7 +8056,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0bea79c6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11432aa1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8074,7 +8067,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea969c23">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d60c6cb4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

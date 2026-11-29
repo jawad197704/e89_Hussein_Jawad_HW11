@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97902f2f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8651f78b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,7 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-11---Problem-1">Assignment 11 - Problem 1<a class="anchor-link" href="#Assignment-11---Problem-1">¶</a></h1><h2 id="Translating-sentences-with-a-LangChain-PromptTemplate">Translating sentences with a LangChain <code>PromptTemplate</code><a class="anchor-link" href="#Translating-sentences-with-a-LangChain-PromptTemplate">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: start with the lecture notebook <code>Lecture11_LangChain_intro.ipynb</code>, create a prompt with <code>langchain_core.prompts.PromptTemplate</code> in which <code>input_language</code> and <code>output_language</code> can be changed for every request, use it to have an LLM translate a short sentence, and produce the translated sentences prefixed with their language.</p>
-<p><strong>Where the code comes from:</strong> first the lecture and its notebooks, then the Lab 11 notebooks for what the lecture doesn't cover, then simple code of my own. Every code cell starts with a <code># Source:</code> line.</p>
+<p><strong>Where the code comes from:</strong> first the lecture and its notebooks, then the Lab 11 notebooks for what the lecture doesn't cover, then simple code of my own.</p>
 <table>
 <thead>
 <tr>
@@ -7849,7 +7849,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19320ca5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0506be82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,7 +7865,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d96b29fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=524e6678">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7873,8 +7873,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_OpenAI.ipynb (lecture), pip install line (+ python-dotenv for the .env file)</span>
-<span class="c1"># Install LangChain's OpenAI integration (it also installs langchain-core) and python-dotenv (reads the .env file)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Install LangChain's OpenAI integration (it also installs langchain-core) and python-dotenv (reads the .env file)</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">langchain</span><span class="o">-</span><span class="n">openai</span> <span class="n">python</span><span class="o">-</span><span class="n">dotenv</span>
 </pre></div>
 </div>
@@ -7882,7 +7881,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b17d436">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8408aae0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7892,7 +7891,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e1491072">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=447e2bd3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,8 +7899,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code (Colab / Google Drive set-up, as in Assignment 10)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
 <span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>    <span class="c1"># asks for permission, then shows my Drive at /content/drive/MyDrive</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>                                                                <span class="c1"># file and folder functions</span>
@@ -7915,7 +7913,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5202960">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=466f94e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7925,7 +7923,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=22349018">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=977abd7c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7933,8 +7931,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_RAG_with_OpenAI.ipynb (lecture)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>   <span class="c1"># read variables from the .env file (lecture)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>   <span class="c1"># read variables from the .env file (lecture)</span>
 
 <span class="n">load_dotenv</span><span class="p">()</span>                                                                          <span class="c1"># load OPENAI_API_KEY from .env in the HW11 folder (lecture)</span>
 <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"OPENAI_API_KEY"</span><span class="p">),</span> <span class="s2">"OPENAI_API_KEY not found - check the .env file"</span>   <span class="c1"># stop here if the key is missing</span>
@@ -7944,7 +7941,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6151bba2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a047e93a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7952,8 +7949,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_LangChain_intro.ipynb (lecture)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>   <span class="c1"># LangChain wrapper around OpenAI's chat models (lecture notebook)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>   <span class="c1"># LangChain wrapper around OpenAI's chat models (lecture notebook)</span>
 
 <span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gpt-6.1-sol"</span>          <span class="c1"># the model used in the lecture notebook</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">)</span>  <span class="c1"># the chat model; it reads OPENAI_API_KEY from the environment</span>
@@ -7963,7 +7959,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97d9a93d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2fdaf4ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7973,7 +7969,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e9d9f477">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f3f7a6f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7981,8 +7977,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_LangChain_intro.ipynb (lecture)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">PromptTemplate</span>   <span class="c1"># the prompt class the assignment asks for (lecture notebook)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">PromptTemplate</span>   <span class="c1"># the prompt class the assignment asks for (lecture notebook)</span>
 
 <span class="n">TEMPLATE</span> <span class="o">=</span> <span class="p">(</span>   <span class="c1"># the prompt text with three variables in curly braces</span>
     <span class="s2">"Translate the following sentence from </span><span class="si">{input_language}</span><span class="s2"> to </span><span class="si">{output_language}</span><span class="s2">.</span><span class="se">\n</span><span class="s2">"</span>   <span class="c1"># the two languages can change</span>
@@ -8001,7 +7996,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38d2f394">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e6aefe68">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8016,7 +8011,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0e76384">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=73751a1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8024,8 +8019,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: Lecture11_LangChain_intro.ipynb (lecture) (prompt | llm | StrOutputParser) + Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb (lab) (dictionary of steps, RunnableLambda)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>                  <span class="c1"># AIMessage -&gt; plain string (lecture notebook)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>                  <span class="c1"># AIMessage -&gt; plain string (lecture notebook)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableLambda</span>                        <span class="c1"># a Python function as a chain step (Qwen LangChain lab)</span>
 
 <span class="n">translate_chain</span> <span class="o">=</span> <span class="n">translate_prompt</span> <span class="o">|</span> <span class="n">llm</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>   <span class="c1"># prompt -&gt; model -&gt; string</span>
@@ -8045,7 +8039,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2949572">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd655fdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8055,7 +8049,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dbfe8e36">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b0dea38b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8063,8 +8057,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
-<span class="n">SENTENCE</span> <span class="o">=</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span>   <span class="c1"># one short English sentence</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">SENTENCE</span> <span class="o">=</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span>   <span class="c1"># one short English sentence</span>
 <span class="n">TARGETS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"French"</span><span class="p">,</span> <span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"German"</span><span class="p">,</span> <span class="s2">"Arabic"</span><span class="p">]</span>                   <span class="c1"># output languages</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"English:"</span><span class="p">,</span> <span class="n">SENTENCE</span><span class="p">)</span>        <span class="c1"># the original, with its language too</span>
@@ -8075,7 +8068,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1f26b72a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0dc2e9fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8083,8 +8076,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Source: my own simple code</span>
-<span class="n">PAIRS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (input language, output language, sentence in the input language)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">PAIRS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (input language, output language, sentence in the input language)</span>
     <span class="p">(</span><span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"German"</span><span class="p">,</span>  <span class="s2">"Mañana vamos a visitar a mis abuelos en el campo."</span><span class="p">),</span>   <span class="c1"># Spanish -&gt; German</span>
     <span class="p">(</span><span class="s2">"French"</span><span class="p">,</span>  <span class="s2">"English"</span><span class="p">,</span> <span class="s2">"Le train pour Paris part dans dix minutes."</span><span class="p">),</span>          <span class="c1"># French -&gt; English</span>
     <span class="p">(</span><span class="s2">"German"</span><span class="p">,</span>  <span class="s2">"Italian"</span><span class="p">,</span> <span class="s2">"Ich trinke jeden Morgen eine Tasse Kaffee."</span><span class="p">),</span>          <span class="c1"># German -&gt; Italian</span>
@@ -8102,7 +8094,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56659c76">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=775886f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8113,7 +8105,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0006eda6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f0ed207">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
