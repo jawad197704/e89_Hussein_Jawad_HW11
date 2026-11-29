@@ -10,7 +10,7 @@ pypdf
 pymupdf
 python-dotenv
 pandas
-sentence-transformers
+sentence-transformers>=6
 pillow
 ollama
 reportlab
