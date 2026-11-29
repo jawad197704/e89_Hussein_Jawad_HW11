@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20dedbea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef34e675">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,7 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-11---Problem-4">Assignment 11 - Problem 4<a class="anchor-link" href="#Assignment-11---Problem-4">¶</a></h1><h2 id="The-same-RAG-experiment-with-a-local-DeepSeek-R1-model-(Ollama)">The same RAG experiment with a local DeepSeek-R1 model (Ollama)<a class="anchor-link" href="#The-same-RAG-experiment-with-a-local-DeepSeek-R1-model-(Ollama)">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: start with the lab notebook <code>Lecture11_RAG_with_Ollama.ipynb</code>, keep only its RAG portion, and repeat the experiment from Problem 3 with a local DeepSeek model. Then report the differences in the format of the responses and in how well the source of a RAG answer can be determined.</p>
-<p>I kept the RAG part of the lab notebook (Part 2): process the PDFs, <code>combine_docs</code>, <code>ollama_llm</code> and <code>rag_chain</code>. I left out Part 1 (the command line, the Modelfile, <code>curl</code> and the temperature demo) and the Gradio web page, except for what the RAG part needs: installing Ollama on Linux, <code>ollama pull</code>, <code>ollama list</code>, and the model-name cell. I run the notebook in Google Colab on a T4 GPU, with Ollama installed on the Colab machine.</p>
+<p>From the lab notebook I kept the RAG part (Part 2: process the PDFs, <code>combine_docs</code>, <code>ollama_llm</code>, <code>rag_chain</code>) without its Gradio web page. From Part 1 I kept only what the RAG part needs: installing Ollama on Linux, <code>ollama pull</code>, <code>ollama list</code> and the model-name cell. I run the notebook in Google Colab on a T4 GPU, with Ollama installed on the Colab machine.</p>
 <p>Same as Problem 3: the same four PDFs in <code>data/</code>, the same four questions, k = 4, and the same two checks (look at the results, then find the source in code with the Qwen lab's <code>ask_with_sources</code>).</p>
 <p>Differences from Problem 3 that come from the lab notebook:</p>
 <table>
@@ -7866,7 +7866,7 @@ a.anchor-link {
 <td><code>Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb</code></td>
 </tr>
 <tr>
-<td><code>chunk_id</code>, <code>_collection.count()</code></td>
+<td><code>chunk_id</code>, a fresh <code>uuid</code> collection name, <code>_collection.count()</code></td>
 <td>the Lab 11 LangGraph / Qwen notebooks</td>
 </tr>
 </tbody>
@@ -7889,7 +7889,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6695a42c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=321a231d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7898,15 +7898,15 @@ a.anchor-link {
 <h2 id="Approach">Approach<a class="anchor-link" href="#Approach">¶</a></h2><ol>
 <li><strong>Same experiment as Problem 3.</strong> The same four PDFs, the same four questions with the same expected source files, and the same retriever size (k = 4).</li>
 <li><strong>The lab's local pipeline.</strong> <code>process_folder</code> (the lab's <code>process_pdf</code> for a whole folder) loads the PDFs with <code>PyMuPDFLoader</code>, splits them into chunks of 500 characters with 100 overlap, embeds them with <code>nomic-embed-text</code> and stores them in an in-memory Chroma collection. Both models run in Ollama on the Colab machine, not on OpenAI's servers.</li>
-<li><strong>Visual check (lab's <code>rag_chain</code>).</strong> For each question I print the 4 retrieved chunks with their file and page (as the lab's test cell does), then the answer from the lab's unchanged <code>rag_chain</code> and <code>ollama_llm</code>, and the time it took.</li>
+<li><strong>Visual check (lab's <code>rag_chain</code>).</strong> For each question I print the 4 retrieved chunks with their file and page (as the lab's test cell does), then the answer from the lab's unchanged <code>rag_chain</code> and <code>ollama_llm</code>.</li>
 <li><strong>Finding the source in code.</strong> The same method as Problem 3: the Qwen lab's <code>ask_with_sources</code> with <code>GROUNDING_INSTRUCTIONS</code>. The only difference is that DeepSeek-R1 answers instead of GPT. The summary table has the same columns as in Problem 3, so the two can be compared directly.</li>
 <li><strong>Compare with Problem 3.</strong> In the Observations I compare the <em>format</em> of the answers (length, style, citations, whether thinking leaks into the answer) and how reliably the source could be found, with GPT and with DeepSeek-R1.</li>
 </ol>
-<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>I run this notebook in Google Colab with a GPU: <strong>Runtime → Change runtime type → T4 GPU</strong>. The T4 has 15 GB of GPU memory, so the whole 5.2 GB <code>deepseek-r1:8b</code> model fits on it. That is much faster than my PC in Assignment 10, which had no GPU and generated only about 2.3 tokens per second. This cell checks that a GPU is attached.</p>
+<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>I run this notebook in Google Colab with a GPU (<strong>Runtime → Change runtime type → T4 GPU</strong>). The T4 has 15 GB of GPU memory, so the whole 5.2 GB <code>deepseek-r1:8b</code> model fits on it and answers much faster than on a CPU. This cell checks that a GPU is attached.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b2e077e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=da6503d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7922,7 +7922,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58b5d229">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bcf77f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7932,7 +7932,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f4c4046a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=61aecc59">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7950,17 +7950,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a1041f0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22b43d09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>I run this notebook in Google Colab. The notebook and the <code>data</code> folder are in my Google Drive folder <code>MyDrive/CSCI-E-89-1-Deep-Learning/HW11</code>. Colab starts in its own folder <code>/content</code>, so first I connect (mount) my Google Drive and then move into that folder. Colab asks for permission the first time.</p>
+<p>I run this notebook in Google Colab. The files it needs (the <code>data</code> folder) are in my Google Drive folder <code>MyDrive/CSCI-E-89-1-Deep-Learning/HW11</code>. Colab starts in its own folder <code>/content</code>, so first I connect (mount) my Google Drive and then move into that folder. Colab asks for permission the first time.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f0dab132">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a2898ce8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7982,7 +7982,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2f78864">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65ab5454">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7997,7 +7997,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ef38332">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=03d8b8ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8016,7 +8016,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e0591ed4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8aadce9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8044,7 +8044,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2c578a2c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2048382d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8064,7 +8064,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f3a8e3a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a096ac8e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8074,7 +8074,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7bcaa539">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f39a7068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8082,7 +8082,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">hashlib</span>   <span class="c1"># files, regular expressions, hashing (Lab11_RAG_with_Ollama, Part 1)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions (Lab11_RAG_with_Ollama, Part 1)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>            <span class="c1"># talks to the Ollama server started above (localhost:11434)</span>
 
 <span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1:8b"</span>       <span class="c1"># reasoning model (":latest" is the 8B version here)</span>
@@ -8099,7 +8099,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=929d7720">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=98640cf9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8117,7 +8117,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bab0b949">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60df6f5d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8135,7 +8135,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a56923c5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=336065ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8155,22 +8155,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26c29eaa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2417e72b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-3---Process-the-PDFs">Step 3 - Process the PDFs<a class="anchor-link" href="#Step-3---Process-the-PDFs">¶</a></h2><p>The lab's <code>process_pdf(pdf_path)</code> handles one uploaded PDF. My data is a folder of four PDFs that must go into <strong>one</strong> vector store, so I changed it as little as possible into <code>process_folder(data_dir)</code>:</p>
+<h2 id="Step-3---Process-the-PDFs">Step 3 - Process the PDFs<a class="anchor-link" href="#Step-3---Process-the-PDFs">¶</a></h2><p>The lab's <code>process_pdf(pdf_path)</code> handles one uploaded PDF. My data is a folder of four PDFs that must go into <strong>one</strong> vector store, so I changed it as little as possible into <code>process_folder(data_dir)</code>. The lines I changed are marked <code># changed</code>:</p>
 <ul>
 <li>it loads every PDF in the subfolders (the <code>glob</code> loop from the Qwen lab) instead of one file;</li>
-<li>the cache key is a hash of all four files together instead of one file.</li>
+<li>the lab caches each PDF by a hash of its content, because its Gradio page called <code>process_pdf</code> for every question. Here the folder is processed once, so I left the cache out and give the collection a fresh <code>uuid</code> name instead, as the Lab 11 LangGraph notebooks do (so running the cell again never mixes in old chunks).</li>
 </ul>
-<p>Everything else is the lab's code: <code>PyMuPDFLoader</code>, chunks of 500 characters with 100 overlap, dropping empty chunks, <code>nomic-embed-text</code> embeddings, an in-memory Chroma collection named after the hash (so different document sets never mix), and a retriever that returns the 4 most similar chunks. I also number the chunks (<code>chunk_id</code>) as in the other Lab 11 notebooks. The lines I changed are marked <code># changed</code>.</p>
+<p>Everything else is the lab's code: <code>PyMuPDFLoader</code>, chunks of 500 characters with 100 overlap, dropping empty chunks, <code>nomic-embed-text</code> embeddings, an in-memory Chroma collection, and a retriever that returns the 4 most similar chunks. I also number the chunks (<code>chunk_id</code>) as in the other Lab 11 notebooks.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=484308b1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0ffd642f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8178,23 +8178,12 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">_retriever_cache</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># file hash -&gt; retriever, so the PDFs are embedded only once</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random collection names (Lab 11 LangGraph notebooks)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">process_folder</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>   <span class="c1"># the lab's process_pdf, for a whole folder</span>
-<span class="w">    </span><span class="sd">"""Load every PDF in the subfolders of data_dir, split them into chunks, embed them, and return a retriever."""</span>
-    <span class="n">pdf_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># changed: all PDFs instead of one</span>
-
-    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>                                 <span class="c1"># changed: one hash for all the files</span>
-    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">pdf_files</span><span class="p">:</span>                                <span class="c1"># changed: add each file's bytes to the hash</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>                       <span class="c1"># open the PDF as bytes</span>
-            <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>                           <span class="c1"># mix its content into the hash</span>
-    <span class="n">file_hash</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">32</span><span class="p">]</span>                       <span class="c1"># the hash as 32 characters</span>
-    <span class="k">if</span> <span class="n">file_hash</span> <span class="ow">in</span> <span class="n">_retriever_cache</span><span class="p">:</span>                    <span class="c1"># these exact files were embedded before</span>
-        <span class="k">return</span> <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">file_hash</span><span class="p">]</span>               <span class="c1"># reuse that retriever</span>
-
-    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># changed: load every PDF</span>
-    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">pdf_files</span><span class="p">:</span>                                <span class="c1"># changed: one file at a time</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">())</span>      <span class="c1"># its pages as Documents</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># changed: load every PDF in the subfolders</span>
+    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">)):</span>   <span class="c1"># changed: one file at a time</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">())</span>      <span class="c1"># its pages as Documents (lab's loader)</span>
     <span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>   <span class="c1"># the lab's chunk settings</span>
     <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">page_content</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>  <span class="c1"># split, drop empty chunks</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">chunks</span><span class="p">:</span>                                                                      <span class="c1"># nothing to embed</span>
@@ -8206,18 +8195,15 @@ a.anchor-link {
     <span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>                 <span class="c1"># embed every chunk and store it</span>
         <span class="n">documents</span><span class="o">=</span><span class="n">chunks</span><span class="p">,</span>                                <span class="c1"># the chunks</span>
         <span class="n">embedding</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>                            <span class="c1"># how to turn them into vectors</span>
-        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdf_</span><span class="si">{</span><span class="n">file_hash</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>       <span class="c1"># in-memory, separate collection for each set of PDFs</span>
+        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdfs_</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>  <span class="c1"># changed: in-memory, fresh collection each time</span>
     <span class="p">)</span>
-    <span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>   <span class="c1"># return the 4 most similar chunks</span>
-
-    <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">file_hash</span><span class="p">]</span> <span class="o">=</span> <span class="n">retriever</span>              <span class="c1"># remember it for next time</span>
-    <span class="k">return</span> <span class="n">retriever</span>                                     <span class="c1"># used by rag_chain and ask_with_sources</span>
+    <span class="k">return</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>   <span class="c1"># return the 4 most similar chunks</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cc09b0b8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=29aec0b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8225,7 +8211,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs (first run only)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Chunks in the vector store:"</span><span class="p">,</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">_collection</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>   <span class="c1"># as in the Lab 11 notebooks</span>
 </pre></div>
 </div>
@@ -8233,7 +8219,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e385d504">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0c89120">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8243,7 +8229,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0391828">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=414bed81">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8259,7 +8245,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ed9cd23">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f73c2b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8269,7 +8255,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=168baf12">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b66b8c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8303,7 +8289,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8d3d6e7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f3abaf9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8313,7 +8299,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8097dbfe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=665e4631">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8331,13 +8317,13 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=345e39ff">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccb47f0b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-four-questions">The four questions<a class="anchor-link" href="#The-four-questions">¶</a></h2><p>One question per subject. Each one can only be answered from one of the four files, so I know in advance which source RAG should find:</p>
+<h2 id="Step-7---Four-questions,-checked-by-looking-at-the-results">Step 7 - Four questions, checked by looking at the results<a class="anchor-link" href="#Step-7---Four-questions,-checked-by-looking-at-the-results">¶</a></h2><p>One question per subject. Each one can only be answered from one of the four files, so I know in advance which source RAG should find:</p>
 <table>
 <thead>
 <tr>
@@ -8369,11 +8355,11 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<h2 id="Step-7---Four-questions,-checked-by-looking-at-the-results">Step 7 - Four questions, checked by looking at the results<a class="anchor-link" href="#Step-7---Four-questions,-checked-by-looking-at-the-results">¶</a></h2><p>The lab's test cell prints the retrieved chunks first ("most RAG problems are retrieval problems") and then the answer from <code>rag_chain</code>. I do the same for each question, and add the file name to each chunk so the source is visible. A reasoning model writes a long chain of thought before it answers, so each question can take a while even on the GPU. I time each answer with <code>time.time()</code>.</p>
+<p>The lab's test cell prints the retrieved chunks first ("most RAG problems are retrieval problems") and then the answer from <code>rag_chain</code>. I do the same for each question, and add the file name to each chunk so the source is visible.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6a9840d6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9cf85dde">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8396,7 +8382,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6e7fe60b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c685fadb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8404,25 +8390,22 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>   <span class="c1"># to measure how long each answer takes</span>
-
-<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># ask the four questions</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># ask the four questions</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>                                             <span class="c1"># separator line</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                             <span class="c1"># subject and question</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected source: </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                        <span class="c1"># the file that has the answer</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved chunks:"</span><span class="p">)</span>                                   <span class="c1"># as in the lab's test cell</span>
     <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>                         <span class="c1"># the 4 retrieved chunks</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span><span class="si">}</span><span class="s2">, page </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">)</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="p">[:</span><span class="mi">120</span><span class="p">]</span><span class="si">!r}</span><span class="s2">..."</span><span class="p">)</span>   <span class="c1"># file, page, start of text</span>
-    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>                                          <span class="c1"># start the timer</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">)</span>                      <span class="c1"># the lab's pipeline</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Answer (</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)</span>   <span class="c1"># the answer and how long it took</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Answer:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)</span>                               <span class="c1"># as in the lab's test cell</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01412b3b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=53037f61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8433,7 +8416,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85f63bf5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5c69a1d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8443,7 +8426,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0cf6b510">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ca3cdd14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8473,7 +8456,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1722a024">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0cdef5b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8484,20 +8467,8 @@ a.anchor-link {
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">deepseek_generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>   <span class="c1"># plays the role of the lab's qwen_generate(prompt)</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">}])</span>   <span class="c1"># as in ollama_llm</span>
     <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;think&gt;.*?&lt;/think&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">response</span><span class="p">[</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"content"</span><span class="p">],</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>   <span class="c1"># answer, as in ollama_llm</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f5da6ce2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_with_sources</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab; deepseek_generate instead of qwen_generate</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ask_with_sources</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab; deepseek_generate instead of qwen_generate</span>
     <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                                                               <span class="c1"># the 4 most similar chunks</span>
     <span class="n">answer_prompt</span> <span class="o">=</span> <span class="n">GROUNDING_INSTRUCTIONS</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">),</span> <span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>  <span class="c1"># fill in the prompt</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="n">deepseek_generate</span><span class="p">(</span><span class="n">answer_prompt</span><span class="p">)</span>                                                              <span class="c1"># ask the model</span>
@@ -8507,7 +8478,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dd12aeb7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e18aec1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8529,7 +8500,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88f6dddc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3b01219">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8543,7 +8514,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f683910c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b1ecaa82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8563,7 +8534,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=997a44c6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d740bd7d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8594,7 +8565,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95fbb218">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=006dd631">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8605,7 +8576,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a59b420">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75a1edb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8656,8 +8627,8 @@ a.anchor-link {
 </tr>
 <tr>
 <td>In-memory Chroma</td>
-<td>The vector store lives only while the notebook runs. A collection name per set of files keeps different documents apart.</td>
-<td><code>pdf_&lt;hash&gt;</code></td>
+<td>The vector store lives only while the notebook runs. A fresh collection name each time keeps old chunks out.</td>
+<td><code>pdfs_&lt;uuid&gt;</code></td>
 </tr>
 </tbody>
 </table>
