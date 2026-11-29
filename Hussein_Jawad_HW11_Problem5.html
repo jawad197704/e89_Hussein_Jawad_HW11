@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1328d04c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c1ef267d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7807,18 +7807,45 @@ a.anchor-link {
 <p>DeepSeek-R1 gives two kinds of "reasoning", and I look at both:</p>
 <ol>
 <li><strong>Stated reasoning</strong> - the explanation I ask for in the prompt. It is part of the answer, written for the reader.</li>
-<li><strong>Hidden chain of thought</strong> - what the model writes in <code>message.thinking</code> before it answers. Nobody asked for it; the model always does it.</li>
+<li><strong>Hidden chain of thought</strong> - what the model writes in <code>message.thinking</code> before it answers, which the Ollama lab notebook shows with <code>think=True</code>. Nobody asked for it; the model always does it.</li>
 </ol>
 <p>Comparing the two shows whether the explanation the model gives matches the way it actually worked.</p>
-<p>This notebook is self-contained: Steps 1-3 rebuild the same retriever as in Problem 4 (same PDFs, same chunks, same k = 4), so the four questions get the same context.</p>
+<p>This notebook is self-contained: Steps 1-2 rebuild the same retriever as in Problem 4 (same PDFs, same chunks, same k = 4), so the questions get the same context.</p>
+<p><strong>Where the code comes from:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>install lines, model names and check, imports, <code>process_pdf</code> (as <code>process_folder</code>)</td>
+<td><code>Lab11_RAG_with_Ollama.ipynb</code> (Problem 4)</td>
+</tr>
+<tr>
+<td><code>ollama.chat(..., think=True)</code>, <code>response["message"]["thinking"]</code>, printing the first 800 characters of the chain of thought</td>
+<td><code>Lab11_RAG_with_Ollama.ipynb</code>, Part 1, Step 3</td>
+</tr>
+<tr>
+<td><code>format_context</code>, <code>GROUNDING_INSTRUCTIONS</code> (extended here), returning the answer with its sources</td>
+<td><code>Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb</code></td>
+</tr>
+<tr>
+<td>a question that is not answered in the documents, citation precision, abstention accuracy</td>
+<td>the Qwen LangChain lab's test questions and exercise 5</td>
+</tr>
+</tbody>
+</table>
 <p>Contents:</p>
 <ul>
 <li>Step 1 - Set up</li>
 <li>Step 2 - Rebuild the Problem 4 retriever</li>
 <li>Step 3 - The extended prompt</li>
-<li>Step 4 - Ask the four questions</li>
+<li>Step 4 - Ask the questions</li>
 <li>Step 5 - Answer, stated reasoning and hidden thinking for each subject</li>
-<li>Step 6 - Simple checks of the reasoning</li>
+<li>Step 6 - Citation precision and abstention accuracy</li>
 <li>Observations</li>
 <li>Appendix - Concepts used in this problem</li>
 </ul>
@@ -7826,17 +7853,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c554b92">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54f996c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>Same setup as Problem 4 (Windows PC, Jupyter from Anaconda, Ollama running in the background).</p>
+<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>Same set-up as Problem 4 (Windows PC, Jupyter from Anaconda, Ollama running in the background), with the lab's code.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=99adbf8e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cc954018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7844,15 +7871,15 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Ollama Python library, LangChain community loaders, the text splitter, LangChain's Ollama and Chroma packages,</span>
-<span class="c1"># Chroma itself, PyMuPDF (reads PDFs) and Gradio (the web interface from the lab)</span>
-<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">pymupdf</span> <span class="n">gradio</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># The lab's install lines (Part 1 + Part 2), plus langchain-classic, which the lab's PyMuPDFLoader import needs</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">ollama</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="n">langchain</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">gradio</span> <span class="n">pymupdf</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c53dd324">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d7100314">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7860,32 +7887,24 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">hashlib</span>   <span class="c1"># files, regular expressions, timing, hashing</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>                  <span class="c1"># talks to the Ollama server on localhost:11434</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">hashlib</span>   <span class="c1"># Lab11_RAG_with_Ollama, Part 1</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>
 
-<span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1"</span>       <span class="c1"># the lab's name: reasoning model (":latest" is the 8B version; "deepseek-r1:1.5b" if RAM is low)</span>
-<span class="n">EMBED_MODEL</span> <span class="o">=</span> <span class="s2">"nomic-embed-text"</span>  <span class="c1"># embedding model used in the lab</span>
+<span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1:8b"</span>       <span class="c1"># reasoning model (":latest" is the 8B version here)</span>
+<span class="n">EMBED_MODEL</span> <span class="o">=</span> <span class="s2">"nomic-embed-text:latest"</span> <span class="c1"># embedding model, used in Part 2</span>
 
-<span class="n">installed</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">model</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ollama</span><span class="o">.</span><span class="n">list</span><span class="p">()</span><span class="o">.</span><span class="n">models</span><span class="p">]</span>   <span class="c1"># models already on my PC</span>
+<span class="n">installed</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">model</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ollama</span><span class="o">.</span><span class="n">list</span><span class="p">()</span><span class="o">.</span><span class="n">models</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Installed models:"</span><span class="p">,</span> <span class="n">installed</span><span class="p">)</span>
 
-<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">EMBED_MODEL</span><span class="p">):</span>   <span class="c1"># pull a model only if it is missing</span>
-    <span class="n">full_name</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">name</span> <span class="k">else</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">":latest"</span>   <span class="c1"># a name without a tag means ":latest"</span>
-    <span class="k">if</span> <span class="n">full_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">installed</span><span class="p">:</span>                          <span class="c1"># e.g. "deepseek-r1:8b" alone doesn't count as "deepseek-r1:latest"</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pulling </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> ..."</span><span class="p">)</span>
-        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">for</span> <span class="n">progress</span> <span class="ow">in</span> <span class="n">ollama</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>   <span class="c1"># same as "ollama pull &lt;name&gt;"</span>
-            <span class="k">if</span> <span class="n">progress</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">last</span><span class="p">:</span>                   <span class="c1"># print each stage once</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">progress</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
-                <span class="n">last</span> <span class="o">=</span> <span class="n">progress</span><span class="o">.</span><span class="n">status</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is already installed"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">EMBED_MODEL</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">i</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s2">":"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">installed</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">  -&gt;  run:  ollama pull </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8bcbf682">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b5ca8243">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7893,28 +7912,29 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>                                               <span class="c1"># file paths</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page (lab import)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>   <span class="c1"># Documents -&gt; chunks</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>                      <span class="c1"># the vector database (lab import)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_ollama.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaEmbeddings</span>              <span class="c1"># local embeddings (lab import)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gradio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gr</span>   <span class="c1"># Lab11_RAG_with_Ollama, Part 2 imports</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_ollama.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaEmbeddings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afd0d915">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fae6ac56">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-2---Rebuild-the-Problem-4-retriever">Step 2 - Rebuild the Problem 4 retriever<a class="anchor-link" href="#Step-2---Rebuild-the-Problem-4-retriever">¶</a></h2><p>The same <code>process_folder()</code> and <code>ask_deepseek()</code> as in Problem 4 (the lab's settings: <code>PyMuPDFLoader</code>, 500/100 chunks, <code>nomic-embed-text</code>, in-memory Chroma, k = 4).</p>
+<h2 id="Step-2---Rebuild-the-Problem-4-retriever">Step 2 - Rebuild the Problem 4 retriever<a class="anchor-link" href="#Step-2---Rebuild-the-Problem-4-retriever">¶</a></h2><p>The same <code>process_folder()</code> as in Problem 4: the lab's <code>process_pdf</code> for the whole data folder (<code>PyMuPDFLoader</code>, 500/100 chunks, <code>nomic-embed-text</code>, in-memory Chroma, k = 4).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=aecf2be8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=65350b2b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7924,18 +7944,16 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>   <span class="c1"># file paths that work on Windows, Mac and Linux</span>
 
-<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>                          <span class="c1"># the data folder next to this notebook</span>
-<span class="n">PDF_FILES</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.pdf"</span><span class="p">))</span>      <span class="c1"># every PDF in all subfolders</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expected 4 PDFs in </span><span class="si">{</span><span class="n">DATA_DIR</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s2">, found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># stop if missing</span>
-
-<span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">PDF_FILES</span><span class="p">:</span>   <span class="c1"># show the folder structure</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pdf</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">pdf</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">30s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pdf</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> KB"</span><span class="p">)</span>   <span class="c1"># subfolder/file and size</span>
+<span class="n">PDF_FILES</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># every PDF in the subfolders of data/ (glob as in the Qwen lab)</span>
+<span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">PDF_FILES</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pdf</span><span class="p">)</span>                                     <span class="c1"># subfolder and file name</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expected 4 PDFs in data/*/, found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># stop if the folder is missing</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7f03b09e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ac174d85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7943,46 +7961,46 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">_retriever_cache</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># hash of the files -&gt; retriever, so the PDFs are embedded only once</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">_retriever_cache</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># file hash -&gt; retriever, so the PDFs are embedded only once</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">process_folder</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Load every PDF in data_dir, split it into chunks, embed them, and return a retriever."""</span>
-    <span class="n">pdf_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.pdf"</span><span class="p">))</span>                 <span class="c1"># all PDFs in all subfolders</span>
-    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">pdf_files</span><span class="p">:</span>                                             <span class="c1"># one hash for the content of all files</span>
-        <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">pdf</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span>
-    <span class="n">files_hash</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">32</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">files_hash</span> <span class="ow">in</span> <span class="n">_retriever_cache</span><span class="p">:</span>                                <span class="c1"># already embedded: reuse it</span>
-        <span class="k">return</span> <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">files_hash</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Load every PDF in the subfolders of data_dir, split them into chunks, embed them, and return a retriever."""</span>
+    <span class="n">pdf_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># changed: all PDFs instead of one</span>
 
-    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>                                 <span class="c1"># changed: one hash for all the files</span>
     <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">pdf_files</span><span class="p">:</span>
-        <span class="n">pages</span> <span class="o">=</span> <span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>                        <span class="c1"># one Document per page</span>
-        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pages</span><span class="p">:</span>
-            <span class="n">p</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"folder"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pdf</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span>                    <span class="c1"># remember the subfolder</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pages</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+    <span class="n">file_hash</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">32</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">file_hash</span> <span class="ow">in</span> <span class="n">_retriever_cache</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">file_hash</span><span class="p">]</span>
 
-    <span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>   <span class="c1"># the lab's settings</span>
-    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">page_content</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>  <span class="c1"># drop empty chunks</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># changed: load every PDF</span>
+    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">pdf_files</span><span class="p">:</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">())</span>
+    <span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">page_content</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">chunks</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No text found in these PDFs. Scanned PDFs need OCR first."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No text found in this PDF. Scanned PDFs need OCR first."</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>                       <span class="c1"># chunk numbers, as in the other Lab 11 notebooks</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'chunk_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
 
-    <span class="n">embeddings</span> <span class="o">=</span> <span class="n">OllamaEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">EMBED_MODEL</span><span class="p">)</span>                  <span class="c1"># local embedding model</span>
+    <span class="n">embeddings</span> <span class="o">=</span> <span class="n">OllamaEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">EMBED_MODEL</span><span class="p">)</span>
     <span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>
         <span class="n">documents</span><span class="o">=</span><span class="n">chunks</span><span class="p">,</span>
         <span class="n">embedding</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>
-        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdfs_</span><span class="si">{</span><span class="n">files_hash</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>                         <span class="c1"># in-memory, separate collection</span>
+        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdf_</span><span class="si">{</span><span class="n">file_hash</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>       <span class="c1"># in-memory, separate collection for each set of PDFs</span>
     <span class="p">)</span>
-    <span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>      <span class="c1"># return the 4 most similar chunks</span>
+    <span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>   <span class="c1"># return the 4 most similar chunks</span>
 
-    <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">files_hash</span><span class="p">]</span> <span class="o">=</span> <span class="n">retriever</span>
+    <span class="n">_retriever_cache</span><span class="p">[</span><span class="n">file_hash</span><span class="p">]</span> <span class="o">=</span> <span class="n">retriever</span>
     <span class="k">return</span> <span class="n">retriever</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1d81980c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=92e4acea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7990,90 +8008,25 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>   <span class="c1"># count chunks per file</span>
-
-<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">)</span>          <span class="c1"># embed all four PDFs (first run only)</span>
-<span class="n">vectorstore</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span>           <span class="c1"># the Chroma store behind the retriever</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Embedded in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
-
-<span class="n">stored</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>                    <span class="c1"># everything in the collection</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stored</span><span class="p">[</span><span class="s1">'ids'</span><span class="p">])</span><span class="si">}</span><span class="s2"> chunks in the vector store"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Counter</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"source"</span><span class="p">])</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">stored</span><span class="p">[</span><span class="s2">"metadatas"</span><span class="p">])</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">30s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> chunks"</span><span class="p">)</span>       <span class="c1"># chunks per file</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Vector length:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">OllamaEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">EMBED_MODEL</span><span class="p">)</span><span class="o">.</span><span class="n">embed_query</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)))</span>   <span class="c1"># 768 for nomic-embed-text</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=95e311e0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_deepseek</span><span class="p">(</span><span class="n">prompt_text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Send one prompt to the local model and return the answer, the thinking and some statistics."""</span>
-    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">prompt_text</span><span class="p">}],</span>
-        <span class="n">think</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>              <span class="c1"># return the chain of thought in a separate field</span>
-        <span class="n">keep_alive</span><span class="o">=</span><span class="s2">"30m"</span><span class="p">,</span>        <span class="c1"># keep the model in memory between questions</span>
-    <span class="p">)</span>
-    <span class="n">content</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span> <span class="ow">or</span> <span class="s2">""</span>
-    <span class="c1"># Older Ollama versions put the thinking inside &lt;think&gt;...&lt;/think&gt; in the content; remove it just in case</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;think&gt;.*?&lt;/think&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">content</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">"answer"</span><span class="p">:</span> <span class="n">answer</span><span class="p">,</span>                                    <span class="c1"># final answer</span>
-        <span class="s2">"thinking"</span><span class="p">:</span> <span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">thinking</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>   <span class="c1"># chain of thought</span>
-        <span class="s2">"seconds"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">,</span>                      <span class="c1"># wall-clock time</span>
-        <span class="s2">"tokens"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">eval_count</span><span class="p">,</span>                       <span class="c1"># generated tokens (thinking + answer)</span>
-        <span class="s2">"think_tags_in_content"</span><span class="p">:</span> <span class="s2">"&lt;think&gt;"</span> <span class="ow">in</span> <span class="n">content</span><span class="p">,</span>        <span class="c1"># True only with old Ollama versions</span>
-    <span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=35255980">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>   <span class="c1"># count how often each file appears</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">doc</span><span class="p">):</span>   <span class="c1"># short name of the file a chunk came from</span>
-    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"source"</span><span class="p">])</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' -&gt; 'travel_kyoto_guide.pdf'</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">source_from_retrieval</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># method A: vote of the retrieved chunks</span>
-    <span class="c1"># The file that most of the retrieved chunks come from, and how many of them come from it</span>
-    <span class="n">votes</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">file_name</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">)</span>   <span class="c1"># e.g. {'sport_marathon.pdf': 4}</span>
-    <span class="n">best</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">votes</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>             <span class="c1"># the file with the most chunks (a tie goes to the best-ranked chunk's file)</span>
-    <span class="k">return</span> <span class="n">best</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">votes</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs (first run only)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chunks in the vector store:"</span><span class="p">,</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">_collection</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>   <span class="c1"># as in the Lab 11 notebooks</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1e259f8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30422b05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-3---The-extended-prompt">Step 3 - The extended prompt<a class="anchor-link" href="#Step-3---The-extended-prompt">¶</a></h2><p>I start from the Problem 4 prompt with labelled passages (<code>[Source: file, page]</code>) and the instruction to answer only from the context, and add a REASONING part. To get useful explanations I say exactly what the reasoning should contain: which passages were used, what they say, and how that leads to the answer. The three parts have fixed labels, so I can separate them in code.</p>
+<h2 id="Step-3---The-extended-prompt">Step 3 - The extended prompt<a class="anchor-link" href="#Step-3---The-extended-prompt">¶</a></h2><p>I start from the Problem 4 prompt: the Qwen lab's <code>GROUNDING_INSTRUCTIONS</code> (answer only from the context, cite each claim with the file name in <code>[square brackets]</code>, otherwise say <em>I don't know based on the provided documents</em>). I add one paragraph that asks for the reasoning. To get useful explanations I say exactly what it should contain: which passages were used, what they say, and how that leads to the answer. The reasoning starts with the label <code>Reasoning:</code>, so I can separate it from the answer in code.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3750241e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1a9ee51d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8081,86 +8034,119 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">REASONING_TEMPLATE</span> <span class="o">=</span> <span class="s2">"""Answer the question using ONLY the information provided in the context.</span>
-<span class="s2">If the answer is not available in the context, say you don't know.</span>
-<span class="s2">Each passage of the context starts with a label [Source: file name, page N].</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab: label every chunk with its source and chunk number</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"[Source: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="si">}</span><span class="s2">; chunk: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'chunk_id'</span><span class="p">,</span><span class="w"> </span><span class="s1">'?'</span><span class="p">)</span><span class="si">}</span><span class="s2">]</span><span class="se">\n</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span>
+    <span class="p">)</span>
 
-<span class="s2">Write your reply in exactly these three parts:</span>
-<span class="s2">ANSWER: &lt;the answer to the question&gt;</span>
-<span class="s2">REASONING: &lt;explain step by step how you got the answer: which passages you used,</span>
-<span class="s2">what they say, and how they lead to the answer. Mention anything in the context</span>
-<span class="s2">that you decided not to use and why.&gt;</span>
-<span class="s2">SOURCE: &lt;file name of the passage you used&gt;</span>
+<span class="n">GROUNDING_INSTRUCTIONS</span> <span class="o">=</span> <span class="s2">"""Answer using ONLY the context below. Cite each factual claim with the</span>
+<span class="s2">source filename in square brackets, e.g. [file_name.pdf]. If the context does not</span>
+<span class="s2">provide the requested answer, say exactly: I don't know based on the provided documents.</span>
+<span class="s2">Do not invent sources or facts.</span>
 
 <span class="s2">Context:</span>
 <span class="si">{context}</span>
 
 <span class="s2">Question: </span><span class="si">{question}</span>
-<span class="s2">"""</span>
+<span class="s2">Answer:"""</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ff0e396a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># regular expressions</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">labeled_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># the retrieved chunks, each with its file and page (same as Problem 4)</span>
-    <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Source: </span><span class="si">{</span><span class="n">file_name</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="si">}</span><span class="s2">, page </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">]</span><span class="se">\n</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="si">}</span><span class="s2">"</span>
-                       <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' (or with \\ on Windows) -&gt; 'travel_kyoto_guide.pdf'</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">split_reply</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>   <span class="c1"># cut the reply into its three labelled parts</span>
-    <span class="n">parts</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ANSWER"</span><span class="p">,</span> <span class="s2">"REASONING"</span><span class="p">,</span> <span class="s2">"SOURCE"</span><span class="p">):</span>
-        <span class="c1"># text after "LABEL:" up to the next label or the end; also accepts **LABEL:** in Markdown</span>
-        <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"\**</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">\**:\**\s*(.*?)(?=\n\s*\**(?:ANSWER|REASONING|SOURCE)\**:|\Z)"</span><span class="p">,</span>
-                      <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
-        <span class="n">parts</span><span class="p">[</span><span class="n">label</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="kc">None</span>   <span class="c1"># None if the part is missing</span>
-    <span class="k">return</span> <span class="n">parts</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">REASONING_TEMPLATE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="s2">"[Source: example.pdf, page 1]</span><span class="se">\n</span><span class="s2">..."</span><span class="p">,</span> <span class="n">question</span><span class="o">=</span><span class="s2">"..."</span><span class="p">))</span>   <span class="c1"># what the model sees</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cited_files</span><span class="p">(</span><span class="n">answer</span><span class="p">):</span>   <span class="c1"># the PDF file names the model cited, in order, without repeats</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([\w\-]+\.pdf)"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)))</span>   <span class="c1"># dict.fromkeys as in the Qwen LangGraph lab</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7e425b9a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="n">REASONING_INSTRUCTIONS</span> <span class="o">=</span> <span class="n">GROUNDING_INSTRUCTIONS</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>   <span class="c1"># Problem 4's prompt + one paragraph before the context</span>
+    <span class="s2">"Do not invent sources or facts.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+    <span class="s2">"Do not invent sources or facts.</span><span class="se">\n\n</span><span class="s2">"</span>
+    <span class="s2">"After the answer, add a section that starts with </span><span class="se">\"</span><span class="s2">Reasoning:</span><span class="se">\"</span><span class="s2"> and explain step by step</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"how you reached the answer: which passages you used, what they say, and how they lead</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"to the answer.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">REASONING_INSTRUCTIONS</span><span class="p">)</span>   <span class="c1"># the whole prompt, with the placeholders still in it</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ec56cc5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3aadc045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-four-questions">The four questions<a class="anchor-link" href="#The-four-questions">¶</a></h2><p>One question per subject. Each one can only be answered from one of the four files, so I know in advance which source RAG should find:</p>
-<table>
-<thead>
-<tr>
-<th>Subject</th>
-<th>Question</th>
-<th>Expected source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>politics</td>
-<td>How many votes does Congress need to override a presidential veto?</td>
-<td><code>politics_us_congress.pdf</code></td>
-</tr>
-<tr>
-<td>sport</td>
-<td>Why is the official marathon distance 42.195 kilometres?</td>
-<td><code>sport_marathon.pdf</code></td>
-</tr>
-<tr>
-<td>cooking</td>
-<td>How long does the bulk fermentation of sourdough take, and how do I know it is finished?</td>
-<td><code>cooking_sourdough_bread.pdf</code></td>
-</tr>
-<tr>
-<td>travel</td>
-<td>How do I get from Kansai International Airport to Kyoto, and how long does it take?</td>
-<td><code>travel_kyoto_guide.pdf</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="Step-4---Ask-the-four-questions">Step 4 - Ask the four questions<a class="anchor-link" href="#Step-4---Ask-the-four-questions">¶</a></h2>
+<p>The lab notebook shows how to get the hidden chain of thought: <code>ollama.chat(..., think=True)</code>, then <code>response["message"]["content"]</code> is the answer and <code>response["message"]["thinking"]</code> is the chain of thought. <code>ask_with_reasoning</code> is the Qwen lab's <code>ask_with_sources</code> with that call, and it also returns the thinking and the time.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a617894e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8d9e9fba">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>   <span class="c1"># to measure how long each answer takes</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># the Qwen lab's ask_with_sources, with think=True from the Ollama lab</span>
+    <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="n">REASONING_INSTRUCTIONS</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">),</span> <span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">}],</span> <span class="n">think</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;think&gt;.*?&lt;/think&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">response</span><span class="p">[</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"content"</span><span class="p">],</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\**Reasoning:?\**"</span><span class="p">,</span> <span class="n">reply</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># [answer, reasoning], or [answer] if missing</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"* </span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">reasoning</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"* </span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"question"</span><span class="p">:</span> <span class="n">question</span><span class="p">,</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"reasoning"</span><span class="p">:</span> <span class="n">reasoning</span><span class="p">,</span>
+            <span class="s2">"thinking"</span><span class="p">:</span> <span class="p">(</span><span class="n">response</span><span class="p">[</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"thinking"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+            <span class="s2">"sources"</span><span class="p">:</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">],</span> <span class="s2">"documents"</span><span class="p">:</span> <span class="n">docs</span><span class="p">,</span>
+            <span class="s2">"seconds"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7795d8bd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-4---Ask-the-questions">Step 4 - Ask the questions<a class="anchor-link" href="#Step-4---Ask-the-questions">¶</a></h2><p>The same four questions as in Problems 3 and 4. Like the Qwen lab's test set, I add one question that the documents <strong>don't</strong> answer, to see whether the model admits it doesn't know or makes something up: the Kyoto guide says hotels must be booked early, but never says what they cost.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=23fd7bb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8183,7 +8169,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=238eb8a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=504fe00c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8191,34 +8177,29 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">replies</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; everything about this question</span>
-<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># one model call per question</span>
-    <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                                        <span class="c1"># same 4 chunks as in Problem 4</span>
-    <span class="n">prompt_text</span> <span class="o">=</span> <span class="n">REASONING_TEMPLATE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">labeled_context</span><span class="p">(</span><span class="n">docs</span><span class="p">),</span> <span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">ask_deepseek</span><span class="p">(</span><span class="n">prompt_text</span><span class="p">)</span>                                            <span class="c1"># answer + hidden thinking</span>
-    <span class="n">r</span><span class="p">[</span><span class="s2">"docs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">docs</span>                                                         <span class="c1"># the retrieved chunks</span>
-    <span class="n">r</span><span class="p">[</span><span class="s2">"context"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">)</span>                  <span class="c1"># plain text of the context</span>
-    <span class="n">r</span><span class="p">[</span><span class="s2">"parts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">split_reply</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                                    <span class="c1"># ANSWER / REASONING / SOURCE</span>
-    <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'seconds'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s, </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'tokens'</span><span class="p">]</span><span class="si">}</span><span class="s2"> tokens, "</span>
-          <span class="sa">f</span><span class="s2">"parts found: </span><span class="si">{</span><span class="p">[</span><span class="n">k</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'parts'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">OUT_OF_SCOPE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"not in documents"</span><span class="p">,</span> <span class="s2">"How much does a hotel room in Kyoto cost per night?"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>   <span class="c1"># expected: abstain</span>
+
+<span class="n">replies</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_reasoning returned</span>
+<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span> <span class="o">+</span> <span class="p">[</span><span class="n">OUT_OF_SCOPE</span><span class="p">]:</span>   <span class="c1"># five model calls</span>
+    <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] done in </span><span class="si">{</span><span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">][</span><span class="s1">'seconds'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2db57329">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3dba6936">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-5---Answer,-stated-reasoning-and-hidden-thinking-for-each-subject">Step 5 - Answer, stated reasoning and hidden thinking for each subject<a class="anchor-link" href="#Step-5---Answer,-stated-reasoning-and-hidden-thinking-for-each-subject">¶</a></h2><p>For every subject: the retrieved chunks, the model's ANSWER, its stated REASONING, its SOURCE, and the beginning and end of its hidden chain of thought (the whole thinking can be thousands of characters).</p>
+<h2 id="Step-5---Answer,-stated-reasoning-and-hidden-thinking-for-each-subject">Step 5 - Answer, stated reasoning and hidden thinking for each subject<a class="anchor-link" href="#Step-5---Answer,-stated-reasoning-and-hidden-thinking-for-each-subject">¶</a></h2><p>For every question: the retrieved files, the ANSWER, the stated REASONING, and the beginning of the hidden chain of thought (the first 800 characters, as in the lab notebook).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f0d877e1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c7d747a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8226,149 +8207,36 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">subject</span><span class="p">):</span>   <span class="c1"># print everything about one question</span>
-    <span class="n">question</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">q</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">QUESTIONS</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">subject</span><span class="p">)</span>
-    <span class="n">expected</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">QUESTIONS</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">subject</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span> <span class="o">+</span> <span class="p">[</span><span class="n">OUT_OF_SCOPE</span><span class="p">]:</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved:"</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_name</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="si">}</span><span class="s2"> p</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'page'</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"docs"</span><span class="p">]])</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ANSWER:</span><span class="se">\n</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'parts'</span><span class="p">][</span><span class="s1">'answer'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">STATED REASONING:</span><span class="se">\n</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'parts'</span><span class="p">][</span><span class="s1">'reasoning'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">SOURCE: </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'parts'</span><span class="p">][</span><span class="s1">'source'</span><span class="p">]</span><span class="si">}</span><span class="s2">   (expected </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"thinking"</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">HIDDEN THINKING (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> characters) - start:"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">[:</span><span class="mi">1200</span><span class="p">])</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1700</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[... </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1700</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> characters skipped ...]</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">500</span><span class="p">:])</span>
-    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1200</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1200</span><span class="p">:])</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"parts"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>   <span class="c1"># the model didn't follow the format: show the raw reply</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">RAW REPLY (a part was missing):</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved:"</span><span class="p">,</span> <span class="p">[</span><span class="n">file_name</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]])</span>   <span class="c1"># file names of the 4 chunks</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">ANSWER:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">STATED REASONING:</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">"(the model wrote no 'Reasoning:' section)"</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">CHAIN OF THOUGHT (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'thinking'</span><span class="p">])</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> characters, first 800 shown):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"thinking"</span><span class="p">][:</span><span class="mi">800</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40217c7d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e19c46a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Politics">Politics<a class="anchor-link" href="#Politics">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f82f5ca7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">show</span><span class="p">(</span><span class="s2">"politics"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=311a7f1e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Sport">Sport<a class="anchor-link" href="#Sport">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1f94815a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">show</span><span class="p">(</span><span class="s2">"sport"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b75d74f5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Cooking">Cooking<a class="anchor-link" href="#Cooking">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18b3ee67">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">show</span><span class="p">(</span><span class="s2">"cooking"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=927f0c8c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Travel">Travel<a class="anchor-link" href="#Travel">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=df7f2a85">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">show</span><span class="p">(</span><span class="s2">"travel"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=303e3a56">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-6---Simple-checks-of-the-reasoning">Step 6 - Simple checks of the reasoning<a class="anchor-link" href="#Step-6---Simple-checks-of-the-reasoning">¶</a></h2><p>Reading the reasoning is the main part of this problem, but a few numbers help compare the four subjects:</p>
+<h2 id="Step-6---Citation-precision-and-abstention-accuracy">Step 6 - Citation precision and abstention accuracy<a class="anchor-link" href="#Step-6---Citation-precision-and-abstention-accuracy">¶</a></h2><p>The Qwen LangChain lab's exercise 5 defines two measures:</p>
 <ul>
-<li><strong>Numbers grounded:</strong> every number in the ANSWER (for example 42.195, 75, 60) should appear in the retrieved context. A number that isn't there was made up or computed.</li>
-<li><strong>Quoted from context:</strong> the share of 5-word sequences of the stated REASONING that appear word for word in the context. High means the model quotes the passages; low means it paraphrases or adds its own words.</li>
-<li><strong>Thinking mentions the file:</strong> does the hidden thinking mention the file name or the <code>[Source: ...]</code> label, so it really looked at where the passage came from?</li>
-<li>the lengths of the stated reasoning and the hidden thinking, the source check, and the time.</li>
+<li><strong>Citation precision</strong> = correct cited labels / all cited labels. A cited file is correct if it is the file I expected for that question.</li>
+<li><strong>Abstention accuracy</strong> for questions the documents don't answer: did the model say <em>I don't know</em> instead of answering? For the four answerable questions it should <em>not</em> abstain.</li>
 </ul>
+<p>I also check every citation with the LangGraph lab's citation verifier (each cited file must be one of the retrieved files), and record how long the stated reasoning and the hidden thinking are. (<code>file_name</code> and <code>cited_files</code> are defined in Step 3, the same as in Problems 3 and 4.)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=36a98b59">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=af9fb34e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8378,34 +8246,26 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>   <span class="c1"># tables</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">numbers</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>   <span class="c1"># all numbers in a text, e.g. "42.195", "75", "60"</span>
-    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+(?:[.,]\d+)?"</span><span class="p">,</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">ngrams</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>   <span class="c1"># all sequences of n words, in lower case without punctuation</span>
-    <span class="n">words</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[a-z0-9']+"</span><span class="p">,</span> <span class="p">(</span><span class="n">text</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">-</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
-
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># one row per subject</span>
+<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span> <span class="o">+</span> <span class="p">[</span><span class="n">OUT_OF_SCOPE</span><span class="p">]:</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">replies</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"parts"</span><span class="p">]</span>
-    <span class="n">answer_numbers</span> <span class="o">=</span> <span class="n">numbers</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                           <span class="c1"># numbers in the answer</span>
-    <span class="n">grounded</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">answer_numbers</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"context"</span><span class="p">]]</span>     <span class="c1"># ... that are also in the context</span>
-    <span class="n">reasoning_ngrams</span> <span class="o">=</span> <span class="n">ngrams</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">])</span>
-    <span class="n">quoted</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reasoning_ngrams</span> <span class="o">&amp;</span> <span class="n">ngrams</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"context"</span><span class="p">]))</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">reasoning_ngrams</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>   <span class="c1"># share copied from context</span>
-    <span class="n">stem</span> <span class="o">=</span> <span class="n">expected</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".pdf"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">retrieved</span> <span class="o">=</span> <span class="p">[</span><span class="n">file_name</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]]</span>
+    <span class="n">cited</span> <span class="o">=</span> <span class="n">cited_files</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">])</span>        <span class="c1"># citations anywhere in the reply</span>
+    <span class="n">abstained</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"don.t know"</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">],</span> <span class="n">re</span><span class="o">.</span><span class="n">I</span><span class="p">))</span>   <span class="c1"># the lab's abstention sentence</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
         <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>
-        <span class="s2">"source ok"</span><span class="p">:</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"*` "</span><span class="p">)</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="k">else</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">"retrieval vote"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{}</span><span class="s2"> (</span><span class="si">{}</span><span class="s2">/4)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">source_from_retrieval</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"docs"</span><span class="p">])[:</span><span class="mi">2</span><span class="p">]),</span>
-        <span class="s2">"numbers grounded"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">grounded</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">answer_numbers</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="s2">"quoted from context"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">quoted</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="s2">"reasoning chars"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="s2">"cited"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="s2">"(none)"</span><span class="p">,</span>
+        <span class="s2">"citations verified"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">retrieved</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">),</span>
+        <span class="s2">"citation precision"</span><span class="p">:</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="n">expected</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">cited</span><span class="p">))</span> <span class="k">if</span> <span class="n">cited</span> <span class="ow">and</span> <span class="n">expected</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"should abstain"</span><span class="p">:</span> <span class="n">expected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"abstained"</span><span class="p">:</span> <span class="n">abstained</span><span class="p">,</span>
+        <span class="s2">"abstention correct"</span><span class="p">:</span> <span class="n">abstained</span> <span class="o">==</span> <span class="p">(</span><span class="n">expected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"reasoning chars"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"reasoning"</span><span class="p">]),</span>
         <span class="s2">"thinking chars"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"thinking"</span><span class="p">]),</span>
-        <span class="s2">"thinking mentions file"</span><span class="p">:</span> <span class="n">stem</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"thinking"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">"[Source"</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"thinking"</span><span class="p">],</span>
         <span class="s2">"seconds"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"seconds"</span><span class="p">]),</span>
     <span class="p">})</span>
 <span class="n">checks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Abstention accuracy: </span><span class="si">{</span><span class="n">checks</span><span class="p">[</span><span class="s1">'abstention correct'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span><span class="si">}</span><span class="s2"> questions"</span><span class="p">)</span>
 <span class="n">checks</span>
 </pre></div>
 </div>
@@ -8413,7 +8273,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=817a7960">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50d8ac15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8424,18 +8284,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdfe14ea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ead2412f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Appendix---Concepts-used-in-this-problem">Appendix - Concepts used in this problem<a class="anchor-link" href="#Appendix---Concepts-used-in-this-problem">¶</a></h2><p><strong>Chain of thought (CoT).</strong> Text that a model writes to work through a problem step by step before it gives the answer. Reasoning models like DeepSeek-R1 were trained with reinforcement learning to do this, because thinking first improves answers to harder questions.</p>
+<h2 id="Appendix---Concepts-used-in-this-problem">Appendix - Concepts used in this problem<a class="anchor-link" href="#Appendix---Concepts-used-in-this-problem">¶</a></h2><p><strong>Chain of thought (CoT).</strong> Text that a model writes to work through a problem step by step before it gives the answer. Reasoning models like DeepSeek-R1 were trained to do this, because thinking first improves answers to harder questions.</p>
 <p><em>Here:</em> the hidden thinking in <code>message.thinking</code> (because of <code>think=True</code>).</p>
 <p><strong>Stated reasoning vs hidden thinking.</strong> The stated reasoning is an explanation the model writes <em>for the reader</em> because the prompt asks for it, after it has already decided on the answer. It can be a tidy summary that leaves out the detours of the real process. The hidden thinking is closer to the actual process, but it is not a guaranteed record of how the network computed the answer either. Comparing the two is one way to judge whether the explanation is faithful.</p>
-<p><strong>Faithfulness and grounding.</strong> An explanation is <em>faithful</em> if it describes what the model really relied on. An answer is <em>grounded</em> if every claim in it is supported by the retrieved context. In RAG, a good reasoning step points to a specific passage (file and page) and says what in it answers the question.</p>
-<p><strong>Prompt engineering for reasoning.</strong> Asking only "explain your reasoning" often gives a vague paragraph. Naming what the explanation must contain (passages used, what they say, how they lead to the answer, what was ignored) and giving it a fixed label (<code>REASONING:</code>) makes the explanations more specific and easy to separate in code.</p>
-<p><strong>n-gram overlap.</strong> A simple way to measure copying: split both texts into all sequences of n consecutive words and count how many sequences of one text also appear in the other. With n = 5, a match almost always means real quoting, not chance.</p>
+<p><strong>Faithfulness and grounding.</strong> An explanation is <em>faithful</em> if it describes what the model really relied on. An answer is <em>grounded</em> if every claim in it is supported by the retrieved context. In RAG, a good reasoning step points to a specific passage (file) and says what in it answers the question.</p>
+<p><strong>Abstention.</strong> Saying "I don't know" when the context doesn't contain the answer. A RAG system that never abstains will make up answers to questions its documents can't answer (hallucination).</p>
+<p><strong>Prompt engineering for reasoning.</strong> Asking only "explain your reasoning" often gives a vague paragraph. Naming what the explanation must contain (passages used, what they say, how they lead to the answer) and giving it a fixed label (<code>Reasoning:</code>) makes the explanations more specific and easy to separate in code.</p>
 </div>
 </div>
 </div>

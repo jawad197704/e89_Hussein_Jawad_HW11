@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae7b28f0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1389fd42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,16 +7804,16 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-11---Problem-2">Assignment 11 - Problem 2<a class="anchor-link" href="#Assignment-11---Problem-2">¶</a></h1><h2 id="Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">Image and sentence embeddings with CLIP: a cat and a sheep<a class="anchor-link" href="#Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: find two images on the Internet, one with a cat and one with a sheep, write two short sentences describing each image, generate embeddings for the images and for the sentences, and compute the cosine similarities between the image embeddings and the sentence embeddings (four values). Then answer: is each image more similar to the sentences about its own animal than to the sentences about the other animal?</p>
-<p>To put images and text in the <strong>same</strong> vector space I use OpenAI's CLIP model, as in the lecture slides ("Use CLIP for Image Embeddings"). CLIP has an image encoder and a text encoder that were trained together, so an image and a sentence that describe the same thing get vectors that point in a similar direction. OpenAI's <code>text-embedding-3-small</code> model from Problem 3 can't be used here because it only embeds text.</p>
+<p>To put images and text in the <strong>same</strong> vector space I use OpenAI's CLIP model, exactly as in the lecture slides "Use CLIP for Image Embeddings" and "Generating Embeddings from Images". CLIP has an image encoder and a text encoder that were trained together, so an image and a sentence that describe the same thing get vectors that point in a similar direction. OpenAI's <code>text-embedding-3-small</code> model from Problem 3 can't be used here because it only embeds text.</p>
+<p><strong>Where the code comes from:</strong> <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The one-line NumPy check of the cosine formula is my own. The Colab / Drive set-up is from my Assignment 10 notebooks.</p>
 <p>Contents:</p>
 <ul>
 <li>Step 1 - Set up</li>
-<li>Step 2 - Download the two images</li>
+<li>Step 2 - The two images</li>
 <li>Step 3 - Two sentences for each image</li>
-<li>Step 4 - Generate the embeddings</li>
-<li>Step 5 - The four cosine similarities</li>
+<li>Step 4 - Generate the embeddings (lecture slide)</li>
+<li>Step 5 - The four cosine similarities (lecture slide)</li>
 <li>Step 6 - Is every animal more similar to itself?</li>
-<li>Step 7 - Extra: image-to-image and sentence-to-sentence similarity</li>
 <li>Observations</li>
 <li>Appendix - Concepts used in this problem</li>
 </ul>
@@ -7821,7 +7821,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10e53fd9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4bd94370">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7831,7 +7831,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=919607f3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=62d64459">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7839,15 +7839,15 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># sentence-transformers runs the CLIP model; Pillow opens the images; requests downloads them</span>
-<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">sentence</span><span class="o">-</span><span class="n">transformers</span> <span class="n">pillow</span> <span class="n">requests</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># sentence-transformers runs the CLIP model; Pillow opens the images (both used on the lecture slide)</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">sentence</span><span class="o">-</span><span class="n">transformers</span> <span class="n">pillow</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c4361ce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb09cb9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7857,7 +7857,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=04437d42">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a0617e4a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7877,30 +7877,29 @@ a.anchor-link {
     <span class="k">pass</span>                             <span class="c1"># not in Colab: stay in the current folder</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Working folder:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>               <span class="c1"># show the folder we are working in</span>
-<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                 <span class="c1"># folder for the two pictures</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"images folder :"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">"images"</span><span class="p">))</span>  <span class="c1"># where the pictures are saved</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"images found  :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"images"</span><span class="p">))</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"no images folder"</span><span class="p">)</span>   <span class="c1"># the two pictures</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5df96a8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5b63b9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-2---Download-the-two-images">Step 2 - Download the two images<a class="anchor-link" href="#Step-2---Download-the-two-images">¶</a></h2><p>I picked two photos from Wikimedia Commons, where the photos have free licenses:</p>
+<h2 id="Step-2---The-two-images">Step 2 - The two images<a class="anchor-link" href="#Step-2---The-two-images">¶</a></h2><p>I found the two photos on Wikimedia Commons, where photos have free licenses, and saved them in the <code>images</code> folder next to this notebook:</p>
 <ul>
-<li>cat: <a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg">File:Felis catus-cat on snow.jpg</a></li>
-<li>sheep: <a href="https://commons.wikimedia.org/wiki/File:Sheep_eating_grass_edit02.jpg">File:Sheep eating grass edit02.jpg</a></li>
+<li><code>images/cat.jpg</code> - <a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg">File:Felis catus-cat on snow.jpg</a></li>
+<li><code>images/sheep.jpg</code> - <a href="https://commons.wikimedia.org/wiki/File:Sheep_eating_grass_edit02.jpg">File:Sheep eating grass edit02.jpg</a></li>
 </ul>
-<p>The <code>Special:FilePath/&lt;file name&gt;?width=800</code> address on Commons redirects to an 800-pixel-wide copy of the file. Wikimedia asks programs to send a <code>User-Agent</code> header, so I add one. A file that is already in <code>images/</code> is not downloaded again. (If a download fails, the picture can also be saved by hand into <code>images/</code> as <code>cat.jpg</code> or <code>sheep.jpg</code>.)</p>
+<p><code>Image.open()</code> opens them, as on the lecture slide. I show a small copy of each one here.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c41d6b76">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3036578f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7908,41 +7907,25 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>                 <span class="c1"># HTTP downloads</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>           <span class="c1"># open and show images</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span> <span class="c1"># draw the images side by side</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>   <span class="c1"># opens images (same import as on the lecture slide)</span>
 
-<span class="n">COMMONS</span> <span class="o">=</span> <span class="s2">"https://commons.wikimedia.org/wiki/Special:FilePath/"</span>   <span class="c1"># redirects to the actual image file</span>
-<span class="n">IMAGES</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># animal -&gt; (local file, address of the picture on Commons)</span>
-    <span class="s2">"cat"</span><span class="p">:</span>   <span class="p">(</span><span class="s2">"images/cat.jpg"</span><span class="p">,</span>   <span class="n">COMMONS</span> <span class="o">+</span> <span class="s2">"Felis_catus-cat_on_snow.jpg?width=800"</span><span class="p">),</span>
-    <span class="s2">"sheep"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"images/sheep.jpg"</span><span class="p">,</span> <span class="n">COMMONS</span> <span class="o">+</span> <span class="s2">"Sheep_eating_grass_edit02.jpg?width=800"</span><span class="p">),</span>
-<span class="p">}</span>
-<span class="n">HEADERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"User-Agent"</span><span class="p">:</span> <span class="s2">"CSCI-E89-homework-notebook/1.0 (student exercise)"</span><span class="p">}</span>   <span class="c1"># Wikimedia asks for a User-Agent</span>
+<span class="n">IMAGE_FILES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"images/cat.jpg"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"images/sheep.jpg"</span><span class="p">}</span>   <span class="c1"># animal -&gt; picture file</span>
+<span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">IMAGE_FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># stop with a clear message if a picture is missing</span>
+    <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> not found - save the </span><span class="si">{</span><span class="n">animal</span><span class="si">}</span><span class="s2"> picture there first"</span>
 
-<span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span> <span class="ow">in</span> <span class="n">IMAGES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># get each picture</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>                                     <span class="c1"># download only if it's not there yet</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">HEADERS</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>           <span class="c1"># follow the redirect to the file</span>
-        <span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>                                         <span class="c1"># stop with an error if the download failed</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>                                  <span class="c1"># save the bytes as a .jpg file</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> KB)"</span><span class="p">)</span>   <span class="c1"># file and its size</span>
-
-<span class="n">images</span> <span class="o">=</span> <span class="p">{</span><span class="n">animal</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">)</span> <span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span> <span class="ow">in</span> <span class="n">IMAGES</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>   <span class="c1"># open as RGB pictures</span>
-
-<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>   <span class="c1"># two pictures next to each other</span>
-<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">animal</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">images</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>                                 <span class="c1"># draw the picture</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">animal</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">img</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">img</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># name and size in pixels</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>                                 <span class="c1"># no axes around a photo</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">animal</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">IMAGE_FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>   <span class="c1"># show each picture</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>                                    <span class="c1"># open the picture</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">animal</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">img</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">img</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> pixels"</span><span class="p">)</span>   <span class="c1"># file and size</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>                                        <span class="c1"># a copy, so the original isn't changed</span>
+    <span class="n">small</span><span class="o">.</span><span class="n">thumbnail</span><span class="p">((</span><span class="mi">350</span><span class="p">,</span> <span class="mi">350</span><span class="p">))</span>                               <span class="c1"># at most 350 pixels wide or high</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">small</span><span class="p">)</span>                                            <span class="c1"># show it in the notebook</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27d7f40d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c60b4b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7952,7 +7935,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3d8974db">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a87198b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7972,18 +7955,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec71ac93">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ac96686">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-4---Generate-the-embeddings">Step 4 - Generate the embeddings<a class="anchor-link" href="#Step-4---Generate-the-embeddings">¶</a></h2><p>I use the code from the lecture slide "Generating Embeddings from Images": <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, then <code>model.encode(Image.open(...))</code> for each image and <code>model.encode([...])</code> for the list of sentences. <code>model.encode()</code> sends a PIL image through CLIP's image encoder and a string through its text encoder. Both encoders end in the same 512-dimensional space.</p>
-<p>CLIP resizes and crops every image to 224 x 224 pixels and normalizes the colors itself, so I can pass the pictures as they are.</p>
+<h2 id="Step-4---Generate-the-embeddings-(lecture-slide)">Step 4 - Generate the embeddings (lecture slide)<a class="anchor-link" href="#Step-4---Generate-the-embeddings-(lecture-slide)">¶</a></h2><p>This is the code from the lecture slide: <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, then <code>model.encode(Image.open(...))</code> for an image and <code>model.encode([...])</code> for a list of sentences. <code>model.encode()</code> sends a picture through CLIP's image encoder and a string through its text encoder. Both encoders end in the same 512-dimensional space. CLIP resizes and crops every picture to 224 x 224 pixels itself, so the pictures can be passed as they are.</p>
+<p>The slide encodes one image; I have two, so I encode each one the same way and stack the two vectors with NumPy.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=70e4bf11">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7a27c403">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7991,40 +7974,38 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                                  <span class="c1"># vector math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># loads and runs the CLIP model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>                                   <span class="c1"># same import as on the lecture slide</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                                      <span class="c1"># stack the two image vectors, and the check in step 5</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># lecture slide</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">'openai/clip-vit-base-patch32'</span><span class="p">)</span>   <span class="c1"># the lecture's model: CLIP ViT-B/32 (downloaded once)</span>
 
-<span class="n">ANIMALS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">]</span>                                     <span class="c1"># fixed order for rows and columns</span>
-<span class="c1"># Encode an image (as on the slide), once for each picture, and stack the two vectors into one array</span>
-<span class="n">image_emb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">IMAGES</span><span class="p">[</span><span class="n">a</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">])</span>
-<span class="c1"># Encode text descriptions (as on the slide): a list of strings -&gt; one vector per description</span>
+<span class="n">ANIMALS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">]</span>   <span class="c1"># fixed order for rows and columns</span>
+<span class="c1"># Encode an image (lecture slide), once for each picture</span>
+<span class="n">image_emb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">IMAGE_FILES</span><span class="p">[</span><span class="n">a</span><span class="p">]))</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">])</span>
+<span class="c1"># Encode text descriptions (lecture slide): a list of strings -&gt; one vector per description</span>
 <span class="n">text_emb</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">([</span><span class="n">SENTENCES</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">])</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Image embeddings :"</span><span class="p">,</span> <span class="n">image_emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>     <span class="c1"># (2 pictures, 512 numbers each)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Text embeddings  :"</span><span class="p">,</span> <span class="n">text_emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>      <span class="c1"># (2 descriptions, 512 numbers each)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Cat image, first 8 values:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">image_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">8</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>   <span class="c1"># what an embedding looks like</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Image embeddings:"</span><span class="p">,</span> <span class="n">image_emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>    <span class="c1"># (2 pictures, 512 numbers each)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Text embeddings :"</span><span class="p">,</span> <span class="n">text_emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>     <span class="c1"># (2 descriptions, 512 numbers each)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3cb724af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7be5e4c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-5---The-four-cosine-similarities">Step 5 - The four cosine similarities<a class="anchor-link" href="#Step-5---The-four-cosine-similarities">¶</a></h2><p>Cosine similarity is the cosine of the angle between two vectors:</p>
+<h2 id="Step-5---The-four-cosine-similarities-(lecture-slide)">Step 5 - The four cosine similarities (lecture slide)<a class="anchor-link" href="#Step-5---The-four-cosine-similarities-(lecture-slide)">¶</a></h2><p>Cosine similarity is the cosine of the angle between two vectors:</p>
 <p>$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}$$</p>
-<p>It is 1 when the vectors point the same way, 0 when they are unrelated (perpendicular) and -1 when they point in opposite directions. As on the lecture slide, I compute the four values with <code>model.similarity(image_emb, text_emb)</code> (its default similarity function is cosine), and I check them by computing the formula above myself with NumPy.</p>
+<p>It is 1 when the vectors point the same way, 0 when they are unrelated and -1 when they point in opposite directions. As on the lecture slide, <code>model.similarity(image_emb, text_emb)</code> computes it for every image-sentence pair (cosine is its default). Then I check one of the four values with the formula above in NumPy.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b9fe5de7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2d0bfa87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8032,68 +8013,34 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>   <span class="c1"># tables</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">cosine</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>   <span class="c1"># cosine similarity of two vectors</span>
-    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>   <span class="c1"># dot product / (length * length)</span>
-
-<span class="c1">#Compute cosine similarities (lecture slide)</span>
-<span class="n">similarity_scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">image_emb</span><span class="p">,</span> <span class="n">text_emb</span><span class="p">)</span>   <span class="c1"># 2 x 2 tensor: rows = images, columns = sentences</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1">#Compute cosine similarities (lecture slide)</span>
+<span class="n">similarity_scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">image_emb</span><span class="p">,</span> <span class="n">text_emb</span><span class="p">)</span>   <span class="c1"># 2 x 2: rows = images, columns = sentences</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">)</span>                                     <span class="c1"># printed the same way as on the slide</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">image_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>          <span class="c1"># the four values with labels</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">text_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> image vs </span><span class="si">{</span><span class="n">text_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> sentences: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="n">sim</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>   <span class="c1"># the same four values as a labelled table</span>
-    <span class="n">similarity_scores</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>                       <span class="c1"># tensor -&gt; NumPy array</span>
-    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> image"</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">],</span>           <span class="c1"># row labels</span>
-    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> sentences"</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">],</span>     <span class="c1"># column labels</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cosine similarity, image (row) vs sentences (column):"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>   <span class="c1"># the four values</span>
-
-<span class="n">mine</span> <span class="o">=</span> <span class="p">[[</span><span class="n">cosine</span><span class="p">(</span><span class="n">image_emb</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">text_emb</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>   <span class="c1"># my own NumPy calculation</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Same as my NumPy cosine:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">mine</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">))</span>      <span class="c1"># should be True</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4d36bf58">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>                  <span class="c1"># small heatmap of the 2x2 table</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">)</span>                    <span class="c1"># darker = more similar</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">sim</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>                          <span class="c1"># sentences on the x axis</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">sim</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>                            <span class="c1"># images on the y axis</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sim</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>   <span class="c1"># write the value in each cell</span>
-                <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span> <span class="k">if</span> <span class="n">sim</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">sim</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"black"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"CLIP cosine similarity"</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">image_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">text_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                         <span class="c1"># cat image and cat sentences</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>           <span class="c1"># the formula above</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Check with the formula (cat image vs cat sentences): </span><span class="si">{</span><span class="n">check</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># same as the first value</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=371e7e61">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb3a1c9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-6---Is-every-animal-more-similar-to-itself?">Step 6 - Is every animal more similar to itself?<a class="anchor-link" href="#Step-6---Is-every-animal-more-similar-to-itself?">¶</a></h2><p>The question is whether the matching pairs (cat image + cat sentences, sheep image + sheep sentences, the diagonal of the table) have higher similarity than the mixed pairs (off the diagonal). I check it from both sides: for each image, which description is closer, and for each description, which image is closer.</p>
-<p>CLIP was trained to tell the right caption from wrong ones by turning the similarities (multiplied by a learned scale of 100) into probabilities with a softmax. I show those probabilities too, because they make the differences easier to see than the raw cosine values.</p>
+<h2 id="Step-6---Is-every-animal-more-similar-to-itself?">Step 6 - Is every animal more similar to itself?<a class="anchor-link" href="#Step-6---Is-every-animal-more-similar-to-itself?">¶</a></h2><p>The matching pairs are cat image + cat sentences and sheep image + sheep sentences. The question is whether they have higher similarity than the mixed pairs. I check it from both sides: for each image, which description is closer, and for each description, which image is closer.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ea4ddcd1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=431f1a01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8101,57 +8048,21 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">values</span>   <span class="c1"># the 2x2 numbers: S[image, sentence]</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">similarity_scores</span>   <span class="c1"># S[image][sentence]</span>
 
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>   <span class="c1"># look at each image (row)</span>
-    <span class="n">other</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span>                 <span class="c1"># index of the other animal</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> image : own sentences </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">ANIMALS</span><span class="p">[</span><span class="n">other</span><span class="p">]</span><span class="si">}</span><span class="s2"> sentences </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-          <span class="sa">f</span><span class="s2">" -&gt; own animal closer: </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">]</span><span class="si">}</span><span class="s2">  (difference </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">]</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>   <span class="c1"># look at each description (column)</span>
-    <span class="n">other</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">j</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> sentences: own image </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">ANIMALS</span><span class="p">[</span><span class="n">other</span><span class="p">]</span><span class="si">}</span><span class="s2"> image </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">other</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-          <span class="sa">f</span><span class="s2">" -&gt; own animal closer: </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="n">other</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Both matching pairs higher than both mixed pairs:"</span><span class="p">,</span>
-      <span class="nb">min</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]))</span>   <span class="c1"># the strictest version of the question</span>
-
-<span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">S</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># CLIP-style softmax over the two descriptions</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Probability that a description belongs to the image (each row sums to 1):"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat image   closer to cat sentences than to sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image closer to sheep sentences than to cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat sentences   closer to cat image than to sheep image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep sentences closer to sheep image than to cat image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"both matching pairs higher than both mixed pairs          :"</span><span class="p">,</span>
+      <span class="nb">bool</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])))</span>   <span class="c1"># the strictest version of the question</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72c60a67">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-7---Extra:-image-to-image-and-sentence-to-sentence-similarity">Step 7 - Extra: image-to-image and sentence-to-sentence similarity<a class="anchor-link" href="#Step-7---Extra:-image-to-image-and-sentence-to-sentence-similarity">¶</a></h2><p>To understand the size of the numbers in Step 5, I also compare the two images with each other and the two descriptions with each other. Both pictures are photos of four-legged animals outdoors, and both descriptions are similar English sentences, so these values show how similar two <em>different</em> things are inside the same modality.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d63fa296">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cat image vs sheep image         : </span><span class="si">{</span><span class="n">cosine</span><span class="p">(</span><span class="n">image_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">image_emb</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># image to image</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cat sentences vs sheep sentences : </span><span class="si">{</span><span class="n">cosine</span><span class="p">(</span><span class="n">text_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">text_emb</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>     <span class="c1"># text to text</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"average matching image-sentence  : </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>          <span class="c1"># from Step 5</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73c90456">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f8d7acd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8162,7 +8073,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8a96f24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31245466">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8173,8 +8084,7 @@ a.anchor-link {
 <p><strong>CLIP (Contrastive Language-Image Pre-training).</strong> A model from OpenAI made of two encoders: a Vision Transformer for images and a Transformer for text. It was trained on about 400 million image-caption pairs from the Internet. In training, the embedding of each image was pulled toward the embedding of its own caption and pushed away from the captions of the other images in the batch (contrastive learning). That is why images and texts end up in the same space and can be compared directly.</p>
 <p><em>Here:</em> <code>openai/clip-vit-base-patch32</code> = ViT-B/32 image encoder (the image is cut into 32 x 32 pixel patches) with 512-dimensional output.</p>
 <p><strong>Cosine similarity.</strong> The cosine of the angle between two vectors: dot product divided by the product of the lengths. It ignores the length of the vectors and only compares their direction. It goes from -1 to 1.</p>
-<p><strong>Why the image-text values are small.</strong> Image vectors and text vectors from CLIP sit in two separate regions of the shared space (this is called the <em>modality gap</em>). Because of that, even a perfect caption usually has a cosine similarity of only about 0.25-0.35 with its image, while two images (or two sentences) are often 0.5 or more similar to each other. So the values must be compared with each other, not with 1.</p>
-<p><strong>Softmax with temperature (logit scale).</strong> CLIP multiplies the cosine similarities by a learned scale of about 100 and applies a softmax, which turns them into probabilities that sum to 1. A difference of 0.05 in cosine similarity becomes a factor of e^5 ≈ 150 between the two probabilities. This is how CLIP does zero-shot classification: the class whose text is most similar to the image wins.</p>
+<p><strong>Why the image-text values are small.</strong> CLIP's image vectors and text vectors sit in two separate regions of the shared space. Because of that, even a perfect caption usually has a cosine similarity of only about 0.25-0.35 with its image (the lecture slide's best match was 0.3047). So the four values must be compared with each other, not with 1.</p>
 </div>
 </div>
 </div>

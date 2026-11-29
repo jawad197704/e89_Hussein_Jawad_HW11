@@ -1,7 +1,7 @@
 # secrets - never commit your OpenAI key
 .env
-# Chroma database built by Problem 3 (rebuilt on every run)
-vectorstore_hw11/
+# Chroma database built by Problem 3
+vectorstore/
 # Jupyter / Python clutter
 .ipynb_checkpoints/
 __pycache__/
