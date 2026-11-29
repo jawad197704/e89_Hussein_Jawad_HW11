@@ -28,7 +28,7 @@
    - `images/sheep.jpg` - from https://commons.wikimedia.org/wiki/File:Sheep_eating_grass_edit02.jpg
 
    (Open the page, click the picture or "Original file", then right-click → Save image as.) If you use other pictures, update the links in Step 2 and the sentences in Step 3 of the notebook.
-4. Open the notebook in Colab (it can be anywhere; it moves into the HW11 folder itself), **Runtime → Change runtime type → CPU** is enough, then **Runtime → Run all**. The first cell after the install mounts Google Drive (Colab asks for permission) and moves into the HW11 folder. Problem 2 downloads the CLIP model (about 600 MB) the first time.
+4. Open the notebook in Colab (it can be anywhere; it moves into the HW11 folder itself), choose **Runtime → Change runtime type → L4 GPU** (I use the L4 for all five problems; a CPU is also enough for Problems 1-3), then **Runtime → Run all**. The first cell after the install mounts Google Drive (Colab asks for permission) and moves into the HW11 folder. Problem 2 downloads the CLIP model (about 600 MB) the first time.
 5. **File → Download → Download .ipynb**.
 
 ## Problems 4 and 5 - how to run them (Google Colab with a GPU)
@@ -36,7 +36,7 @@
 These use the models from `Lab11_RAG_with_Ollama.ipynb`, `deepseek-r1:8b` and `nomic-embed-text:latest`, running in Ollama on the Colab machine.
 
 1. Use the same Drive folder as Problems 1-3 (it must contain `data/`). No `.env` is needed.
-2. Open the notebook in Colab and choose **Runtime → Change runtime type → T4 GPU**.
+2. Open the notebook in Colab and choose **Runtime → Change runtime type → L4 GPU**.
 3. **Runtime → Run all**. The notebook:
    - checks the GPU, installs the Python packages and mounts Google Drive (Colab asks for permission);
    - installs Ollama with the lab's Linux command, starts the Ollama server in the background, and pulls the two models (about 5.5 GB, a few minutes);
@@ -49,7 +49,7 @@ Every new Colab session starts with a clean machine, so Ollama and the models ar
 
 | Problem | Fix |
 |---|---|
-| `nvidia-smi: command not found` or no GPU listed | The runtime has no GPU: **Runtime → Change runtime type → T4 GPU**, then run all again |
+| `nvidia-smi: command not found` or no GPU listed | The runtime has no GPU: **Runtime → Change runtime type → L4 GPU**, then run all again |
 | `Ollama did not start` | Look at `/content/ollama.log` (Colab's file browser, left side) and run the cell again |
-| Answers are very slow | The runtime has no GPU: **Runtime → Change runtime type → T4 GPU**, then run all again |
+| Answers are very slow | The runtime has no GPU: **Runtime → Change runtime type → L4 GPU**, then run all again |
 | `expected 4 PDFs in data/*/, found 0` | `PROJECT_DIR` doesn't point to the folder that contains `data/` |
