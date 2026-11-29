@@ -19,7 +19,7 @@
 ## Problems 1, 2 and 3 - how to run them (Google Colab)
 
 1. Put the repo folder (with `data/`) in Google Drive as `MyDrive/CSCI-E-89-1-Deep-Learning/HW11`. If it's somewhere else, change `PROJECT_DIR` in the notebooks.
-2. For Problems 1 and 3, make a `.env` file in that folder (same folder as the notebooks), the same as in Assignment 10:
+2. For Problems 1 and 3, make a `.env` file in that HW11 folder, the same as in Assignment 10 (it's in `.gitignore`, so it is never committed):
    ```
    OPENAI_API_KEY=sk-...
    ```
@@ -28,7 +28,7 @@
    - `images/sheep.jpg` - from https://commons.wikimedia.org/wiki/File:Sheep_eating_grass_edit02.jpg
 
    (Open the page, click the picture or "Original file", then right-click → Save image as.) If you use other pictures, update the links in Step 2 and the sentences in Step 3 of the notebook.
-4. Open the notebook in Colab, **Runtime → Change runtime type → CPU** is enough, then **Runtime → Run all**. The first cell after the install mounts Google Drive (Colab asks for permission) and moves into the HW11 folder. Problem 2 downloads the CLIP model (about 600 MB) the first time.
+4. Open the notebook in Colab (it can be anywhere; it moves into the HW11 folder itself), **Runtime → Change runtime type → CPU** is enough, then **Runtime → Run all**. The first cell after the install mounts Google Drive (Colab asks for permission) and moves into the HW11 folder. Problem 2 downloads the CLIP model (about 600 MB) the first time.
 5. **File → Download → Download .ipynb**.
 
 ## Problems 4 and 5 - how to run them (Google Colab with a GPU)
@@ -53,13 +53,3 @@ Every new Colab session starts with a clean machine, so Ollama and the models ar
 | `Ollama did not start` | Look at `/content/ollama.log` (Colab's file browser, left side) and run the cell again |
 | Answers are very slow | The runtime has no GPU: **Runtime → Change runtime type → T4 GPU**, then run all again |
 | `expected 4 PDFs in data/*/, found 0` | `PROJECT_DIR` doesn't point to the folder that contains `data/` |
-
-To run Problems 4-5 on a PC with the Ollama app instead, skip the GPU, Drive and "Install and start Ollama" cells, and start Jupyter in the repo folder.
-
-## Running locally (all problems)
-
-```bash
-pip install -r requirements.txt
-```
-
-Keep `.env` next to the notebooks. It's in `.gitignore`, so it never gets committed.
