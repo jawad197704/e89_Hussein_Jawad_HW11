@@ -13,7 +13,6 @@ pandas
 sentence-transformers
 pillow
 ollama
-gradio
 reportlab
 jupyter
 nbconvert

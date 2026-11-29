@@ -43,7 +43,7 @@ These use the models from `Lab11_RAG_with_Ollama.ipynb`, `deepseek-r1:8b` and `n
 3. **Runtime → Run all**. The notebook:
    - checks the GPU, installs the Python packages and mounts Google Drive (Colab asks for permission);
    - installs Ollama with the lab's Linux command, starts the Ollama server in the background, and pulls the two models (about 5.5 GB, a few minutes);
-   - runs the RAG experiment. Problem 4 makes 8 calls to `deepseek-r1:8b` and Problem 5 makes 5.
+   - runs the RAG experiment. Problem 4 makes 8 calls to `deepseek-r1:8b` and Problem 5 makes 4.
 4. **File → Download → Download .ipynb**.
 
 Every new Colab session starts with a clean machine, so Ollama and the models are installed again each time (the set-up cells do this). If Colab disconnects in the middle, run all the cells again.
@@ -54,9 +54,8 @@ Every new Colab session starts with a clean machine, so Ollama and the models ar
 |---|---|
 | `nvidia-smi: command not found` or no GPU listed | The runtime has no GPU: **Runtime → Change runtime type → T4 GPU**, then run all again |
 | `Ollama did not start` | Look at `/content/ollama.log` (Colab's file browser, left side) and run the cell again |
-| `ollama ps` shows a large `CPU` share | The model didn't fit on the GPU (e.g. no GPU runtime); it still works, just much slower |
+| Answers are very slow | The runtime has no GPU: **Runtime → Change runtime type → T4 GPU**, then run all again |
 | `expected 4 PDFs in data/*/, found 0` | `PROJECT_DIR` doesn't point to the folder that contains `data/` |
-| Gradio is off | It is off by default (`RUN_GRADIO = False`); set it to `True` to try the web page inside Colab |
 
 To run Problems 4-5 on a PC with the Ollama app instead, skip the GPU, Drive and "Install and start Ollama" cells, and start Jupyter in the repo folder.
 

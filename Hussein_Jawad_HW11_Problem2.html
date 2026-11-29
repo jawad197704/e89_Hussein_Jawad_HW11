@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9153ec6d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d8834c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7805,7 +7805,7 @@ a.anchor-link {
 <h1 id="Assignment-11---Problem-2">Assignment 11 - Problem 2<a class="anchor-link" href="#Assignment-11---Problem-2">¶</a></h1><h2 id="Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">Image and sentence embeddings with CLIP: a cat and a sheep<a class="anchor-link" href="#Image-and-sentence-embeddings-with-CLIP:-a-cat-and-a-sheep">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: find two images on the Internet, one with a cat and one with a sheep, write two short sentences describing each image, generate embeddings for the images and for the sentences, and compute the cosine similarities between the image embeddings and the sentence embeddings (four values). Then answer: is each image more similar to the sentences about its own animal than to the sentences about the other animal?</p>
 <p>To put images and text in the <strong>same</strong> vector space I use OpenAI's CLIP model, exactly as in the lecture slides "Use CLIP for Image Embeddings" and "Generating Embeddings from Images". CLIP has an image encoder and a text encoder that were trained together, so an image and a sentence that describe the same thing get vectors that point in a similar direction. OpenAI's <code>text-embedding-3-small</code> model from Problem 3 can't be used here because it only embeds text.</p>
-<p><strong>Where the code comes from:</strong> <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The one-line NumPy check of the cosine formula is my own. The Colab / Drive set-up is from my Assignment 10 notebooks.</p>
+<p><strong>Where the code comes from:</strong> <code>SentenceTransformer('openai/clip-vit-base-patch32')</code>, <code>model.encode(Image.open(...))</code>, <code>model.encode([...])</code> and <code>model.similarity(image_emb, text_emb)</code> are from the lecture slide "Generating Embeddings from Images" (slide 46). The Colab / Drive set-up is from my Assignment 10 notebooks.</p>
 <p>Contents:</p>
 <ul>
 <li>Approach</li>
@@ -7822,7 +7822,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69c85bfb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=728e59ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7832,14 +7832,14 @@ a.anchor-link {
 <li><strong>Two pictures.</strong> Save a cat photo and a sheep photo from Wikimedia Commons in the <code>images</code> folder of my HW11 folder in Google Drive, and open them with <code>Image.open()</code>.</li>
 <li><strong>Two descriptions.</strong> Write two short sentences about each picture. Each description is one text, so there are two image vectors and two text vectors, and 2 x 2 = 4 pairs.</li>
 <li><strong>Embeddings in one space.</strong> Encode the pictures and the descriptions with CLIP (<code>openai/clip-vit-base-patch32</code>), using the code from the lecture slide. CLIP's image encoder and text encoder were trained together, so a picture and a sentence about the same thing get vectors that point in a similar direction.</li>
-<li><strong>Four cosine similarities.</strong> <code>model.similarity(image_emb, text_emb)</code> gives a 2 x 2 table of cosine similarities, as on the slide. I check one value with the cosine formula in NumPy.</li>
-<li><strong>Answer the question.</strong> Compare the matching pairs (cat-cat, sheep-sheep) with the mixed pairs (cat-sheep, sheep-cat), from the image side and from the sentence side.</li>
+<li><strong>Four cosine similarities.</strong> <code>model.similarity(image_emb, text_emb)</code> gives a 2 x 2 table of cosine similarities, as on the slide.</li>
+<li><strong>Answer the question.</strong> Compare the matching pairs (cat-cat, sheep-sheep) with the mixed pairs (cat-sheep, sheep-cat).</li>
 </ol>
 <h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p><code>sentence-transformers</code> loads CLIP from Hugging Face (the lecture uses this library for CLIP). No API key is needed: the model (about 600 MB) is downloaded once and runs on the Colab machine. A CPU runtime is enough for two images.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fd99c806">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d182be27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7855,7 +7855,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eaff8ee7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c4c98afc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,7 +7865,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=35d3b144">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4c9a6ca7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7888,7 +7888,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fee783da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04254083">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7903,7 +7903,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bf4a7dee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=64d0612d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7929,7 +7929,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0dee924">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=103c3041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7939,7 +7939,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3711a112">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ef1924ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7959,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4000032f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed9b59e1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7970,7 +7970,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4eec6422">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=215d8b71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7978,7 +7978,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                                      <span class="c1"># stack the two image vectors, and the check in step 5</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                                      <span class="c1"># stack the two image vectors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># lecture slide</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">'openai/clip-vit-base-patch32'</span><span class="p">)</span>   <span class="c1"># the lecture's model: CLIP ViT-B/32 (downloaded once)</span>
@@ -7997,7 +7997,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a43e3076">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52983831">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8005,11 +8005,11 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Step-5---The-four-cosine-similarities-(lecture-slide)">Step 5 - The four cosine similarities (lecture slide)<a class="anchor-link" href="#Step-5---The-four-cosine-similarities-(lecture-slide)">¶</a></h2><p>Cosine similarity is the cosine of the angle between two vectors:</p>
 <p>$$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}$$</p>
-<p>It is 1 when the vectors point the same way, 0 when they are unrelated and -1 when they point in opposite directions. As on the lecture slide, <code>model.similarity(image_emb, text_emb)</code> computes it for every image-sentence pair (cosine is its default). Then I check one of the four values with the formula above in NumPy.</p>
+<p>It is 1 when the vectors point the same way, 0 when they are unrelated and -1 when they point in opposite directions. As on the lecture slide, <code>model.similarity(image_emb, text_emb)</code> computes it for every image-sentence pair (cosine is its default).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1b208ead">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=68652952">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8024,27 +8024,23 @@ a.anchor-link {
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">image_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>          <span class="c1"># row i = picture i</span>
     <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">text_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>       <span class="c1"># column j = description j</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> image vs </span><span class="si">{</span><span class="n">text_animal</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> sentences: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># one value with its label</span>
-
-<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">image_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">text_emb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                         <span class="c1"># cat image and cat sentences</span>
-<span class="n">check</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>           <span class="c1"># the formula above</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Check with the formula (cat image vs cat sentences): </span><span class="si">{</span><span class="n">check</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># same as the first value</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33691f12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c43216e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-6---Is-every-animal-more-similar-to-itself?">Step 6 - Is every animal more similar to itself?<a class="anchor-link" href="#Step-6---Is-every-animal-more-similar-to-itself?">¶</a></h2><p>The matching pairs are cat image + cat sentences and sheep image + sheep sentences. The question is whether they have higher similarity than the mixed pairs. I check it from both sides: for each image, which description is closer, and for each description, which image is closer.</p>
+<h2 id="Step-6---Is-every-animal-more-similar-to-itself?">Step 6 - Is every animal more similar to itself?<a class="anchor-link" href="#Step-6---Is-every-animal-more-similar-to-itself?">¶</a></h2><p>The matching pairs are cat image + cat sentences and sheep image + sheep sentences. The question is whether they have higher similarity than the mixed pairs (cat image + sheep sentences, sheep image + cat sentences).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=97e3d5d2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d9d4e6a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8054,11 +8050,9 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">similarity_scores</span>   <span class="c1"># S[image][sentence]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"cat image   closer to cat sentences than to sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># row 0: cat image</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image closer to sheep sentences than to cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># row 1: sheep image</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"cat sentences   closer to cat image than to sheep image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># column 0: cat sentences</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep sentences closer to sheep image than to cat image   :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># column 1: sheep sentences</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"both matching pairs higher than both mixed pairs          :"</span><span class="p">,</span>                            <span class="c1"># the strictest version:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cat image:   cat sentences more similar than sheep sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span>   <span class="c1"># row 0: cat image</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sheep image: sheep sentences more similar than cat sentences:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span>   <span class="c1"># row 1: sheep image</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"both matching pairs higher than both mixed pairs:"</span><span class="p">,</span>                                        <span class="c1"># all four values together:</span>
       <span class="nb">bool</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])))</span>   <span class="c1"># lowest matching value &gt; highest mixed value</span>
 </pre></div>
 </div>
@@ -8066,7 +8060,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=854023d9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f97d8155">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8077,7 +8071,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff83051c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06d84b57">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

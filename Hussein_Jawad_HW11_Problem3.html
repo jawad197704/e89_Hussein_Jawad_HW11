@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d181b741">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e0fdf85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7814,7 +7814,7 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<td>imports, <code>PyPDFLoader</code>, <code>RecursiveCharacterTextSplitter(1000, 200)</code>, <code>OpenAIEmbeddings("text-embedding-3-small")</code>, <code>Chroma.from_documents(..., persist_directory="./vectorstore")</code>, loading the store again, <code>as_retriever(k=4)</code>, <code>ChatOpenAI("gpt-6.1-sol", temperature=1)</code>, <code>ask_question</code> and its prompt</td>
+<td>imports, <code>PyPDFLoader</code>, <code>RecursiveCharacterTextSplitter(1000, 200)</code>, <code>OpenAIEmbeddings("text-embedding-3-small")</code>, <code>Chroma.from_documents(..., persist_directory="./vectorstore")</code>, <code>as_retriever(k=4)</code>, <code>ChatOpenAI("gpt-6.1-sol", temperature=1)</code>, <code>ask_question</code> and its prompt</td>
 <td><code>Lecture11_RAG_with_OpenAI.ipynb</code> / <code>Lab11_RAG_with_OpenAI.ipynb</code></td>
 </tr>
 <tr>
@@ -7828,10 +7828,6 @@ a.anchor-link {
 <tr>
 <td><code>format_context</code>, <code>GROUNDING_INSTRUCTIONS</code>, <code>ask_with_sources</code></td>
 <td><code>Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb</code></td>
-</tr>
-<tr>
-<td>citation verifier and citation precision</td>
-<td>exercises in the Qwen LangGraph and LangChain lab notebooks</td>
 </tr>
 <tr>
 <td>Colab / Drive and <code>.env</code> set-up</td>
@@ -7857,7 +7853,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5f0ae30">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=861e1deb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7869,16 +7865,16 @@ a.anchor-link {
 <li><strong>Visual check (lecture chatbot).</strong> For each of the four questions, the lecture's <code>ask_question</code> retrieves the 4 most similar chunks, asks <code>gpt-6.1-sol</code> to answer only from them, and prints the ANSWER and the SOURCES (the metadata of the 4 chunks). I read the output and judge whether the answer is right and came from the right file.</li>
 <li><strong>Finding the source in code.</strong> I use two independent signals:<ul>
 <li><strong>what was retrieved:</strong> the <code>source</code> in the metadata of the retrieved chunks. This is always available and needs no extra model call;</li>
-<li><strong>what the model cites:</strong> the Qwen lab's <code>GROUNDING_INSTRUCTIONS</code> make the model cite the file name in <code>[square brackets]</code>. A regular expression finds the cited files. The labs' citation verifier checks that each one was actually retrieved, and citation precision checks that it is the expected file.</li>
+<li><strong>what the model cites:</strong> the Qwen lab's <code>GROUNDING_INSTRUCTIONS</code> make the model cite the file name in <code>[square brackets]</code>, and a regular expression finds the cited files.</li>
 </ul>
 </li>
-<li><strong>Summary table.</strong> One row per question with both signals side by side.</li>
+<li><strong>Summary table.</strong> One row per question: the expected file, the top retrieved file and the cited file, and whether each is correct.</li>
 </ol>
 <h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>The lecture installs <code>langchain_openai</code>, <code>langchain_chroma</code> and <code>pypdf</code>, and imports the PDF loader from <code>langchain_classic</code>, so I install <code>langchain-classic</code> too (with <code>langchain-community</code>, which holds the loader classes it imports).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0f0aa744">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=def1aaa9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7894,7 +7890,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34850ab0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb0449d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7900,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=80dfce83">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0aa689ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7926,7 +7922,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6e5c7688">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=33111579">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7948,7 +7944,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ab5a855">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf044d3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7958,7 +7954,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1e98b6ff">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c61c3d15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7976,7 +7972,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=380cbd85">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70a14893">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7994,7 +7990,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b8dd9245">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=06864fbe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8014,7 +8010,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06392693">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e03ca57">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8024,7 +8020,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=818a3fba">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b59c13da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8046,7 +8042,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=905b9463">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7000ead8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8056,7 +8052,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0f583f76">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0010d901">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8071,15 +8067,13 @@ a.anchor-link {
     <span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'chunk_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>   <span class="c1"># stored in the metadata, so it travels with the chunk</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span><span class="si">}</span><span class="s2"> pages -&gt; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span><span class="si">}</span><span class="s2"> chunks"</span><span class="p">)</span>   <span class="c1"># how many chunks the splitter made</span>
-<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chunks</span><span class="p">:</span>                                     <span class="c1"># which file each chunk comes from</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  chunk </span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'chunk_id'</span><span class="p">]</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="si">}</span><span class="s2">, page </span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'page'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># number, file, page</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3edc7798">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cb66fce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8090,7 +8084,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1cea757a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0051f521">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8114,17 +8108,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93e99cc0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1ec4c09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-6---The-RAG-chatbot-from-the-lecture">Step 6 - The RAG chatbot from the lecture<a class="anchor-link" href="#Step-6---The-RAG-chatbot-from-the-lecture">¶</a></h2><p>This is the second half of the lecture notebook: open the saved vector database again, create a retriever that returns the 4 most similar chunks, configure the model (<code>gpt-6.1-sol</code>, <code>temperature=1</code>), and define <code>ask_question</code>, which retrieves chunks, puts them in the prompt and prints the ANSWER and the SOURCES (the metadata of each retrieved chunk). The only change is that I open my collection by its name.</p>
+<h2 id="Step-6---The-RAG-chatbot-from-the-lecture">Step 6 - The RAG chatbot from the lecture<a class="anchor-link" href="#Step-6---The-RAG-chatbot-from-the-lecture">¶</a></h2><p>This is the second half of the lecture notebook: a retriever that returns the 4 most similar chunks, the model (<code>gpt-6.1-sol</code>, <code>temperature=1</code>), and <code>ask_question</code>, which retrieves chunks, puts them in the prompt and prints the ANSWER and the SOURCES (the metadata of each retrieved chunk).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f14b337a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b795921">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8132,34 +8126,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>   <span class="c1"># the vector database (lecture's second import)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span><span class="p">(</span>         <span class="c1"># OpenAI classes for LangChain:</span>
-    <span class="n">OpenAIEmbeddings</span><span class="p">,</span>                 <span class="c1"># the embedding model</span>
-    <span class="n">ChatOpenAI</span>                        <span class="c1"># the chat model</span>
-<span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>   <span class="c1"># the chat model (lecture)</span>
 
-<span class="c1"># Load existing vector database</span>
-<span class="n">embeddings</span> <span class="o">=</span> <span class="n">OpenAIEmbeddings</span> <span class="p">(</span> <span class="n">model</span> <span class="o">=</span> <span class="s2">"text-embedding-3-small"</span><span class="p">)</span>   <span class="c1"># must be the same model that built the store</span>
-
-<span class="n">vectorstore</span><span class="o">=</span><span class="n">Chroma</span><span class="p">(</span>                       <span class="c1"># open the saved store</span>
-    <span class="n">persist_directory</span><span class="o">=</span><span class="s2">"./vectorstore"</span><span class="p">,</span>    <span class="c1"># the folder it was saved in</span>
-    <span class="n">embedding_function</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>        <span class="c1"># embeds the questions</span>
-    <span class="n">collection_name</span><span class="o">=</span><span class="n">COLLECTION</span>            <span class="c1"># my collection from step 5</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c5abae2b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span>   <span class="c1"># turns the store into a retriever</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span>   <span class="c1"># turns the store into a retriever</span>
     <span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span><span class="mi">4</span><span class="p">})</span>              <span class="c1"># that returns the 4 most similar chunks</span>
 
 <span class="c1"># Configure LLM</span>
@@ -8202,7 +8171,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c33aac1e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38568c9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8244,7 +8213,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=050ed479">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d3611730">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8267,7 +8236,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9cc49a94">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=95c8cab9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8286,7 +8255,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc992c9d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc91a4ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8297,7 +8266,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7e19fef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=427206dc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8313,7 +8282,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e7976f33">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8a06b596">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8343,7 +8312,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5592a2c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cc774de4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8358,7 +8327,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5955ff34">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=32410e28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8376,7 +8345,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=75f7c3ae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e1bc62fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8398,22 +8367,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee75ce18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab8dbb24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>To turn the answers into numbers I use two exercises from the Qwen lab notebooks:</p>
+<p>Now I compare both signals with the file I know contains the answer:</p>
 <ul>
-<li><strong>Citation verifier</strong> (LangGraph lab, exercise 4): every file the model cites in <code>[square brackets]</code> must be one of the retrieved files. This checks that the citation is real, not that the claim is true.</li>
-<li><strong>Citation precision</strong> (LangChain lab, exercise 5): correct cited labels / all cited labels. Here a cited label is correct if it is the file I expected for that question.</li>
+<li><strong>retrieved:</strong> the file of the top-ranked (most similar) chunk, taken from its metadata;</li>
+<li><strong>cited:</strong> the file(s) the model named in <code>[square brackets]</code>, found with a regular expression.</li>
 </ul>
-<p>I also look at the <strong>retrieval</strong> side: which file the top-ranked chunk came from, and whether the expected file is among the 4 retrieved chunks at all.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4b9e0759">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e8ba2603">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8423,8 +8391,8 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># regular expressions, to find file names in the answers</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' (or with \\ on Windows) -&gt; 'travel_kyoto_guide.pdf'</span>
-    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># keep only the last part of the path</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' -&gt; 'travel_kyoto_guide.pdf'</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># keep only the last part of the path</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cited_files</span><span class="p">(</span><span class="n">answer</span><span class="p">):</span>   <span class="c1"># the PDF file names the model cited, in order, without repeats</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([\w\-]+\.pdf)"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)))</span>   <span class="c1"># find '&lt;name&gt;.pdf'; dict.fromkeys drops repeats (Qwen LangGraph lab)</span>
@@ -8433,7 +8401,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=51d3454a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cfa597cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8445,17 +8413,16 @@ a.anchor-link {
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># one dictionary per question</span>
 <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># one row per question</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>                               <span class="c1"># what ask_with_sources returned</span>
-    <span class="n">retrieved</span> <span class="o">=</span> <span class="p">[</span><span class="n">file_name</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]]</span>   <span class="c1"># files of the 4 retrieved chunks, best first</span>
-    <span class="n">cited</span> <span class="o">=</span> <span class="n">cited_files</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                   <span class="c1"># files the model cited</span>
-    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>                                      <span class="c1"># the columns of the table:</span>
-        <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>                                            <span class="c1"># the question's subject</span>
-        <span class="s2">"expected source"</span><span class="p">:</span> <span class="n">expected</span><span class="p">,</span>                                   <span class="c1"># the file I know has the answer</span>
-        <span class="s2">"top retrieved chunk"</span><span class="p">:</span> <span class="n">retrieved</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>                           <span class="c1"># file of the most similar chunk</span>
-        <span class="s2">"expected among retrieved"</span><span class="p">:</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">retrieved</span><span class="p">,</span>             <span class="c1"># was the right file retrieved at all?</span>
-        <span class="s2">"cited"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="s2">"(none)"</span><span class="p">,</span>              <span class="c1"># files the model cited</span>
-        <span class="s2">"citations verified"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">retrieved</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">),</span>   <span class="c1"># lab exercise 4: all cited files were retrieved</span>
-        <span class="s2">"citation precision"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="n">expected</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>   <span class="c1"># lab exercise 5: correct / all cited</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>                                   <span class="c1"># what ask_with_sources returned</span>
+    <span class="n">top_file</span> <span class="o">=</span> <span class="n">file_name</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>                  <span class="c1"># file of the most similar chunk</span>
+    <span class="n">cited</span> <span class="o">=</span> <span class="n">cited_files</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                       <span class="c1"># files the model cited</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>                                          <span class="c1"># the columns of the table:</span>
+        <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>                                <span class="c1"># the question's subject</span>
+        <span class="s2">"expected source"</span><span class="p">:</span> <span class="n">expected</span><span class="p">,</span>                       <span class="c1"># the file I know has the answer</span>
+        <span class="s2">"top retrieved file"</span><span class="p">:</span> <span class="n">top_file</span><span class="p">,</span>                    <span class="c1"># from the retrieved chunks' metadata</span>
+        <span class="s2">"retrieved correct"</span><span class="p">:</span> <span class="n">top_file</span> <span class="o">==</span> <span class="n">expected</span><span class="p">,</span>         <span class="c1"># is it the expected file?</span>
+        <span class="s2">"cited file(s)"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="s2">"(none)"</span><span class="p">,</span>   <span class="c1"># from the model's answer</span>
+        <span class="s2">"cited correct"</span><span class="p">:</span> <span class="n">cited</span> <span class="o">==</span> <span class="p">[</span><span class="n">expected</span><span class="p">],</span>              <span class="c1"># exactly the expected file and nothing else?</span>
     <span class="p">})</span>
 <span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>   <span class="c1"># list of dictionaries -&gt; table</span>
 <span class="n">summary</span>                        <span class="c1"># show the table</span>
@@ -8465,7 +8432,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d730eccc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0546c701">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8476,7 +8443,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc53ecd0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffb15be1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8529,8 +8496,8 @@ a.anchor-link {
 </table>
 <p><strong><code>RecursiveCharacterTextSplitter</code>.</strong> Tries to split at paragraph breaks first, then at line breaks, then at spaces, so chunks end at natural places. The 200-character overlap means a sentence that is cut at a chunk boundary still appears whole in one of the two chunks.</p>
 <h3 id="3.-Finding-the-source">3. Finding the source<a class="anchor-link" href="#3.-Finding-the-source">¶</a></h3><ul>
-<li><strong>Retrieved sources</strong> are always correct about which chunks were <em>given</em> to the model, but the model might use only one of them, or none. The lab notebooks call them "candidate citations, not automatically proof".</li>
-<li><strong>Citations in the answer</strong> are what the model <em>says</em> it used. The citation verifier checks that every cited file was really retrieved. As the lab points out, that doesn't prove the claim itself is right; for that I compare the cited file with the file I know contains the answer (citation precision).</li>
+<li><strong>Retrieved sources</strong> come from the metadata of the retrieved chunks. They are always correct about which chunks were <em>given</em> to the model, but the model might use only one of them, or none. The lab notebooks call them "candidate citations, not automatically proof".</li>
+<li><strong>Citations in the answer</strong> are what the model <em>says</em> it used. They depend on the model following the instruction to cite, so I compare them with the file I know contains the answer.</li>
 </ul>
 <p><strong>Why other files can be retrieved too.</strong> The retriever always returns k = 4 chunks, even if only one or two are about the subject. When a file has only a few chunks, the remaining places are filled with the "least unrelated" chunks from other files.</p>
 </div>

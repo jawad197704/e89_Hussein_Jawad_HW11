@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=773b9e64">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20dedbea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,7 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-11---Problem-4">Assignment 11 - Problem 4<a class="anchor-link" href="#Assignment-11---Problem-4">¶</a></h1><h2 id="The-same-RAG-experiment-with-a-local-DeepSeek-R1-model-(Ollama)">The same RAG experiment with a local DeepSeek-R1 model (Ollama)<a class="anchor-link" href="#The-same-RAG-experiment-with-a-local-DeepSeek-R1-model-(Ollama)">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: start with the lab notebook <code>Lecture11_RAG_with_Ollama.ipynb</code>, keep only its RAG portion, and repeat the experiment from Problem 3 with a local DeepSeek model. Then report the differences in the format of the responses and in how well the source of a RAG answer can be determined.</p>
-<p>I kept Part 2 of the lab notebook (the RAG app): process the PDFs, <code>combine_docs</code>, <code>ollama_llm</code>, <code>rag_chain</code> and the Gradio interface. I removed Part 1 (installing Ollama, the command line, the Modelfile, <code>curl</code> and the temperature demo), except for the commands Part 2 needs: installing Ollama on Linux, <code>ollama pull</code>, <code>ollama list</code>, <code>ollama ps</code>, and the model-name cell. I run the notebook in Google Colab on a T4 GPU, with Ollama installed on the Colab machine.</p>
+<p>I kept the RAG part of the lab notebook (Part 2): process the PDFs, <code>combine_docs</code>, <code>ollama_llm</code> and <code>rag_chain</code>. I left out Part 1 (the command line, the Modelfile, <code>curl</code> and the temperature demo) and the Gradio web page, except for what the RAG part needs: installing Ollama on Linux, <code>ollama pull</code>, <code>ollama list</code>, and the model-name cell. I run the notebook in Google Colab on a T4 GPU, with Ollama installed on the Colab machine.</p>
 <p>Same as Problem 3: the same four PDFs in <code>data/</code>, the same four questions, k = 4, and the same two checks (look at the results, then find the source in code with the Qwen lab's <code>ask_with_sources</code>).</p>
 <p>Differences from Problem 3 that come from the lab notebook:</p>
 <table>
@@ -7858,7 +7858,7 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<td>install lines, model names and installed-model check, imports, <code>process_pdf</code> (as <code>process_folder</code>), <code>combine_docs</code>, <code>ollama_llm</code>, <code>rag_chain</code>, Gradio interface, printing retrieved chunks</td>
+<td>install lines, model names and installed-model check, imports, <code>process_pdf</code> (as <code>process_folder</code>), <code>combine_docs</code>, <code>ollama_llm</code>, <code>rag_chain</code>, printing retrieved chunks</td>
 <td><code>Lab11_RAG_with_Ollama.ipynb</code> (same as <code>Lecture11_RAG_with_Ollama.ipynb</code> except the model names)</td>
 </tr>
 <tr>
@@ -7866,12 +7866,8 @@ a.anchor-link {
 <td><code>Lab11_RAG_HuggingFace_Qwen_LangChain_WSL.ipynb</code></td>
 </tr>
 <tr>
-<td><code>chunk_id</code>, <code>_collection.count()</code>, citation verifier, citation precision</td>
+<td><code>chunk_id</code>, <code>_collection.count()</code></td>
 <td>the Lab 11 LangGraph / Qwen notebooks</td>
-</tr>
-<tr>
-<td>showing the sources next to the answer in Gradio</td>
-<td>the Ollama lab's challenge exercise 6</td>
 </tr>
 </tbody>
 </table>
@@ -7886,7 +7882,6 @@ a.anchor-link {
 <li>Step 6 - The RAG pipeline</li>
 <li>Step 7 - Four questions, checked by looking at the results</li>
 <li>Step 8 - Finding the source programmatically</li>
-<li>Step 9 - The Gradio interface (optional)</li>
 <li>Observations</li>
 <li>Appendix - Concepts used in this problem</li>
 </ul>
@@ -7894,7 +7889,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=414fa0a2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6695a42c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7911,7 +7906,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14289f96">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3b2e077e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7927,7 +7922,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1bfcb877">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58b5d229">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7937,7 +7932,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fdda6d5b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f4c4046a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7947,15 +7942,15 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># The lab's install lines (Part 1 + Part 2), plus langchain-classic, which the lab's PyMuPDFLoader import needs</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">ollama</span>
-<span class="c1"># LangChain, its PDF loader, splitter, Ollama and Chroma packages, Chroma itself, Gradio and PyMuPDF</span>
-<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="n">langchain</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">gradio</span> <span class="n">pymupdf</span>
+<span class="c1"># LangChain, its PDF loader, splitter, Ollama and Chroma packages, Chroma itself and PyMuPDF (the lab's list without gradio)</span>
+<span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="n">langchain</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">pymupdf</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9689f9b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a1041f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7965,7 +7960,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d7e793cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f0dab132">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7987,7 +7982,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ac85f17">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2f78864">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8002,7 +7997,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8aeaa47c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ef38332">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8021,7 +8016,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9516dca0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e0591ed4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8049,7 +8044,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2ea9ea7b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2c578a2c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8069,7 +8064,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3290efa2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f3a8e3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8079,7 +8074,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b6a7fe13">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7bcaa539">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8104,7 +8099,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=78d08292">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=929d7720">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8112,19 +8107,17 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gradio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gr</span>                                                   <span class="c1"># web interface (lab, Part 2 imports)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page (lab, Part 2 imports)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>   <span class="c1"># Documents -&gt; chunks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>                      <span class="c1"># the vector database</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_ollama.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaEmbeddings</span>              <span class="c1"># embeddings from the local Ollama server</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>                                                         <span class="c1"># (imported again in the lab)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f27e0322">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bab0b949">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8142,7 +8135,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d613bd26">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a56923c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8162,7 +8155,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cda6c6d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26c29eaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8177,7 +8170,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=af0fdb02">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=484308b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8224,7 +8217,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=40a6a5fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cc09b0b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,7 +8233,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef0eabf2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e385d504">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8250,7 +8243,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=372ada44">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0391828">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8266,7 +8259,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b31bc814">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ed9cd23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8276,7 +8269,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d30aec74">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=168baf12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8310,7 +8303,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52e0c830">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8d3d6e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8320,7 +8313,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c6542883">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8097dbfe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8338,7 +8331,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b34d793">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=345e39ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8380,7 +8373,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=02fbdc89">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6a9840d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8403,7 +8396,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=45f35445">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6e7fe60b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8429,33 +8422,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45f3b623">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>As in Part 1 of the lab, <code>ollama ps</code> shows which model is loaded and where. <code>PROCESSOR</code> should say <code>100% GPU</code>, which means the whole model is on the T4.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2abbdf41">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Models loaded in memory right now, and whether they run on the GPU or the CPU (lab, Part 1)</span>
-<span class="err">!</span><span class="n">ollama</span> <span class="n">ps</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=553e41e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01412b3b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8466,7 +8433,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa3d96e7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85f63bf5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8476,7 +8443,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=66c6d753">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0cf6b510">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8506,7 +8473,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=72320fac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1722a024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8522,7 +8489,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1000d121">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f5da6ce2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8540,7 +8507,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=463b62f3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dd12aeb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8550,11 +8517,10 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_sources returned</span>
 <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># same four questions</span>
-    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>                                      <span class="c1"># start the timer</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">ask_with_sources</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                      <span class="c1"># retrieve + ask, returns a dictionary</span>
     <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span>                                <span class="c1"># keep it for the table below</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>                                         <span class="c1"># separator line</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">)</span>   <span class="c1"># subject, question and time</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                         <span class="c1"># subject and question</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Answer:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'answer'</span><span class="p">])</span>                       <span class="c1"># as printed in the lab</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved source labels:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'sources'</span><span class="p">])</span>     <span class="c1"># files of the 4 retrieved chunks</span>
 </pre></div>
@@ -8563,22 +8529,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b491f300">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88f6dddc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>To turn the answers into numbers I use two exercises from the Qwen lab notebooks:</p>
+<p>Now I compare both signals with the file I know contains the answer:</p>
 <ul>
-<li><strong>Citation verifier</strong> (LangGraph lab, exercise 4): every file the model cites in <code>[square brackets]</code> must be one of the retrieved files. This checks that the citation is real, not that the claim is true.</li>
-<li><strong>Citation precision</strong> (LangChain lab, exercise 5): correct cited labels / all cited labels. Here a cited label is correct if it is the file I expected for that question.</li>
+<li><strong>retrieved:</strong> the file of the top-ranked (most similar) chunk, taken from its metadata;</li>
+<li><strong>cited:</strong> the file(s) the model named in <code>[square brackets]</code>, found with a regular expression.</li>
 </ul>
-<p>I also look at the <strong>retrieval</strong> side: which file the top-ranked chunk came from, and whether the expected file is among the 4 retrieved chunks at all.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=56954c46">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f683910c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8588,8 +8553,8 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># regular expressions, to find file names in the answers</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' (or with \\ on Windows) -&gt; 'travel_kyoto_guide.pdf'</span>
-    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># keep only the last part of the path</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_name</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>   <span class="c1"># 'data/lifestyle/travel_kyoto_guide.pdf' -&gt; 'travel_kyoto_guide.pdf'</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># keep only the last part of the path</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cited_files</span><span class="p">(</span><span class="n">answer</span><span class="p">):</span>   <span class="c1"># the PDF file names the model cited, in order, without repeats</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([\w\-]+\.pdf)"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)))</span>   <span class="c1"># find '&lt;name&gt;.pdf'; dict.fromkeys drops repeats (Qwen LangGraph lab)</span>
@@ -8598,7 +8563,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4914c011">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=997a44c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8610,17 +8575,16 @@ a.anchor-link {
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># one dictionary per question</span>
 <span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># one row per question</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>                               <span class="c1"># what ask_with_sources returned</span>
-    <span class="n">retrieved</span> <span class="o">=</span> <span class="p">[</span><span class="n">file_name</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]]</span>   <span class="c1"># files of the 4 retrieved chunks, best first</span>
-    <span class="n">cited</span> <span class="o">=</span> <span class="n">cited_files</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                   <span class="c1"># files the model cited</span>
-    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>                                      <span class="c1"># the columns of the table:</span>
-        <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>                                            <span class="c1"># the question's subject</span>
-        <span class="s2">"expected source"</span><span class="p">:</span> <span class="n">expected</span><span class="p">,</span>                                   <span class="c1"># the file I know has the answer</span>
-        <span class="s2">"top retrieved chunk"</span><span class="p">:</span> <span class="n">retrieved</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>                           <span class="c1"># file of the most similar chunk</span>
-        <span class="s2">"expected among retrieved"</span><span class="p">:</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">retrieved</span><span class="p">,</span>             <span class="c1"># was the right file retrieved at all?</span>
-        <span class="s2">"cited"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="s2">"(none)"</span><span class="p">,</span>              <span class="c1"># files the model cited</span>
-        <span class="s2">"citations verified"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">retrieved</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">),</span>   <span class="c1"># lab exercise 4: all cited files were retrieved</span>
-        <span class="s2">"citation precision"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="n">expected</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cited</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>   <span class="c1"># lab exercise 5: correct / all cited</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>                                   <span class="c1"># what ask_with_sources returned</span>
+    <span class="n">top_file</span> <span class="o">=</span> <span class="n">file_name</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>                  <span class="c1"># file of the most similar chunk</span>
+    <span class="n">cited</span> <span class="o">=</span> <span class="n">cited_files</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"answer"</span><span class="p">])</span>                       <span class="c1"># files the model cited</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>                                          <span class="c1"># the columns of the table:</span>
+        <span class="s2">"subject"</span><span class="p">:</span> <span class="n">subject</span><span class="p">,</span>                                <span class="c1"># the question's subject</span>
+        <span class="s2">"expected source"</span><span class="p">:</span> <span class="n">expected</span><span class="p">,</span>                       <span class="c1"># the file I know has the answer</span>
+        <span class="s2">"top retrieved file"</span><span class="p">:</span> <span class="n">top_file</span><span class="p">,</span>                    <span class="c1"># from the retrieved chunks' metadata</span>
+        <span class="s2">"retrieved correct"</span><span class="p">:</span> <span class="n">top_file</span> <span class="o">==</span> <span class="n">expected</span><span class="p">,</span>         <span class="c1"># is it the expected file?</span>
+        <span class="s2">"cited file(s)"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cited</span><span class="p">)</span> <span class="k">if</span> <span class="n">cited</span> <span class="k">else</span> <span class="s2">"(none)"</span><span class="p">,</span>   <span class="c1"># from the model's answer</span>
+        <span class="s2">"cited correct"</span><span class="p">:</span> <span class="n">cited</span> <span class="o">==</span> <span class="p">[</span><span class="n">expected</span><span class="p">],</span>              <span class="c1"># exactly the expected file and nothing else?</span>
     <span class="p">})</span>
 <span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>   <span class="c1"># list of dictionaries -&gt; table</span>
 <span class="n">summary</span>                        <span class="c1"># show the table</span>
@@ -8630,69 +8594,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23bdd564">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-9---The-Gradio-interface-(optional)">Step 9 - The Gradio interface (optional)<a class="anchor-link" href="#Step-9---The-Gradio-interface-(optional)">¶</a></h2><p>The last part of the lab's RAG section is a Gradio web page. I changed it so it asks about the whole <code>data</code> folder, and, as in the lab's challenge exercise 6, it shows the sources (file and page of the retrieved chunks) in a second box. It is turned off by default (<code>RUN_GRADIO = False</code>) because the exported HTML can't show a running web app. To try it, set <code>RUN_GRADIO = True</code>, open <a href="http://127.0.0.1:7860">http://127.0.0.1:7860</a>, and run the next cell when finished.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=426cbeab">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">RUN_GRADIO</span> <span class="o">=</span> <span class="kc">False</span>   <span class="c1"># set to True to start the web app</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">ask_question</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># the lab's function, for the data folder, with a second output (exercise 6)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">question</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">question</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>                     <span class="c1"># empty question box</span>
-        <span class="k">return</span> <span class="s2">"Please type a question."</span><span class="p">,</span> <span class="s2">""</span>                     <span class="c1"># friendly message, no sources</span>
-    <span class="k">try</span><span class="p">:</span>                                                         <span class="c1"># show errors on the page instead of crashing</span>
-        <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                        <span class="c1"># the 4 retrieved chunks</span>
-        <span class="n">sources</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (page </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">)</span>   <span class="c1"># one line per chunk</span>
-        <span class="k">return</span> <span class="n">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">),</span> <span class="n">sources</span>           <span class="c1"># answer box, sources box</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>                                       <span class="c1"># e.g. Ollama not running</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">""</span>                                 <span class="c1"># show the error in the answer box</span>
-
-
-<span class="n">interface</span> <span class="o">=</span> <span class="n">gr</span><span class="o">.</span><span class="n">Interface</span><span class="p">(</span>                                        <span class="c1"># the web page (lab)</span>
-    <span class="n">fn</span><span class="o">=</span><span class="n">ask_question</span><span class="p">,</span>                                             <span class="c1"># function called for each question</span>
-    <span class="n">inputs</span><span class="o">=</span><span class="n">gr</span><span class="o">.</span><span class="n">Textbox</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Ask a question"</span><span class="p">),</span>                   <span class="c1"># one text box for the question</span>
-    <span class="n">outputs</span><span class="o">=</span><span class="p">[</span><span class="n">gr</span><span class="o">.</span><span class="n">Textbox</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Answer"</span><span class="p">),</span> <span class="n">gr</span><span class="o">.</span><span class="n">Textbox</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Sources"</span><span class="p">)],</span>   <span class="c1"># two output boxes (exercise 6)</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"Ask questions about my data folder"</span><span class="p">,</span>                  <span class="c1"># page title</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">"Use DeepSeek-R1 to answer your questions about the four PDF documents."</span><span class="p">,</span>   <span class="c1"># text under the title</span>
-<span class="p">)</span>
-
-<span class="k">if</span> <span class="n">RUN_GRADIO</span><span class="p">:</span>                       <span class="c1"># only when turned on above</span>
-    <span class="n">interface</span><span class="o">.</span><span class="n">launch</span><span class="p">(</span><span class="n">share</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>    <span class="c1"># share=False keeps the app on your computer only</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d34f7800">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">if</span> <span class="n">RUN_GRADIO</span><span class="p">:</span>          <span class="c1"># only if it was started</span>
-    <span class="n">interface</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>   <span class="c1"># stop the app so the port is released (lab)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44740f6d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95fbb218">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8703,7 +8605,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e56dc7ce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a59b420">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8759,7 +8661,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<h3 id="3.-Finding-the-source">3. Finding the source<a class="anchor-link" href="#3.-Finding-the-source">¶</a></h3><p>The source of a RAG answer can always be found from the <strong>retrieved chunks' metadata</strong>, whatever model is used, because it doesn't depend on the model at all. Whether the <strong>model itself</strong> cites the right file depends on how well it follows the citation instructions, which is what the citation verifier and citation precision measure.</p>
+<h3 id="3.-Finding-the-source">3. Finding the source<a class="anchor-link" href="#3.-Finding-the-source">¶</a></h3><p>The source of a RAG answer can always be found from the <strong>retrieved chunks' metadata</strong>, whatever model is used, because it doesn't depend on the model at all. Whether the <strong>model itself</strong> cites the right file depends on how well it follows the instruction to cite, which is why the table compares both with the expected file.</p>
 </div>
 </div>
 </div>

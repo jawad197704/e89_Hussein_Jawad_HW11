@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88a271b0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9023875c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,7 +7804,6 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Assignment-11---Problem-1">Assignment 11 - Problem 1<a class="anchor-link" href="#Assignment-11---Problem-1">¶</a></h1><h2 id="Translating-sentences-with-a-LangChain-PromptTemplate">Translating sentences with a LangChain <code>PromptTemplate</code><a class="anchor-link" href="#Translating-sentences-with-a-LangChain-PromptTemplate">¶</a></h2><p><strong>Name:</strong> Hussein Jawad</p>
 <p>The task: start with the lecture notebook <code>Lecture11_LangChain_intro.ipynb</code>, create a prompt with <code>langchain_core.prompts.PromptTemplate</code> in which <code>input_language</code> and <code>output_language</code> can be changed for every request, use it to have an LLM translate a short sentence, and produce the translated sentences prefixed with their language.</p>
-<p>In the lecture notebook the translation example used a <code>ChatPromptTemplate</code> with fixed values (English to French). Here I use a plain <code>PromptTemplate</code> with three variables, <code>{input_language}</code>, <code>{output_language}</code> and <code>{text}</code>, so the same prompt works for any pair of languages.</p>
 <p><strong>Where the code comes from:</strong></p>
 <table>
 <thead>
@@ -7815,7 +7814,7 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<td><code>ChatOpenAI(model="gpt-6.1-sol")</code>, <code>llm.invoke(...)</code>, <code>PromptTemplate.from_template</code>, <code>format</code>, <code>prompt \| llm \| StrOutputParser()</code>, <code>partial()</code></td>
+<td><code>ChatOpenAI(model="gpt-6.1-sol")</code>, <code>PromptTemplate.from_template</code>, <code>format</code>, <code>prompt \| llm \| StrOutputParser()</code></td>
 <td><code>Lecture11_LangChain_intro.ipynb</code> / <code>Lab11_LangChain_intro.ipynb</code></td>
 </tr>
 <tr>
@@ -7835,12 +7834,10 @@ a.anchor-link {
 <p>Contents:</p>
 <ul>
 <li>Approach</li>
-<li>Step 1 - Set up the OpenAI model in LangChain</li>
+<li>Step 1 - Set up</li>
 <li>Step 2 - The <code>PromptTemplate</code></li>
-<li>Step 3 - A chain: prompt | model | output parser</li>
-<li>Step 4 - Many output languages, each translation prefixed with its language</li>
-<li>Step 5 - Changing the input language too</li>
-<li>Step 6 - <code>partial()</code>: fixing one variable in advance</li>
+<li>Step 3 - The chain, with the language prefix</li>
+<li>Step 4 - Translations</li>
 <li>Observations</li>
 <li>Appendix - Concepts used in this problem</li>
 </ul>
@@ -7848,7 +7845,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa1e779b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa86d37d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7857,16 +7854,14 @@ a.anchor-link {
 <h2 id="Approach">Approach<a class="anchor-link" href="#Approach">¶</a></h2><ol>
 <li><strong>Set up.</strong> Connect Colab to my Google Drive, load my OpenAI key from the <code>.env</code> file, and create the chat model <code>gpt-6.1-sol</code> with <code>ChatOpenAI</code>, as in the lecture.</li>
 <li><strong>One prompt for every language pair.</strong> Write a single <code>PromptTemplate</code> with three variables: <code>{input_language}</code>, <code>{output_language}</code> and <code>{text}</code>. Changing the values of the variables changes the request; the prompt itself never changes.</li>
-<li><strong>A chain.</strong> Connect the prompt, the model and <code>StrOutputParser</code> with <code>|</code>, as in the lecture, so one call goes from the three values to the translated text.</li>
-<li><strong>The language prefix.</strong> Add the prefix (<code>French: ...</code>) in code with one more chain step, instead of asking the model to write it. The output language is a value I passed in, so the prefix always matches it exactly.</li>
-<li><strong>Test it.</strong> Translate one English sentence into seven languages (only the output language changes), then five sentences where both the input and the output language change.</li>
-<li><strong><code>partial()</code>.</strong> Show how one variable can be fixed in advance, as the lecture does with <code>partial()</code>.</li>
+<li><strong>A chain with the prefix.</strong> Connect the prompt, the model and <code>StrOutputParser</code> with <code>|</code>, as in the lecture. Then add the language prefix (<code>French: ...</code>) in code with one more chain step, instead of asking the model to write it. The output language is a value I pass in, so the prefix always matches it exactly.</li>
+<li><strong>Translations.</strong> Translate one English sentence into four languages (only the output language changes), then three sentences where both the input and the output language change.</li>
 </ol>
-<h2 id="Step-1---Set-up-the-OpenAI-model-in-LangChain">Step 1 - Set up the OpenAI model in LangChain<a class="anchor-link" href="#Step-1---Set-up-the-OpenAI-model-in-LangChain">¶</a></h2><p>The lecture notebook uses <code>ChatOpenAI</code> from the <code>langchain_openai</code> package. My OpenAI key is in a <code>.env</code> file in the same folder as this notebook (same as in Assignment 10), not in the notebook itself.</p>
+<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>The lecture notebook uses <code>ChatOpenAI</code> from the <code>langchain_openai</code> package. My OpenAI key is in a <code>.env</code> file in my HW11 folder (same as in Assignment 10), not in the notebook itself.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3ff20a94">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=27967994">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7882,7 +7877,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f857c4be">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3871424c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7892,7 +7887,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b1e9d038">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=645b1d00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7914,7 +7909,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e04ca4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df1d83ee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7924,7 +7919,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4500c2a5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7e4af2d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7945,7 +7940,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9916251d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bbcc58a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7957,26 +7952,23 @@ a.anchor-link {
 
 <span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gpt-6.1-sol"</span>          <span class="c1"># the model used in the lecture notebook</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">)</span>  <span class="c1"># the chat model; it reads OPENAI_API_KEY from the environment</span>
-
-<span class="n">my_text</span> <span class="o">=</span> <span class="s2">"What day comes after Friday"</span>   <span class="c1"># the lecture's first test question</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">llm</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">my_text</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>        <span class="c1"># .content is the text of the AIMessage</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f666c1ec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9678c49">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-2---The-PromptTemplate">Step 2 - The <code>PromptTemplate</code><a class="anchor-link" href="#Step-2---The-PromptTemplate">¶</a></h2><p>As in the lecture, <code>PromptTemplate.from_template()</code> takes a text with variables in curly braces and finds the variables by itself, and <code>format()</code> fills them in. I based the wording on the lecture's translator example ("translates {input_language} to {output_language}") and added one instruction so the model returns only the translation (no quotes, no explanation), which makes the output easy to use in code.</p>
+<h2 id="Step-2---The-PromptTemplate">Step 2 - The <code>PromptTemplate</code><a class="anchor-link" href="#Step-2---The-PromptTemplate">¶</a></h2><p>As in the lecture, <code>PromptTemplate.from_template()</code> takes a text with variables in curly braces and finds the variables by itself, and <code>format()</code> fills them in. I based the wording on the lecture's translator example ("translates {input_language} to {output_language}") and added one instruction so the model returns only the translation (no quotes, no explanation).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cfaa1bad">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7a5bd1fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8003,57 +7995,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54086205">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f39156e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The template found the three variables <code>input_language</code>, <code>output_language</code> and <code>text</code>. <code>format()</code> only fills them in; nothing is sent to the model yet.</p>
-<h2 id="Step-3---A-chain:-prompt-%7C-model-%7C-output-parser">Step 3 - A chain: prompt | model | output parser<a class="anchor-link" href="#Step-3---A-chain:-prompt-%7C-model-%7C-output-parser">¶</a></h2><p>As in the lecture notebook, I connect the prompt, the model and <code>StrOutputParser</code> with the <code>|</code> operator. <code>invoke()</code> takes a dictionary with a value for every variable. The prompt fills in the variables, the model answers with an <code>AIMessage</code>, and <code>StrOutputParser</code> turns that message into a plain string.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a5932181">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>   <span class="c1"># AIMessage -&gt; plain string (lecture notebook)</span>
-
-<span class="n">translate_chain</span> <span class="o">=</span> <span class="n">translate_prompt</span> <span class="o">|</span> <span class="n">llm</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>   <span class="c1"># prompt -&gt; model -&gt; string</span>
-
-<span class="n">translation</span> <span class="o">=</span> <span class="n">translate_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span>   <span class="c1"># one request: a value for each variable of the template</span>
-    <span class="s2">"input_language"</span><span class="p">:</span> <span class="s2">"English"</span><span class="p">,</span>                                              <span class="c1"># language of the sentence</span>
-    <span class="s2">"output_language"</span><span class="p">:</span> <span class="s2">"French"</span><span class="p">,</span>                                              <span class="c1"># language I want</span>
-    <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span><span class="p">,</span>        <span class="c1"># the sentence</span>
-<span class="p">})</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">translation</span><span class="p">)</span>   <span class="c1"># the French translation only</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5d52173">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-4---Many-output-languages,-each-translation-prefixed-with-its-language">Step 4 - Many output languages, each translation prefixed with its language<a class="anchor-link" href="#Step-4---Many-output-languages,-each-translation-prefixed-with-its-language">¶</a></h2><p>The assignment asks for the translated sentences prefixed with their language, for example <code>French: ...</code>. I could ask the model to write the prefix itself, but then it might write it differently each time (<code>French -</code>, <code>In French:</code>, <code>Français:</code>). It is more reliable to add the prefix in code, because I already know the output language: it's one of the values I put into the prompt.</p>
-<p>I keep everything in one chain with two tools from the Qwen LangChain lab notebook:</p>
+<h2 id="Step-3---The-chain,-with-the-language-prefix">Step 3 - The chain, with the language prefix<a class="anchor-link" href="#Step-3---The-chain,-with-the-language-prefix">¶</a></h2><p>As in the lecture notebook, <code>translate_prompt | llm | StrOutputParser()</code> connects the prompt, the model and the output parser: the prompt fills in the variables, the model answers, and <code>StrOutputParser</code> turns the answer into a plain string.</p>
+<p>For the prefix I add two chain steps from the Qwen LangChain lab notebook:</p>
 <ul>
-<li><code>RunnablePassthrough.assign(translation=translate_chain)</code> keeps the input dictionary and adds a new key <code>translation</code> with the result of <code>translate_chain</code>.</li>
-<li><code>RunnableLambda</code> turns a normal Python function into a step of the chain. My function <code>add_language_prefix</code> builds the string <code>"&lt;output_language&gt;: &lt;translation&gt;"</code>.</li>
+<li><code>RunnablePassthrough.assign(translation=translate_chain)</code> keeps the input dictionary and adds a new key <code>translation</code> with the result of <code>translate_chain</code>;</li>
+<li><code>RunnableLambda(add_language_prefix)</code> turns my small function into a chain step that builds <code>"&lt;output_language&gt;: &lt;translation&gt;"</code>.</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=217ea143">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=43a2be05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8061,7 +8018,10 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableLambda</span><span class="p">,</span> <span class="n">RunnablePassthrough</span>   <span class="c1"># chain steps (Qwen LangChain lab)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>                  <span class="c1"># AIMessage -&gt; plain string (lecture notebook)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableLambda</span><span class="p">,</span> <span class="n">RunnablePassthrough</span>   <span class="c1"># chain steps (Qwen LangChain lab)</span>
+
+<span class="n">translate_chain</span> <span class="o">=</span> <span class="n">translate_prompt</span> <span class="o">|</span> <span class="n">llm</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>   <span class="c1"># prompt -&gt; model -&gt; string</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">add_language_prefix</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>   <span class="c1"># used as the last step of the chain</span>
     <span class="c1"># d is the input dictionary plus the "translation" key added by RunnablePassthrough.assign</span>
@@ -8071,9 +8031,32 @@ a.anchor-link {
     <span class="n">RunnablePassthrough</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">translation</span><span class="o">=</span><span class="n">translate_chain</span><span class="p">)</span>   <span class="c1"># keep the inputs and add the translation</span>
     <span class="o">|</span> <span class="n">RunnableLambda</span><span class="p">(</span><span class="n">add_language_prefix</span><span class="p">)</span>                    <span class="c1"># build "&lt;language&gt;: &lt;translation&gt;"</span>
 <span class="p">)</span>
-
-<span class="n">SENTENCE</span> <span class="o">=</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span>   <span class="c1"># one short English sentence</span>
-<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"French"</span><span class="p">,</span> <span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"German"</span><span class="p">,</span> <span class="s2">"Italian"</span><span class="p">,</span> <span class="s2">"Portuguese"</span><span class="p">,</span> <span class="s2">"Arabic"</span><span class="p">,</span> <span class="s2">"Japanese"</span><span class="p">]</span>   <span class="c1"># output languages</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=328d4c96">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-4---Translations">Step 4 - Translations<a class="anchor-link" href="#Step-4---Translations">¶</a></h2><p>First one English sentence into four languages: only <code>output_language</code> changes. Then three sentences in different languages: <code>input_language</code> changes too. Every line is printed with its language as a prefix, the original first.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2be43f8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="n">SENTENCE</span> <span class="o">=</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span>   <span class="c1"># one short English sentence</span>
+<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"French"</span><span class="p">,</span> <span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"German"</span><span class="p">,</span> <span class="s2">"Arabic"</span><span class="p">]</span>                   <span class="c1"># output languages</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"English:"</span><span class="p">,</span> <span class="n">SENTENCE</span><span class="p">)</span>        <span class="c1"># the original, with its language too</span>
 <span class="k">for</span> <span class="n">lang</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>               <span class="c1"># one request per output language</span>
@@ -8083,18 +8066,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2be5958e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-5---Changing-the-input-language-too">Step 5 - Changing the input language too<a class="anchor-link" href="#Step-5---Changing-the-input-language-too">¶</a></h2><p>So far only <code>output_language</code> changed. Here the input language changes as well: each sentence is in a different language, and the same prompt and chain translate it into another language. Each line is printed with its language as a prefix: first the original, then the translation.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=726e6b95">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b5d0bf95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8103,11 +8075,9 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">PAIRS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (input language, output language, sentence in the input language)</span>
-    <span class="p">(</span><span class="s2">"English"</span><span class="p">,</span> <span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"I am learning how to build applications with large language models."</span><span class="p">),</span>   <span class="c1"># English -&gt; Spanish</span>
     <span class="p">(</span><span class="s2">"Spanish"</span><span class="p">,</span> <span class="s2">"German"</span><span class="p">,</span>  <span class="s2">"Mañana vamos a visitar a mis abuelos en el campo."</span><span class="p">),</span>   <span class="c1"># Spanish -&gt; German</span>
     <span class="p">(</span><span class="s2">"French"</span><span class="p">,</span>  <span class="s2">"English"</span><span class="p">,</span> <span class="s2">"Le train pour Paris part dans dix minutes."</span><span class="p">),</span>          <span class="c1"># French -&gt; English</span>
     <span class="p">(</span><span class="s2">"German"</span><span class="p">,</span>  <span class="s2">"Italian"</span><span class="p">,</span> <span class="s2">"Ich trinke jeden Morgen eine Tasse Kaffee."</span><span class="p">),</span>          <span class="c1"># German -&gt; Italian</span>
-    <span class="p">(</span><span class="s2">"Italian"</span><span class="p">,</span> <span class="s2">"French"</span><span class="p">,</span>  <span class="s2">"La cena è pronta, vieni a tavola."</span><span class="p">),</span>                   <span class="c1"># Italian -&gt; French</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">input_language</span><span class="p">,</span> <span class="n">output_language</span><span class="p">,</span> <span class="n">sentence</span> <span class="ow">in</span> <span class="n">PAIRS</span><span class="p">:</span>   <span class="c1"># both languages change every time</span>
@@ -8122,39 +8092,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba64a02f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-6---partial():-fixing-one-variable-in-advance">Step 6 - <code>partial()</code>: fixing one variable in advance<a class="anchor-link" href="#Step-6---partial():-fixing-one-variable-in-advance">¶</a></h2><p>The lecture notebook uses <code>partial()</code> to fill in one variable of a template ahead of time (<code>format_instructions</code>). If all my sentences are in English, I can fix <code>input_language</code> once and then only pass the output language and the sentence.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fe33cbff">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">from_english_prompt</span> <span class="o">=</span> <span class="n">translate_prompt</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span><span class="n">input_language</span><span class="o">=</span><span class="s2">"English"</span><span class="p">)</span>   <span class="c1"># input_language is now fixed</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Still needed:"</span><span class="p">,</span> <span class="n">from_english_prompt</span><span class="o">.</span><span class="n">input_variables</span><span class="p">)</span>                 <span class="c1"># only output_language and text are left</span>
-
-<span class="n">from_english_chain</span> <span class="o">=</span> <span class="p">(</span>   <span class="c1"># same chain as before, built on the partial prompt</span>
-    <span class="n">RunnablePassthrough</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">translation</span><span class="o">=</span><span class="n">from_english_prompt</span> <span class="o">|</span> <span class="n">llm</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">())</span>   <span class="c1"># translate</span>
-    <span class="o">|</span> <span class="n">RunnableLambda</span><span class="p">(</span><span class="n">add_language_prefix</span><span class="p">)</span>                                                  <span class="c1"># add the prefix</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">from_english_chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">"output_language"</span><span class="p">:</span> <span class="s2">"Dutch"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Where is the nearest train station?"</span><span class="p">}))</span>   <span class="c1"># one request</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6bc19c81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38c29cda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8165,22 +8103,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=924f338a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f562fed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Appendix---Concepts-used-in-this-problem">Appendix - Concepts used in this problem<a class="anchor-link" href="#Appendix---Concepts-used-in-this-problem">¶</a></h2><p><strong>LangChain.</strong> A Python framework for building applications with LLMs. It gives every part of an application (prompts, models, output parsers, retrievers) the same interface, so the parts can be connected into chains.</p>
-<p><strong><code>PromptTemplate</code>.</strong> A prompt text with variables in curly braces. <code>PromptTemplate.from_template()</code> finds the variables (<code>input_variables</code>), <code>format()</code> fills them in and returns the text, and <code>partial()</code> fills in some of them in advance.</p>
+<h2 id="Appendix---Concepts-used-in-this-problem">Appendix - Concepts used in this problem<a class="anchor-link" href="#Appendix---Concepts-used-in-this-problem">¶</a></h2><p><strong>LangChain.</strong> A Python framework for building applications with LLMs. It gives every part of an application (prompts, models, output parsers) the same interface, so the parts can be connected into chains.</p>
+<p><strong><code>PromptTemplate</code>.</strong> A prompt text with variables in curly braces. <code>PromptTemplate.from_template()</code> finds the variables (<code>input_variables</code>) and <code>format()</code> fills them in and returns the text.</p>
 <p><em>Here:</em> the template has <code>{input_language}</code>, <code>{output_language}</code> and <code>{text}</code>, so one prompt handles every language pair.</p>
 <p><strong><code>ChatPromptTemplate</code> vs <code>PromptTemplate</code>.</strong> The lecture's translation example used a <code>ChatPromptTemplate</code>, which produces a list of messages (system + human). A <code>PromptTemplate</code> produces one string. When a string is sent to a chat model like <code>ChatOpenAI</code>, LangChain sends it as a single user message.</p>
-<p><strong>Chat model and <code>AIMessage</code>.</strong> <code>ChatOpenAI(model=...)</code> is LangChain's wrapper around OpenAI's chat API. <code>invoke()</code> returns an <code>AIMessage</code>; the text is in <code>.content</code>.</p>
-<p><strong>Output parser.</strong> Turns the model's raw output into something easier to use. <code>StrOutputParser</code> turns the <code>AIMessage</code> into a plain string.</p>
-<p><strong>Chains and Runnables.</strong> Every component is a <em>Runnable</em> with an <code>invoke()</code> method. The <code>|</code> operator connects Runnables so the output of one becomes the input of the next.</p>
+<p><strong>Chat model and output parser.</strong> <code>ChatOpenAI(model=...)</code> is LangChain's wrapper around OpenAI's chat API; it returns an <code>AIMessage</code>. <code>StrOutputParser</code> turns that message into a plain string.</p>
+<p><strong>Chains.</strong> Every component has an <code>invoke()</code> method, and the <code>|</code> operator connects components so the output of one becomes the input of the next.</p>
 <p><em>Here:</em> <code>translate_prompt | llm | StrOutputParser()</code>.</p>
-<p><strong><code>RunnablePassthrough.assign</code> and <code>RunnableLambda</code>.</strong> <code>RunnablePassthrough.assign(key=runnable)</code> passes the input dictionary through and adds a new key with the runnable's output. <code>RunnableLambda(function)</code> makes a normal Python function into a chain step.</p>
-<p><em>Here:</em> they add the translation to the input dictionary and then build the prefixed string <code>"&lt;output_language&gt;: &lt;translation&gt;"</code>, so the prefix always matches the requested language.</p>
+<p><strong><code>RunnablePassthrough.assign</code> and <code>RunnableLambda</code>.</strong> <code>RunnablePassthrough.assign(key=step)</code> passes the input dictionary through and adds a new key with the step's output. <code>RunnableLambda(function)</code> makes a normal Python function into a chain step.</p>
+<p><em>Here:</em> they add the translation to the input dictionary and then build <code>"&lt;output_language&gt;: &lt;translation&gt;"</code>, so the prefix always matches the requested language.</p>
 </div>
 </div>
 </div>
