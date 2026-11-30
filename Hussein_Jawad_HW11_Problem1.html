@@ -8153,7 +8153,16 @@ Italian: Bevo una tazza di caffè ogni mattina.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><p><em>Written after running the notebook - see the outputs above.</em></p>
+<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><ol>
+<li><p><strong>One prompt works for every language pair.</strong> <code>PromptTemplate.from_template()</code> found the three variables by itself (<code>['input_language', 'output_language', 'text']</code>), and <code>format()</code> shows the finished prompt with the values filled in. The same <code>translate_prompt</code> handled all seven requests: four where only <code>output_language</code> changed (English to French, Spanish, German and Arabic) and three where <code>input_language</code> changed too (Spanish to German, French to English, German to Italian).</p>
+</li>
+<li><p><strong>Every translation came back prefixed with its language.</strong> Each output line starts with the requested language (<code>French: Il fait beau aujourd’hui, alors allons nous promener.</code>, <code>Arabic: الطقس جميل اليوم، لذا دعنا نذهب في نزهة.</code>, <code>Italian: Bevo una tazza di caffè ogni mattina.</code>). The prefix is added in code from the <code>output_language</code> value, not written by the model, so it always matches the requested language exactly.</p>
+</li>
+<li><p><strong>The translations are correct and clean.</strong> Checking the languages I can read, the meaning is kept in every sentence (for example <code>Le train pour Paris part dans dix minutes.</code> became <code>The train to Paris leaves in ten minutes.</code>). The extra instruction "Return only the translated sentence … without quotes or explanations" worked every time: no quotes, notes or alternative versions, just the sentence. Arabic, which is written right to left, also printed correctly after its prefix.</p>
+</li>
+<li><p><strong>Why <code>StrOutputParser</code> and the dictionary step help.</strong> Without <code>StrOutputParser</code> the chain would return an <code>AIMessage</code> object, not plain text. The dictionary step <code>{"translation": ..., "output_language": ...}</code> keeps the output language next to the translation, so <code>add_language_prefix</code> can build the final line without asking the model for anything extra.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>

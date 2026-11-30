@@ -8561,7 +8561,38 @@ In chunk 27, it mentions that the easiest way is the JR Haruka limited express t
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><p><em>Written after running the notebook - see the outputs above.</em></p>
+<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><p>This run used a Tesla T4 GPU. The four answers again came from the right documents: all 4 retrieved chunks were from the expected file for every question.</p>
+<p><strong>Politics (veto override)</strong> - <em>correct answer, format not followed, long hesitant thinking</em></p>
+<ul>
+<li>The answer says a two-thirds majority is needed in both chambers and calculates 290 House votes and 67 Senate votes. This time 67 is correct (in Problem 4 it said 60), and it says honestly that these numbers are "not provided in the context" but calculated.</li>
+<li>There is no <code>Reasoning:</code> section: the explanation is mixed into the answer, which ends with a second "<strong>Answer:</strong>". It cites <code>[data/current_context]</code>, which is not a real source label.</li>
+<li>The hidden thinking is by far the longest: <strong>23,804 characters</strong>, about ten times the others. It starts by finding the right chunk and calculating "435 * 2/3 = 290 … two-thirds is 67", then "But wait, …" and keeps going back and forth on whether numbers that are not written in the context may be given. A question that needs a small calculation beyond the text made the model deliberate much more than the purely factual questions.</li>
+</ul>
+<p><strong>Sport (marathon distance)</strong> - <em>best-looking stated reasoning, but not faithful to its own answer</em></p>
+<ul>
+<li>The <code>Reasoning:</code> section is the clearest of the four: it names chunks 10 and 11, quotes them correctly, and explains how they lead to the answer.</li>
+<li>But the answer itself contains details that are in neither chunk nor the reasoning: organizers "initially planned for a 40-kilometer course", the finish line "at Windsor Lodge" (the document says the course started at Windsor Castle), "to accommodate the Prince of Wales's position", and "IAAF, now World Athletics". So a convincing, well-sourced explanation does not guarantee a grounded answer.</li>
+<li>The hidden thinking (2,351 characters) also brings in the Pheidippides legend from another chunk before setting it aside.</li>
+</ul>
+<p><strong>Cooking (bulk fermentation)</strong> - <em>the best case: correct, grounded and consistent</em></p>
+<ul>
+<li>The answer is correct and cites a specific chunk for every claim (<code>[data/lifestyle/cooking_sourdough_bread.pdf; chunk:20]</code> for the time, chunk 21 for the signs that it is finished).</li>
+<li>The <code>Reasoning:</code> section works step by step: it finds the relevant passages, quotes them, combines them, and also says which chunk it did not use and why (chunk 19 "is about mixing and autolyse, which is not directly relevant").</li>
+<li>The hidden thinking (2,034 characters) follows the same path, including dismissing chunk 19, so here the stated reasoning matches how the model really worked.</li>
+</ul>
+<p><strong>Travel (airport to Kyoto)</strong> - <em>correct and well grounded, but the reasoning is in the wrong place</em></p>
+<ul>
+<li>The answer is correct (the JR Haruka, about 75 minutes), quotes the exact sentence and cites chunk 27. It even explains that chunks 25 and 31 are about sightseeing, not transport.</li>
+<li>That explanation is part of the answer, without the <code>Reasoning:</code> label, so my code found no reasoning section. The reasoning exists; it just ignored the format.</li>
+<li>The hidden thinking (1,976 characters) is consistent with the answer, but also speculates about the user ("maybe they're planning a trip"), which is the model thinking about the person rather than the documents.</li>
+</ul>
+<p><strong>Overall</strong></p>
+<ol>
+<li><strong>Following the format:</strong> only 2 of the 4 replies (sport, cooking) had a separate <code>Reasoning:</code> section, but three of the four (all except politics) explained which passage they used. The citations were also better than in Problem 4: three of the four cite the right file (cooking and travel also give the chunk number), and none copied the <code>[file_name.pdf]</code> placeholder.</li>
+<li><strong>Quality of the reasoning differs by subject:</strong> best for cooking (step by step, consistent with the thinking), good for travel, and weakest for politics (hesitant and unformatted) and sport (good explanation, but the answer adds invented facts).</li>
+<li><strong>Stated reasoning vs hidden thinking:</strong> the hidden thinking is more exploratory: it wanders, speculates about the user, and argues with itself ("But wait"). The stated reasoning is a tidier summary written afterwards. They agreed well for cooking and travel. The sport case shows the stated reasoning can look grounded while the answer is not, so the reasoning has to be checked against the documents, just like the answer.</li>
+<li><strong>As the assignment expected, the reasoning pathways are hard to describe in general.</strong> The same model, prompt and settings produced four quite different styles of reasoning for four questions of similar difficulty.</li>
+</ol>
 </div>
 </div>
 </div>

@@ -8396,7 +8396,39 @@ SOURCES:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Checking-by-eye">Checking by eye<a class="anchor-link" href="#Checking-by-eye">¶</a></h3><p><em>Written after running the notebook - see the outputs above.</em></p>
+<h3 id="Checking-by-eye">Checking by eye<a class="anchor-link" href="#Checking-by-eye">¶</a></h3><p>Reading the ANSWER and SOURCES for each question:</p>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Answer correct?</th>
+<th>Files of the 4 retrieved chunks (SOURCES)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>politics</td>
+<td>Yes: "a two-thirds majority in both the House of Representatives and the Senate"</td>
+<td>all 4 from <code>politics_us_congress.pdf</code> (chunks 4, 3, 2, 0)</td>
+</tr>
+<tr>
+<td>sport</td>
+<td>Yes: the 1908 London course from Windsor Castle to the royal box, 26 miles 385 yards, adopted in 1921</td>
+<td>all 4 from <code>sport_marathon.pdf</code> (chunks 6, 5, 7, 8)</td>
+</tr>
+<tr>
+<td>cooking</td>
+<td>Yes: 4-6 hours at 24-26 °C; finished at about 50% growth, domed, with bubbles</td>
+<td>all 4 from <code>cooking_sourdough_bread.pdf</code> (chunks 12, 11, 10, 13)</td>
+</tr>
+<tr>
+<td>travel</td>
+<td>Yes: the JR Haruka limited express, about 75 minutes</td>
+<td>all 4 from <code>travel_kyoto_guide.pdf</code> (chunks 16, 15, 17, 18)</td>
+</tr>
+</tbody>
+</table>
+<p>So by eye, RAG found the right source for every question: every answer is correct, and every retrieved chunk came from the expected file. The SOURCES lines are long (the whole metadata dictionary, mostly PDF details such as <code>producer</code> and <code>creationdate</code>), but the <code>source</code> field in each one shows the file at a glance.</p>
 </div>
 </div>
 </div>
@@ -8791,7 +8823,22 @@ Retrieved source labels: ['data/lifestyle/travel_kyoto_guide.pdf', 'data/lifesty
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><p><em>Written after running the notebook - see the outputs above.</em></p>
+<h2 id="Observations">Observations<a class="anchor-link" href="#Observations">¶</a></h2><ol>
+<li><p><strong>RAG identified the right source for all four subjects.</strong> By eye (see above) and in code, all 16 retrieved chunks (4 questions x 4 chunks) came from the expected file. Because the four documents are about completely different subjects, the question's embedding was always closest to chunks of the right document.</p>
+</li>
+<li><p><strong>Yes, the source can be extracted programmatically, in two ways:</strong></p>
+<ul>
+<li><strong>From the retrieved chunks' metadata.</strong> Every chunk keeps <code>metadata["source"]</code> from the loader, so the file of the most similar chunk is available without asking the model anything. Result: 4 of 4 correct (<code>retrieved correct</code> column).</li>
+<li><strong>From the model's citations.</strong> With the grounding prompt, <code>gpt-6.1-sol</code> cited the file in square brackets in every answer, and the regular expression found it every time. Result: 4 of 4 correct (<code>cited correct</code> column).</li>
+</ul>
+</li>
+<li><p><strong>The two methods answer different questions.</strong> The metadata says which chunks were <em>given</em> to the model; the citation says which file the model <em>says</em> it used. Here they agree for every question. When they disagree, the metadata is the more reliable signal, because the model can only cite what it was given and could still cite it wrongly.</p>
+</li>
+<li><p><strong>The model followed the citation format well.</strong> It wrote the file name either alone (<code>[politics_us_congress.pdf]</code>, <code>[sport_marathon.pdf]</code>) or with the folder (<code>[data/lifestyle/cooking_sourdough_bread.pdf]</code>). Both work, because the regular expression only looks for the <code>&lt;name&gt;.pdf</code> part.</p>
+</li>
+<li><p><strong>The answers are short and stay in the documents.</strong> Both prompts gave one to three sentences with only facts from the context (for example "Take the JR Haruka limited express train … The journey takes about 75 minutes."). The grounding prompt only added the citation at the end. Neither prompt led the model to add outside facts.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
