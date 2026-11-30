@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=756df3f3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c54b1d95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c34be423">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42eea679">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7840,16 +7840,16 @@ a.anchor-link {
 <li><strong>Read.</strong> For each subject I print the retrieved files, the answer, the stated reasoning and the start of the hidden thinking.</li>
 <li><strong>Qualitative observations.</strong> For each of the four subjects: is the reasoning specific (does it point to the right passage), is it correct, and does it match the hidden thinking?</li>
 </ol>
-<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>The same set-up as Problem 4: Google Colab with an L4 GPU, the lab's packages, my Google Drive folder, and Ollama installed and started on the Colab machine with the two models.</p>
+<h2 id="Step-1---Set-up">Step 1 - Set up<a class="anchor-link" href="#Step-1---Set-up">¶</a></h2><p>The same set-up as Problem 4: Google Colab with a GPU, the same packages, my Google Drive folder, and Ollama installed and started on the Colab machine with the two models. This run got a Tesla T4 GPU (15 GB), which is also enough for the 5.2 GB <code>deepseek-r1:8b</code> model.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dc792167">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b0cea84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Name and memory of the GPU (fails if the runtime has no GPU: then change the runtime type)</span>
@@ -7859,8 +7859,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=289a9027">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>name, memory.total [MiB]
+Tesla T4, 15360 MiB
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f4776b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7870,12 +7884,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fdec004f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b8563ef9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Ollama's Python library (talks to the Ollama server)</span>
@@ -7887,8 +7901,25 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=536573fb">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre><span class="ansi-red-fg">ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+google-colab 1.0.0 requires requests==2.32.4, but you have requests 2.34.2 which is incompatible.
+tweepy 4.17.0 requires oauthlib&lt;4,&gt;=3.2.0, but you have oauthlib 4.0.1 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-api&lt;=1.42.1,&gt;=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-sdk&lt;=1.42.1,&gt;=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.</span><span class="ansi-red-fg">
+</span></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdade174">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7898,12 +7929,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=84976306">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14e09df6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
@@ -7919,8 +7950,23 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5ae214a">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Mounted at /content/drive
+Working folder: /content/drive/MyDrive/CSCI-E-89-1-Deep-Learning/HW11
+data found    : True
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=35669341">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7935,12 +7981,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=274a0868">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=64671241">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Tools the Ollama installer needs: zstd (unpacks the download) and pciutils (finds the GPU); update the package list first</span>
@@ -7954,12 +8000,38 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=475c940d">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+&gt;&gt;&gt; Installing ollama to /usr/local
+&gt;&gt;&gt; Downloading ollama-linux-amd64.tar.zst
+######################################################################## 100.0%
+&gt;&gt;&gt; Creating ollama user...
+&gt;&gt;&gt; Adding ollama user to video group...
+&gt;&gt;&gt; Adding current user to ollama group...
+&gt;&gt;&gt; Creating ollama systemd service...
+<span class="ansi-red-intense-fg ansi-bold">WARNING:</span> systemd is not running
+&gt;&gt;&gt; NVIDIA GPU installed.
+&gt;&gt;&gt; The Ollama API is now available at 127.0.0.1:11434.
+&gt;&gt;&gt; Install complete. Run "ollama" from the command line.
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.19
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6fe3346b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>   <span class="c1"># start programs, wait, and make web requests</span>
@@ -7982,12 +8054,25 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7a8c06b2">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Ollama server is running (after 1 s)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c16976f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Download the chat model (about 5.2 GB); only the last progress line is shown</span>
@@ -8001,12 +8086,29 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18c4f904">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>success 
+success 
+NAME                       ID              SIZE      MODIFIED               
+nomic-embed-text:latest    0a109f422b47    274 MB    Less than a second ago    
+deepseek-r1:8b             6995872bfe4c    5.2 GB    4 seconds ago             
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=068f3cf2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions</span>
@@ -8026,12 +8128,25 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=71234ee8">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Installed models: ['nomic-embed-text:latest', 'deepseek-r1:8b']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ca9e65e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page</span>
@@ -8044,7 +8159,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1580745e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28444854">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8054,12 +8169,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=36166934">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b305286a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>   <span class="c1"># file paths that work on Windows, Mac and Linux</span>
@@ -8073,12 +8188,28 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4abd41ac">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>data/current_affairs/politics_us_congress.pdf
+data/current_affairs/sport_marathon.pdf
+data/lifestyle/cooking_sourdough_bread.pdf
+data/lifestyle/travel_kyoto_guide.pdf
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=960a8601">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random IDs, for a new collection name on every run</span>
@@ -8106,12 +8237,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6faf32f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8b500bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs</span>
@@ -8121,8 +8252,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de1cdf53">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Chunks in the vector store: 32
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2216a456">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8132,12 +8276,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ed3246c9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7932dce5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># put a label with the file and chunk number in front of every chunk</span>
@@ -8145,29 +8289,17 @@ a.anchor-link {
         <span class="sa">f</span><span class="s2">"[Source: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="si">}</span><span class="s2">; chunk: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'chunk_id'</span><span class="p">,</span><span class="w"> </span><span class="s1">'?'</span><span class="p">)</span><span class="si">}</span><span class="s2">]</span><span class="se">\n</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># label + text</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span>        <span class="c1"># one entry per retrieved chunk</span>
     <span class="p">)</span>
-
-<span class="c1"># The prompt; {context} and {question} are filled in by .format()</span>
-<span class="n">GROUNDING_INSTRUCTIONS</span> <span class="o">=</span> <span class="s2">"""Answer using ONLY the context below. Cite each factual claim with the</span>
-<span class="s2">source filename in square brackets, e.g. [file_name.pdf]. If the context does not</span>
-<span class="s2">provide the requested answer, say exactly: I don't know based on the provided documents.</span>
-<span class="s2">Do not invent sources or facts.</span>
-
-<span class="s2">Context:</span>
-<span class="si">{context}</span>
-
-<span class="s2">Question: </span><span class="si">{question}</span>
-<span class="s2">Answer:"""</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c057387b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cce97708">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Problem 4's prompt + one new paragraph asking for the reasoning</span>
@@ -8191,7 +8323,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6df836bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf76769f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8201,12 +8333,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=493639f6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=221380f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_with_reasoning</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># retrieve, ask with think=True, split the reply into answer and reasoning</span>
@@ -8226,7 +8358,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b802f158">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e851af7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8236,12 +8368,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=11c4bccb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a1542618">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">QUESTIONS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (subject, question, file that contains the answer)</span>
@@ -8259,12 +8391,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2506c5f7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dced1802">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">replies</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_reasoning returned</span>
@@ -8276,8 +8408,24 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=983978b5">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[politics] done
+[sport] done
+[cooking] done
+[travel] done
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ae717a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8287,12 +8435,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8c11239d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=483b03d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>                  <span class="c1"># the four subjects</span>
@@ -8309,8 +8457,105 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6478a7bb">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>====================================================================================================
+[politics] How many votes does Congress need to override a presidential veto?
+Expected source: politics_us_congress.pdf
+Retrieved: ['politics_us_congress.pdf', 'politics_us_congress.pdf', 'politics_us_congress.pdf', 'politics_us_congress.pdf']
+
+ANSWER:
+The context provided does not specify the exact numbers of votes required for an override, but it states that a two-thirds majority is needed in both the House of Representatives and the Senate. The House has 435 members, so a two-thirds majority would be 290 votes. The Senate has 100 members, so a two-thirds majority would be 67 votes. However, the context does not explicitly state these numerical values, so they cannot be confirmed as factual claims from the given information.
+
+To answer the question accurately based on the context:
+
+**Answer:** Congress needs a two-thirds majority in both the House of Representatives and the Senate to override a presidential veto. The exact numbers of votes required are not provided in the context, but it can be calculated that the House requires at least 290 votes and the Senate requires at least 67 votes. [data/current_context]
+
+STATED REASONING:
+(the model wrote no 'Reasoning:' section)
+
+CHAIN OF THOUGHT (23,804 characters, first 800 shown):
+ Okay, the question is asking how many votes Congress needs to override a presidential veto. Let me start by looking through the provided context.
+
+First, the user mentioned using only the given context, so I need to focus solely on the chunks provided. The context has four chunks from the same source. Let me go through them one by one.
+
+Chunk 7 says: "Congress can override a regular veto, but only with a two-thirds majority in both the House of Representatives and the Senate. Because that is a high bar, most vetoes are never overridden." So here, the override requires a two-thirds majority in both chambers. The House has 435 members, so two-thirds would be 290 votes (since 435 * 2/3 = 290). The Senate has 100 members, so two-thirds is 67 votes. But wait, the question is about the total vot ...
+====================================================================================================
+[sport] Why is the official marathon distance 42.195 kilometres?
+Expected source: sport_marathon.pdf
+Retrieved: ['sport_marathon.pdf', 'sport_marathon.pdf', 'sport_marathon.pdf', 'sport_marathon.pdf']
+
+ANSWER:
+The official marathon distance of 42.195 kilometres (26 miles and 385 yards) was standardized in 1908 at the Olympic Games in London. Organizers initially planned for a 40-kilometer course, but moved the finish line to the royal box at Windsor Lodge to accommodate the Prince of Wales's position. The distance from the starting point near the start was measured, resulting in **42.195 kilometres**. This distance was later officially adopted by the international athletics federation (IAAF, now World Athletics) in 1921 [data/current_affairs/sport_marathon.pdf].
+
+STATED REASONING:
+The answer is derived directly from the provided context. The relevant information is contained in two chunks from the same source document.
+
+1.  `[Source: data/current_affairs/sport_marathon.pdf; chunk: 10]` states: "The early Olympic marathons were about 40 kilometres, but the distance was not fixed. ... the finish line was placed in front of the royal box. That course measured 26 miles and 385 yards, which is 42.195 kilometres." This establishes the specific event (1908 London Olympics) and the reason for the distance (moving the finish line). It also provides the conversion to miles and yards, confirming the length.
+2.  `[Source: data/current_affairs/sport_marathon.pdf; chunk: 11]` states: "The London distance was used again in later races, and in 1921 the international athletics federation adopted 42.195 kilometres as the official marathon distance." This confirms that the distance used in London was subsequently standardized by the IAAF.
+
+These two chunks together provide the complete answer, explaining both the origin of the specific distance (due to course layout at the 1908 Olympics) and its subsequent adoption as the official international standard.
+
+CHAIN OF THOUGHT (2,351 characters, first 800 shown):
+ Okay, the user is asking about the official marathon distance of 42.195 kilometers. Let me start by recalling what I know from the provided context. The context mentions that the distance was set at the 1908 London Olympics because the finish line was moved for the royal box, and it was later adopted by the international athletics federation. Also, it references a historical legend about Pheidippides, but notes that historians doubt the accuracy of that story. 
+
+First, I need to confirm the exact source of the distance. The user provided a context with multiple chunks. Chunk 10 says the early Olympic marathons were about 40 km, but the 1908 London Games set the distance to 42.195 km due to the finish line placement in front of the royal box. Then chunk 11 confirms that the IAAF adopted thi ...
+====================================================================================================
+[cooking] How long does the bulk fermentation of sourdough take, and how do I know it is finished?
+Expected source: cooking_sourdough_bread.pdf
+Retrieved: ['cooking_sourdough_bread.pdf', 'cooking_sourdough_bread.pdf', 'cooking_sourdough_bread.pdf', 'cooking_sourdough_bread.pdf']
+
+ANSWER:
+Bulk fermentation, also known as the first rise, typically takes **4 to 6 hours** at a dough temperature of 24 to 26 degrees Celsius [data/lifestyle/cooking_sourdough_bread.pdf; chunk:20], but can take longer in colder environments [data/lifestyle/cooking_sourdough_bread.pdf; chunk:21]. Fermentation is complete when the dough has increased in volume by about 50%, appears domed, and shows bubbles on the surface and sides [data/lifestyle/cooking_sourdough_bread.pdf; chunk:21].
+
+STATED REASONING:
+I need to answer the user's question about the duration of bulk fermentation and how to know when it's finished. I will find the relevant information in the provided context.
+
+1.  **Identify relevant passages:** I look for chunks that mention "bulk fermentation" or the process described. [Source: data/lifestyle/cooking_sourdough_bread.pdf; chunk:20] states: "The next stage, bulk fermentation, takes about 4 to 6 hours at a dough temperature of 24 to 26 degrees Celsius." This gives a specific time frame (4-6 hours) and a temperature range (24-26°C). [Source: data/lifestyle/cooking_sourdough_bread.pdf; chunk:21] states: "Bulk fermentation is finished when the dough has grown by about 50 percent, looks domed and shows bubbles on the surface and sides." This provides the criteria for completion (50% increase, domed shape, bubbly surface). It also adds the information about colder environments taking longer, which is consistent with the temperature mentioned in chunk:20.
+
+2.  **Combine information:** Chunk:20 gives the typical time frame (4-6 hours) at a specific temperature. Chunk:21 provides the completion criteria and confirms the 50% increase. The information from chunk:19 is about mixing and autolyse, which is not directly relevant to the fermentation duration or endpoint, so it's not used here.
+
+3.  **Formulate answer:** The answer should state the typical time (4-6 hours) and the conditions (24-26°C) based on chunk:20. It should also include the completion signs (50% increase, domed shape, bubbly surface) from chunk:21. I should mention the flexibility in time due to temperature from chunk:21.
+
+CHAIN OF THOUGHT (2,034 characters, first 800 shown):
+ Okay, the user is asking about the duration of bulk fermentation for sourdough and how to know when it's finished. Let's see, I can find the relevant information from the provided context.
+
+First, I need to look through the given sources. The context has a few chunks from different chunks, all related to sourdough bread making. Let me start with [chunk:19], which talks about the autolyse step and mixing. Hmm, that doesn't mention bulk fermentation time or when it's done, so probably not useful here.
+
+Now, [chunk:20] says: "The next stage, bulk fermentation, takes about 4 to 6 hours at a dough temperature of 24 to 26 degrees Celsius." So bulk fermentation is about 4 to 6 hours at that temperature. Then it mentions that it's finished when the dough has grown by about 50 percent and looks dom ...
+====================================================================================================
+[travel] How do I get from Kansai International Airport to Kyoto, and how long does it take?
+Expected source: travel_kyoto_guide.pdf
+Retrieved: ['travel_kyoto_guide.pdf', 'travel_kyoto_guide.pdf', 'travel_kyoto_guide.pdf', 'travel_kyoto_guide.pdf']
+
+ANSWER:
+To get from Kansai International Airport (KIX) to Kyoto, the easiest way is by train. The JR Haruka limited express train travels directly to Kyoto Station and takes approximately **75 minutes**.
+
+This information is from the provided context:
+
+"Most international visitors arrive at Kansai International Airport near Osaka. The easiest way to reach Kyoto is the JR Haruka limited express train, which goes directly to Kyoto Station in about 75 minutes." [data/lifestyle/travel_kyoto_guide.pdf; chunk:27]
+
+The other provided chunks ([data/lifestyle/travel_kyoto_guide.pdf; chunk:25] and [data/lifestyle/travel_kyoto_guide.pdf; chunk:31]) contain information about activities in Kyoto but do not provide specific details about transportation from KIX airport.
+
+STATED REASONING:
+(the model wrote no 'Reasoning:' section)
+
+CHAIN OF THOUGHT (1,976 characters, first 800 shown):
+ Okay, the user is asking about getting from Kansai International Airport to Kyoto and the travel time. Let me start by checking the provided context. Looking at the sources, there are three chunks mentioned: chunks 27, 25, and 31 from the same document, travel_kyoto_guide.pdf.
+
+In chunk 27, it mentions that the easiest way is the JR Haruka limited express train to Kyoto Station, taking about 75 minutes. The user might not just want the basics, but maybe they're planning a trip and need reliable info. They probably want to know if this is the fastest or most convenient option. Also, from chunk 25, it seems like there's something about Arashiyama, but that's more about sightseeing, not transportation. Chunk 25 talks about the route to Arashiyama, but the question is about getting to Kyoto fr ...
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59ff4554">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8321,7 +8566,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bebbcc4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3364967">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
