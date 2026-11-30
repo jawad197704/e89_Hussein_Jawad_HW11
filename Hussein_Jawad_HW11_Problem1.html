@@ -7839,7 +7839,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Install LangChain's OpenAI integration (it also installs langchain-core) and python-dotenv (reads the .env file)</span>
@@ -7860,12 +7860,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9c7d6ef7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9c7d6ef7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
@@ -7881,6 +7881,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Mounted at /content/drive
+Working folder: /content/drive/MyDrive/CSCI-E-89-1-Deep-Learning/HW11
+.env found    : True
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5b09768">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7892,20 +7907,33 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4f56df4d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4f56df4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>   <span class="c1"># read variables from the .env file (lecture)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>   <span class="c1"># reads variables from a .env file into the environment</span>
 
-<span class="n">load_dotenv</span><span class="p">()</span>                                                                          <span class="c1"># load OPENAI_API_KEY from .env in the HW11 folder (lecture)</span>
+<span class="n">load_dotenv</span><span class="p">()</span>                                                                          <span class="c1"># load OPENAI_API_KEY from the .env file in the working folder</span>
 <span class="k">assert</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"OPENAI_API_KEY"</span><span class="p">),</span> <span class="s2">"OPENAI_API_KEY not found - check the .env file"</span>   <span class="c1"># stop here if the key is missing</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"OpenAI key loaded"</span><span class="p">)</span>                                                             <span class="c1"># never print the key itself</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>OpenAI key loaded
+</pre>
 </div>
 </div>
 </div>
@@ -7915,12 +7943,12 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>   <span class="c1"># LangChain wrapper around OpenAI's chat models (lecture notebook)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChatOpenAI</span>   <span class="c1"># LangChain wrapper around OpenAI's chat models</span>
 
-<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gpt-6.1-sol"</span>          <span class="c1"># the model used in the lecture notebook</span>
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gpt-6.1-sol"</span>          <span class="c1"># the OpenAI chat model to use</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">)</span>  <span class="c1"># the chat model; it reads OPENAI_API_KEY from the environment</span>
 </pre></div>
 </div>
@@ -7938,15 +7966,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=35932eac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35932eac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">PromptTemplate</span>   <span class="c1"># the prompt class the assignment asks for (lecture notebook)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.prompts</span><span class="w"> </span><span class="kn">import</span> <span class="n">PromptTemplate</span>   <span class="c1"># a prompt text with variables in curly braces</span>
 
 <span class="n">TEMPLATE</span> <span class="o">=</span> <span class="p">(</span>   <span class="c1"># the prompt text with three variables in curly braces</span>
     <span class="s2">"Translate the following sentence from </span><span class="si">{input_language}</span><span class="s2"> to </span><span class="si">{output_language}</span><span class="s2">.</span><span class="se">\n</span><span class="s2">"</span>   <span class="c1"># the two languages can change</span>
@@ -7960,6 +7988,24 @@ a.anchor-link {
 <span class="c1"># format() fills in the variables and returns the finished prompt text (no API call yet)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">translate_prompt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">input_language</span><span class="o">=</span><span class="s2">"English"</span><span class="p">,</span> <span class="n">output_language</span><span class="o">=</span><span class="s2">"French"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"I love programming."</span><span class="p">))</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Input variables: ['input_language', 'output_language', 'text']
+
+Translate the following sentence from English to French.
+Return only the translated sentence on one line, without quotes or explanations.
+
+Sentence: I love programming.
+</pre>
 </div>
 </div>
 </div>
@@ -7985,11 +8031,11 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>                  <span class="c1"># AIMessage -&gt; plain string (lecture notebook)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableLambda</span>                        <span class="c1"># a Python function as a chain step (Qwen LangChain lab)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.output_parsers</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrOutputParser</span>                  <span class="c1"># turns the model's AIMessage into a plain string</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_core.runnables</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunnableLambda</span>                        <span class="c1"># turns a Python function into a chain step</span>
 
 <span class="n">translate_chain</span> <span class="o">=</span> <span class="n">translate_prompt</span> <span class="o">|</span> <span class="n">llm</span> <span class="o">|</span> <span class="n">StrOutputParser</span><span class="p">()</span>   <span class="c1"># prompt -&gt; model -&gt; string</span>
 
@@ -7997,7 +8043,7 @@ a.anchor-link {
     <span class="c1"># d is {"translation": ..., "output_language": ...} from the dictionary step below</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'output_language'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'translation'</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># e.g. "French: Il fait beau..."</span>
 
-<span class="n">prefixed_chain</span> <span class="o">=</span> <span class="p">(</span>   <span class="c1"># the full chain, in the Qwen lab's pattern: a dictionary of steps, then more steps</span>
+<span class="n">prefixed_chain</span> <span class="o">=</span> <span class="p">(</span>   <span class="c1"># the full chain: a dictionary of steps, then one more step</span>
     <span class="p">{</span><span class="s2">"translation"</span><span class="p">:</span> <span class="n">translate_chain</span><span class="p">,</span>                                       <span class="c1"># translate the sentence</span>
      <span class="s2">"output_language"</span><span class="p">:</span> <span class="n">RunnableLambda</span><span class="p">(</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"output_language"</span><span class="p">])}</span>   <span class="c1"># and keep the output language</span>
     <span class="o">|</span> <span class="n">RunnableLambda</span><span class="p">(</span><span class="n">add_language_prefix</span><span class="p">)</span>                                  <span class="c1"># build "&lt;language&gt;: &lt;translation&gt;"</span>
@@ -8018,12 +8064,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b22ae76d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b22ae76d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">SENTENCE</span> <span class="o">=</span> <span class="s2">"The weather is beautiful today, so let's go for a walk."</span>   <span class="c1"># one short English sentence</span>
@@ -8037,12 +8083,29 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6a4bf7f7">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>English: The weather is beautiful today, so let's go for a walk.
+French: Il fait beau aujourd’hui, alors allons nous promener.
+Spanish: Hace buen tiempo hoy, así que vamos a dar un paseo.
+German: Das Wetter ist heute schön, also lass uns spazieren gehen.
+Arabic: الطقس جميل اليوم، لذا دعنا نذهب في نزهة.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6a4bf7f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">PAIRS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (input language, output language, sentence in the input language)</span>
@@ -8058,6 +8121,27 @@ a.anchor-link {
                                  <span class="s2">"text"</span><span class="p">:</span> <span class="n">sentence</span><span class="p">}))</span>                    <span class="c1"># the translation, prefixed</span>
     <span class="nb">print</span><span class="p">()</span>                                                             <span class="c1"># empty line between the pairs</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Spanish: Mañana vamos a visitar a mis abuelos en el campo.
+German: Morgen werden wir meine Großeltern auf dem Land besuchen.
+
+French: Le train pour Paris part dans dix minutes.
+English: The train to Paris leaves in ten minutes.
+
+German: Ich trinke jeden Morgen eine Tasse Kaffee.
+Italian: Bevo una tazza di caffè ogni mattina.
+
+</pre>
 </div>
 </div>
 </div>

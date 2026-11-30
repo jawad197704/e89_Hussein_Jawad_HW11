@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee2a8765">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c1b08ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7821,7 +7821,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=162f1175">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8da72f4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7838,7 +7838,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4b83cfe3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d5423316">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7846,8 +7846,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># sentence-transformers runs the CLIP model (lecture slide); version 6 or newer is needed to load</span>
-<span class="c1"># 'openai/clip-vit-base-patch32' as on the slide. Pillow (opens the images) is already installed in Colab.</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># sentence-transformers runs the CLIP model; version 6 or newer is needed to load</span>
+<span class="c1"># 'openai/clip-vit-base-patch32'. Pillow (opens the images) is already installed in Colab.</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="s2">"sentence-transformers&gt;=6"</span>
 </pre></div>
 </div>
@@ -7855,7 +7855,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87facbc8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96c2f5b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,7 +7865,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5cc2c7ab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1702db6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7887,7 +7887,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10eb148a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=465a31b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7902,7 +7902,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=53d8d04e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=734569b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7910,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>   <span class="c1"># opens images (same import as on the lecture slide)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>   <span class="c1"># Pillow: opens image files</span>
 
 <span class="n">IMAGE_FILES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cat"</span><span class="p">:</span> <span class="s2">"images/cat.jpg"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">:</span> <span class="s2">"images/sheep.jpg"</span><span class="p">}</span>   <span class="c1"># animal -&gt; picture file</span>
 
@@ -7926,7 +7926,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5de0a8d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47df09e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7936,7 +7936,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ac937ecd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6ec4caba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7956,7 +7956,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b21d181">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72711ecc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7967,7 +7967,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=510b455f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7cdc89b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7975,14 +7975,14 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># lecture slide</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sentence_transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentenceTransformer</span>   <span class="c1"># loads embedding models such as CLIP</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">'openai/clip-vit-base-patch32'</span><span class="p">)</span>   <span class="c1"># the lecture's model: CLIP ViT-B/32 (downloaded once)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SentenceTransformer</span><span class="p">(</span><span class="s1">'openai/clip-vit-base-patch32'</span><span class="p">)</span>   <span class="c1"># CLIP ViT-B/32: image encoder + text encoder (downloaded once)</span>
 
 <span class="n">ANIMALS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"sheep"</span><span class="p">]</span>   <span class="c1"># fixed order for rows and columns</span>
-<span class="c1"># Encode the images (lecture slide): a list of opened pictures -&gt; one vector per picture</span>
+<span class="c1"># Encode the images: a list of opened pictures -&gt; one vector per picture</span>
 <span class="n">image_emb</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">([</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">IMAGE_FILES</span><span class="p">[</span><span class="n">a</span><span class="p">])</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">])</span>
-<span class="c1"># Encode text descriptions (lecture slide): a list of strings -&gt; one vector per description</span>
+<span class="c1"># Encode the descriptions: a list of strings -&gt; one vector per description</span>
 <span class="n">text_emb</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">([</span><span class="n">SENTENCES</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ANIMALS</span><span class="p">])</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Image embeddings:"</span><span class="p">,</span> <span class="n">image_emb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>    <span class="c1"># (2 pictures, 512 numbers each)</span>
@@ -7993,7 +7993,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9536c1b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b075f574">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8005,7 +8005,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1a4c9396">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=294361f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8013,9 +8013,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1">#Compute cosine similarities (lecture slide)</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Cosine similarity of every image with every description</span>
 <span class="n">similarity_scores</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">similarity</span><span class="p">(</span><span class="n">image_emb</span><span class="p">,</span> <span class="n">text_emb</span><span class="p">)</span>   <span class="c1"># 2 x 2: rows = images, columns = sentences</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">)</span>                                     <span class="c1"># printed the same way as on the slide</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">similarity_scores</span><span class="p">)</span>                                     <span class="c1"># the 2 x 2 table of values</span>
 <span class="nb">print</span><span class="p">()</span>                                             <span class="c1"># empty line</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">image_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>          <span class="c1"># row i = picture i</span>
     <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">text_animal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ANIMALS</span><span class="p">):</span>       <span class="c1"># column j = description j</span>
@@ -8026,7 +8026,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e695004">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32ce4d09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8036,7 +8036,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=903a7470">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=be88e442">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8056,7 +8056,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c51ff7f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d263329">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8067,7 +8067,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae0c3f11">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d26a6c73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

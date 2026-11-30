@@ -7883,17 +7883,31 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b6e0357e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b6e0357e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Name and memory of the GPU (fails if the runtime has no GPU: then change the runtime type)</span>
 <span class="err">!</span><span class="n">nvidia</span><span class="o">-</span><span class="n">smi</span> <span class="o">--</span><span class="n">query</span><span class="o">-</span><span class="n">gpu</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="n">memory</span><span class="o">.</span><span class="n">total</span> <span class="o">--</span><span class="nb">format</span><span class="o">=</span><span class="n">csv</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>name, memory.total [MiB]
+NVIDIA L4, 23034 MiB
+</pre>
 </div>
 </div>
 </div>
@@ -7909,19 +7923,36 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bba2301a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bba2301a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># The lab's install lines (Part 1 + Part 2), plus langchain-classic, which the lab's PyMuPDFLoader import needs</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Ollama's Python library (talks to the Ollama server)</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="n">ollama</span>
-<span class="c1"># LangChain, its PDF loader, splitter, Ollama and Chroma packages, Chroma itself and PyMuPDF (the lab's list without gradio)</span>
+<span class="c1"># LangChain, its PDF loader and text splitter, its Ollama and Chroma packages, Chroma itself and PyMuPDF (reads PDFs)</span>
 <span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">U</span> <span class="n">langchain</span> <span class="n">langchain</span><span class="o">-</span><span class="n">classic</span> <span class="n">langchain</span><span class="o">-</span><span class="n">community</span> <span class="n">langchain</span><span class="o">-</span><span class="n">text</span><span class="o">-</span><span class="n">splitters</span> <span class="n">langchain</span><span class="o">-</span><span class="n">ollama</span> <span class="n">langchain</span><span class="o">-</span><span class="n">chroma</span> <span class="n">chromadb</span> <span class="n">pymupdf</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre><span class="ansi-red-fg">ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+google-colab 1.0.0 requires requests==2.32.4, but you have requests 2.34.2 which is incompatible.
+tweepy 4.17.0 requires oauthlib&lt;4,&gt;=3.2.0, but you have oauthlib 4.0.1 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-api&lt;=1.42.1,&gt;=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.
+google-adk 2.7.1 requires opentelemetry-sdk&lt;=1.42.1,&gt;=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.</span><span class="ansi-red-fg">
+</span></pre>
 </div>
 </div>
 </div>
@@ -7937,12 +7968,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=940afb65">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=940afb65">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>   <span class="c1"># Colab's tool for connecting to Google Drive</span>
@@ -7954,6 +7985,21 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Working folder:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>                                    <span class="c1"># check that we are in the right folder</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"data found    :"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">"data"</span><span class="p">))</span>     <span class="c1"># the folder with the PDFs</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Mounted at /content/drive
+Working folder: /content/drive/MyDrive/CSCI-E-89-1-Deep-Learning/HW11
+data found    : True
+</pre>
 </div>
 </div>
 </div>
@@ -7974,17 +8020,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3f805a87">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f805a87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Tools the Ollama installer needs: zstd (unpacks the download) and pciutils (finds the GPU); update the package list first</span>
 <span class="err">!</span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="o">-</span><span class="n">qq</span> <span class="n">update</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">null</span> <span class="o">&amp;&amp;</span> <span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="o">-</span><span class="n">qq</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">zstd</span> <span class="n">pciutils</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">null</span>
-<span class="c1"># The lab's Linux install command</span>
+<span class="c1"># Ollama's official Linux install command</span>
 <span class="err">!</span><span class="n">curl</span> <span class="o">-</span><span class="n">fsSL</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">ollama</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">install</span><span class="o">.</span><span class="n">sh</span> <span class="o">|</span> <span class="n">bash</span>
 <span class="c1"># Check that it is installed</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="o">--</span><span class="n">version</span>
@@ -7993,12 +8039,38 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c3a04fdc">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+&gt;&gt;&gt; Installing ollama to /usr/local
+&gt;&gt;&gt; Downloading ollama-linux-amd64.tar.zst
+######################################################################## 100.0%
+&gt;&gt;&gt; Creating ollama user...
+&gt;&gt;&gt; Adding ollama user to video group...
+&gt;&gt;&gt; Adding current user to ollama group...
+&gt;&gt;&gt; Creating ollama systemd service...
+<span class="ansi-red-intense-fg ansi-bold">WARNING:</span> systemd is not running
+&gt;&gt;&gt; NVIDIA GPU installed.
+&gt;&gt;&gt; The Ollama API is now available at 127.0.0.1:11434.
+&gt;&gt;&gt; Install complete. Run "ollama" from the command line.
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.19
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c3a04fdc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>   <span class="c1"># start programs, wait, and make web requests</span>
@@ -8009,7 +8081,7 @@ a.anchor-link {
 
 <span class="k">for</span> <span class="n">second</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span><span class="p">):</span>                                             <span class="c1"># wait up to 60 seconds for it to start</span>
     <span class="k">try</span><span class="p">:</span>                                                             <span class="c1"># the server may not be ready yet</span>
-        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="s2">"http://127.0.0.1:11434/api/tags"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>   <span class="c1"># same check as the LangGraph Ollama lab</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="s2">"http://127.0.0.1:11434/api/tags"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>   <span class="c1"># ask the server for its list of models</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ollama server is running (after </span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">)</span>       <span class="c1"># it answered</span>
         <span class="k">break</span>                                                        <span class="c1"># stop waiting</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>                                                <span class="c1"># not ready yet</span>
@@ -8021,21 +8093,51 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ef77a183">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Ollama server is running (after 1 s)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef77a183">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="c1"># Download the chat model (about 5.2 GB); only the last progress line is shown</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="n">pull</span> <span class="n">deepseek</span><span class="o">-</span><span class="n">r1</span><span class="p">:</span><span class="mi">8</span><span class="n">b</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> <span class="o">|</span> <span class="n">tail</span> <span class="o">-</span><span class="mi">1</span>
 <span class="c1"># Download the embedding model (about 274 MB)</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="n">pull</span> <span class="n">nomic</span><span class="o">-</span><span class="n">embed</span><span class="o">-</span><span class="n">text</span><span class="p">:</span><span class="n">latest</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> <span class="o">|</span> <span class="n">tail</span> <span class="o">-</span><span class="mi">1</span>
-<span class="c1"># The models now on this Colab machine (the lab's ollama list)</span>
+<span class="c1"># The models now on this Colab machine</span>
 <span class="err">!</span><span class="n">ollama</span> <span class="nb">list</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>success 
+success 
+NAME                       ID              SIZE      MODIFIED               
+nomic-embed-text:latest    0a109f422b47    274 MB    Less than a second ago    
+deepseek-r1:8b             6995872bfe4c    5.2 GB    7 seconds ago             
+</pre>
 </div>
 </div>
 </div>
@@ -8051,19 +8153,19 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f7d99ef1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f7d99ef1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions (Lab11_RAG_with_Ollama, Part 1)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># files and regular expressions</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ollama</span>            <span class="c1"># talks to the Ollama server started above (localhost:11434)</span>
 
-<span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1:8b"</span>       <span class="c1"># reasoning model (":latest" is the 8B version here)</span>
-<span class="n">EMBED_MODEL</span> <span class="o">=</span> <span class="s2">"nomic-embed-text:latest"</span> <span class="c1"># embedding model, used in Part 2</span>
+<span class="n">CHAT_MODEL</span> <span class="o">=</span> <span class="s2">"deepseek-r1:8b"</span>       <span class="c1"># chat model: DeepSeek-R1 with 8 billion parameters (a reasoning model)</span>
+<span class="n">EMBED_MODEL</span> <span class="o">=</span> <span class="s2">"nomic-embed-text:latest"</span> <span class="c1"># embedding model for the chunks and the questions</span>
 
 <span class="n">installed</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">model</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ollama</span><span class="o">.</span><span class="n">list</span><span class="p">()</span><span class="o">.</span><span class="n">models</span><span class="p">]</span>   <span class="c1"># names of the models on this machine</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Installed models:"</span><span class="p">,</span> <span class="n">installed</span><span class="p">)</span>                 <span class="c1"># show them</span>
@@ -8076,15 +8178,28 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Installed models: ['nomic-embed-text:latest', 'deepseek-r1:8b']
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fa53b96b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page (lab, Part 2 imports)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langchain_classic.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyMuPDFLoader</span>          <span class="c1"># PDF -&gt; one Document per page</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_text_splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>   <span class="c1"># Documents -&gt; chunks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_chroma.vectorstores</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chroma</span>                      <span class="c1"># the vector database</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain_ollama.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaEmbeddings</span>              <span class="c1"># embeddings from the local Ollama server</span>
@@ -8112,21 +8227,37 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5af1d757">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5af1d757">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>   <span class="c1"># file paths that work on Windows, Mac and Linux</span>
 
-<span class="n">PDF_FILES</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># every PDF in the subfolders of data/ (glob as in the Qwen lab)</span>
+<span class="n">PDF_FILES</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">))</span>   <span class="c1"># every PDF in the subfolders of data/, sorted by path</span>
 <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="n">PDF_FILES</span><span class="p">:</span>                              <span class="c1"># show what was found</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">pdf</span><span class="p">)</span>                                     <span class="c1"># subfolder and file name</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expected 4 PDFs in data/*/, found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">PDF_FILES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># stop if the folder is missing</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>data/current_affairs/politics_us_congress.pdf
+data/current_affairs/sport_marathon.pdf
+data/lifestyle/cooking_sourdough_bread.pdf
+data/lifestyle/travel_kyoto_guide.pdf
+</pre>
 </div>
 </div>
 </div>
@@ -8138,7 +8269,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-3---Process-the-PDFs">Step 3 - Process the PDFs<a class="anchor-link" href="#Step-3---Process-the-PDFs">¶</a></h2><p>The lab's <code>process_pdf(pdf_path)</code> handles one uploaded PDF. My data is a folder of four PDFs that must go into <strong>one</strong> vector store, so I changed it as little as possible into <code>process_folder(data_dir)</code>. The lines I changed are marked <code># changed</code>:</p>
+<h2 id="Step-3---Process-the-PDFs">Step 3 - Process the PDFs<a class="anchor-link" href="#Step-3---Process-the-PDFs">¶</a></h2><p>The lab's <code>process_pdf(pdf_path)</code> handles one uploaded PDF. My data is a folder of four PDFs that must go into <strong>one</strong> vector store, so I changed it as little as possible into <code>process_folder(data_dir)</code>.:</p>
 <ul>
 <li>it loads every PDF in the subfolders (the <code>glob</code> loop from the Qwen lab) instead of one file;</li>
 <li>the lab caches each PDF by a hash of its content, because its Gradio page called <code>process_pdf</code> for every question. Here the folder is processed once, so I left the cache out and give the collection a fresh <code>uuid</code> name instead, as the Lab 11 LangGraph notebooks do (so running the cell again never mixes in old chunks).</li>
@@ -8152,27 +8283,27 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random collection names (Lab 11 LangGraph notebooks)</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>   <span class="c1"># random IDs, for a new collection name on every run</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">process_folder</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>   <span class="c1"># the lab's process_pdf, for a whole folder</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># changed: load every PDF in the subfolders</span>
-    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">)):</span>   <span class="c1"># changed: one file at a time</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">())</span>      <span class="c1"># its pages as Documents (lab's loader)</span>
-    <span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>   <span class="c1"># the lab's chunk settings</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">process_folder</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>   <span class="c1"># load, split and embed all the PDFs; return a retriever</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>                                            <span class="c1"># all pages of all the PDFs</span>
+    <span class="k">for</span> <span class="n">pdf</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*/*.pdf"</span><span class="p">)):</span>   <span class="c1"># every PDF in the subfolders</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">PyMuPDFLoader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pdf</span><span class="p">))</span><span class="o">.</span><span class="n">load</span><span class="p">())</span>      <span class="c1"># its pages as Documents</span>
+    <span class="n">text_splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>   <span class="c1"># chunks of up to 500 characters, 100 of them overlapping</span>
     <span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">page_content</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>  <span class="c1"># split, drop empty chunks</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">chunks</span><span class="p">:</span>                                                                      <span class="c1"># nothing to embed</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No text found in this PDF. Scanned PDFs need OCR first."</span><span class="p">)</span>     <span class="c1"># e.g. scanned PDFs</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>                       <span class="c1"># chunk numbers, as in the other Lab 11 notebooks</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>                       <span class="c1"># give every chunk a number</span>
         <span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'chunk_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>                       <span class="c1"># stored with the chunk</span>
 
     <span class="n">embeddings</span> <span class="o">=</span> <span class="n">OllamaEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">EMBED_MODEL</span><span class="p">)</span>     <span class="c1"># local embedding model</span>
     <span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span>                 <span class="c1"># embed every chunk and store it</span>
         <span class="n">documents</span><span class="o">=</span><span class="n">chunks</span><span class="p">,</span>                                <span class="c1"># the chunks</span>
         <span class="n">embedding</span><span class="o">=</span><span class="n">embeddings</span><span class="p">,</span>                            <span class="c1"># how to turn them into vectors</span>
-        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdfs_</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>  <span class="c1"># changed: in-memory, fresh collection each time</span>
+        <span class="n">collection_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pdfs_</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>  <span class="c1"># in memory, new collection name each time</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>   <span class="c1"># return the 4 most similar chunks</span>
 </pre></div>
@@ -8180,17 +8311,30 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d0a218a3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d0a218a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">retriever</span> <span class="o">=</span> <span class="n">process_folder</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>   <span class="c1"># embed the four PDFs</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Chunks in the vector store:"</span><span class="p">,</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">_collection</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>   <span class="c1"># as in the Lab 11 notebooks</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chunks in the vector store:"</span><span class="p">,</span> <span class="n">retriever</span><span class="o">.</span><span class="n">vectorstore</span><span class="o">.</span><span class="n">_collection</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>   <span class="c1"># how many chunks were stored</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Chunks in the vector store: 32
+</pre>
 </div>
 </div>
 </div>
@@ -8211,10 +8355,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">combine_docs</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># the lab's function</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">combine_docs</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># join the text of the retrieved chunks</span>
     <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">docs</span><span class="p">)</span>   <span class="c1"># chunk texts separated by an empty line</span>
 </pre></div>
 </div>
@@ -8237,11 +8381,11 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ollama_llm</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">):</span>   <span class="c1"># the lab's function: build the prompt and ask DeepSeek-R1</span>
-    <span class="c1"># The lab's prompt: answer only from the context, otherwise say "I don't know based on the document."</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ollama_llm</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">):</span>   <span class="c1"># build the prompt and ask DeepSeek-R1</span>
+    <span class="c1"># The prompt: answer only from the context, otherwise say "I don't know based on the document."</span>
     <span class="n">formatted_prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""Answer the question using only the context below. </span><span class="se">\</span>
 <span class="s2">If the answer is not in the context, say "I don't know based on the document."</span>
 
@@ -8281,10 +8425,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">):</span>   <span class="c1"># the lab's function</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">):</span>   <span class="c1"># retrieve, combine, ask</span>
     <span class="n">retrieved_docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>          <span class="c1"># the 4 most similar chunks</span>
     <span class="n">formatted_content</span> <span class="o">=</span> <span class="n">combine_docs</span><span class="p">(</span><span class="n">retrieved_docs</span><span class="p">)</span>     <span class="c1"># join their text</span>
     <span class="k">return</span> <span class="n">ollama_llm</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">formatted_content</span><span class="p">)</span>       <span class="c1"># ask DeepSeek-R1</span>
@@ -8341,7 +8485,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">QUESTIONS</span> <span class="o">=</span> <span class="p">[</span>   <span class="c1"># (subject, question, file that contains the answer)</span>
@@ -8359,24 +8503,86 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=61fdf352">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61fdf352">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">QUESTIONS</span><span class="p">:</span>   <span class="c1"># ask the four questions</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>                                             <span class="c1"># separator line</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                             <span class="c1"># subject and question</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected source: </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                        <span class="c1"># the file that has the answer</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved chunks:"</span><span class="p">)</span>                                   <span class="c1"># as in the lab's test cell</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved chunks:"</span><span class="p">)</span>                                   <span class="c1"># heading</span>
     <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>                         <span class="c1"># the 4 retrieved chunks</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span><span class="si">}</span><span class="s2">, page </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">)</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="p">[:</span><span class="mi">120</span><span class="p">]</span><span class="si">!r}</span><span class="s2">..."</span><span class="p">)</span>   <span class="c1"># file, page, start of text</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">)</span>                      <span class="c1"># the lab's pipeline</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Answer:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)</span>                               <span class="c1"># as in the lab's test cell</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">rag_chain</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">retriever</span><span class="p">)</span>                      <span class="c1"># retrieve + combine + ask</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Answer:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)</span>                               <span class="c1"># the model's answer</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>====================================================================================================
+[politics] How many votes does Congress need to override a presidential veto?
+Expected source: politics_us_congress.pdf
+Retrieved chunks:
+  data/current_affairs/politics_us_congress.pdf, page 1: 'Hussein Jawad - CSCI E-89 Assignment 11 - page 2\nCongress can override a regular veto, but only with a two-thirds majori'...
+  data/current_affairs/politics_us_congress.pdf, page 0: 'senators, which is 60 votes when all seats are filled. If the two chambers pass different versions of the\nsame bill, a c'...
+  data/current_affairs/politics_us_congress.pdf, page 0: 'the President takes no action for ten days, not counting Sundays, while Congress is in session, the bill\nbecomes law wit'...
+  data/current_affairs/politics_us_congress.pdf, page 0: 'Hussein Jawad - CSCI E-89 Assignment 11 - page 1\nHow a Bill Becomes a Law in the United States\nCongress\nPrepared by Huss'...
+
+Answer:
+ Based on the context, Congress needs a two-thirds majority in both the House of Representatives and the Senate to override a presidential veto.
+
+In the House, this is 290 votes (two-thirds of 435). In the Senate, it is 60 votes (two-thirds of 100).
+====================================================================================================
+[sport] Why is the official marathon distance 42.195 kilometres?
+Expected source: sport_marathon.pdf
+Retrieved chunks:
+  data/current_affairs/sport_marathon.pdf, page 0: 'enter.\nWhy the race is 42.195 kilometres long\nThe early Olympic marathons were about 40 kilometres, but the distance was'...
+  data/current_affairs/sport_marathon.pdf, page 0: 'adopted 42.195 kilometres as the official marathon distance. Half marathons are 21.0975 kilometres,\nand any race longer '...
+  data/current_affairs/sport_marathon.pdf, page 0: 'Hussein Jawad - CSCI E-89 Assignment 11 - page 1\nThe Marathon: History, Distance and Training\nPrepared by Hussein Jawad '...
+  data/current_affairs/sport_marathon.pdf, page 0: 'the details, but the legend inspired the organizers of the first modern Olympic Games in Athens in 1896\nto include a rac'...
+
+Answer:
+ The official marathon distance of 42.195 kilometres was established during the 1908 Olympic Games in London. The race's course was laid out from Windsor Castle to the Olympic stadium and the finish line was moved to in front of the royal box to accommodate the king. This distance, which is equivalent to 26 miles and 385 yards, was later adopted by the international athletics federation and is still used today.
+====================================================================================================
+[cooking] How long does the bulk fermentation of sourdough take, and how do I know it is finished?
+Expected source: cooking_sourdough_bread.pdf
+Retrieved chunks:
+  data/lifestyle/cooking_sourdough_bread.pdf, page 0: 'salt and the remaining water and mix until everything is combined.\nThe next stage, bulk fermentation, takes about 4 to 6'...
+  data/lifestyle/cooking_sourdough_bread.pdf, page 0: 'fermentation is finished when the dough has grown by about 50 percent, looks domed and shows\nbubbles on the surface and '...
+  data/lifestyle/cooking_sourdough_bread.pdf, page 0: 'shape. Beginners usually start at 65 to 70 percent hydration. Salt should never be left out: it controls\nfermentation, s'...
+  data/lifestyle/cooking_sourdough_bread.pdf, page 0: 'Hussein Jawad - CSCI E-89 Assignment 11 - page 1\nBaking Sourdough Bread at Home\nPrepared by Hussein Jawad for CSCI E-89,'...
+
+Answer:
+ According to the context, bulk fermentation takes about **4 to 6 hours** at a dough temperature of 24 to 26 degrees Celsius.
+
+Bulk fermentation is finished when the dough has **grown by about 50 percent**, **looks domed**, and **shows bubbles on the surface and sides**.
+
+In a colder kitchen, the process simply takes longer.
+====================================================================================================
+[travel] How do I get from Kansai International Airport to Kyoto, and how long does it take?
+Expected source: travel_kyoto_guide.pdf
+Retrieved chunks:
+  data/lifestyle/travel_kyoto_guide.pdf, page 0: 'are cold but quiet.\nGetting there and getting around\nMost international visitors arrive at Kansai International Airport '...
+  data/lifestyle/travel_kyoto_guide.pdf, page 0: 'stage stands on tall pillars above the hillside. Continue through the old streets of Sannenzaka and\nNinenzaka to Gion, t'...
+  data/lifestyle/travel_kyoto_guide.pdf, page 0: 'Hussein Jawad - CSCI E-89 Assignment 11 - page 1\nThree Days in Kyoto: A Short Travel Guide\nPrepared by Hussein Jawad for'...
+  data/lifestyle/travel_kyoto_guide.pdf, page 0: 'park on the hill offers views over the whole city.\nOn the third day see Kinkaku-ji, the Golden Pavilion, a Zen temple wh'...
+
+Answer:
+ The easiest way to reach Kyoto from Kansai International Airport is the JR Haruka limited express train, which goes directly to Kyoto Station in about 75 minutes.
+</pre>
 </div>
 </div>
 </div>
@@ -8408,16 +8614,16 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab: label every chunk with its source and chunk number</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">):</span>   <span class="c1"># put a label with the file and chunk number in front of every chunk</span>
     <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>    <span class="c1"># chunks separated by an empty line</span>
         <span class="sa">f</span><span class="s2">"[Source: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="si">}</span><span class="s2">; chunk: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'chunk_id'</span><span class="p">,</span><span class="w"> </span><span class="s1">'?'</span><span class="p">)</span><span class="si">}</span><span class="s2">]</span><span class="se">\n</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span><span class="si">}</span><span class="s2">"</span>   <span class="c1"># label + text</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs</span>        <span class="c1"># one entry per retrieved chunk</span>
     <span class="p">)</span>
 
-<span class="c1"># Qwen LangChain lab's prompt; {context} and {question} are filled in by .format()</span>
+<span class="c1"># The prompt; {context} and {question} are filled in by .format()</span>
 <span class="n">GROUNDING_INSTRUCTIONS</span> <span class="o">=</span> <span class="s2">"""Answer using ONLY the context below. Cite each factual claim with the</span>
 <span class="s2">source filename in square brackets, e.g. [file_name.pdf]. If the context does not</span>
 <span class="s2">provide the requested answer, say exactly: I don't know based on the provided documents.</span>
@@ -8438,14 +8644,14 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">deepseek_generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>   <span class="c1"># plays the role of the lab's qwen_generate(prompt)</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">deepseek_generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>   <span class="c1"># send one prompt to the chat model and return the answer text</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">CHAT_MODEL</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">}])</span>   <span class="c1"># as in ollama_llm</span>
     <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;think&gt;.*?&lt;/think&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">response</span><span class="p">[</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"content"</span><span class="p">],</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>   <span class="c1"># answer, as in ollama_llm</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">ask_with_sources</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># Qwen LangChain lab; deepseek_generate instead of qwen_generate</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ask_with_sources</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>   <span class="c1"># retrieve chunks, ask the model, return the answer and the sources</span>
     <span class="n">docs</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">question</span><span class="p">)</span>                                                               <span class="c1"># the 4 most similar chunks</span>
     <span class="n">answer_prompt</span> <span class="o">=</span> <span class="n">GROUNDING_INSTRUCTIONS</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">format_context</span><span class="p">(</span><span class="n">docs</span><span class="p">),</span> <span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">)</span>  <span class="c1"># fill in the prompt</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="n">deepseek_generate</span><span class="p">(</span><span class="n">answer_prompt</span><span class="p">)</span>                                                              <span class="c1"># ask the model</span>
@@ -8455,12 +8661,12 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2fe9e9cd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fe9e9cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># subject -&gt; what ask_with_sources returned</span>
@@ -8469,9 +8675,50 @@ a.anchor-link {
     <span class="n">results</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span>                                <span class="c1"># keep it for the table below</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>                                         <span class="c1"># separator line</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                         <span class="c1"># subject and question</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Answer:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'answer'</span><span class="p">])</span>                       <span class="c1"># as printed in the lab</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Answer:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'answer'</span><span class="p">])</span>                       <span class="c1"># the model's answer</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Retrieved source labels:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s1">'sources'</span><span class="p">])</span>     <span class="c1"># files of the 4 retrieved chunks</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>====================================================================================================
+[politics] How many votes does Congress need to override a presidential veto?
+Answer: Based on the provided context, Congress needs a **two-thirds majority** in both the House of Representatives and the Senate to override a presidential veto.
+
+This requirement is stated in the text: "Congress can override a regular veto, but only with a two-thirds majority in both the House of Representatives and the Senate."
+
+The context does not provide the specific numerical vote counts required for a two-thirds majority in each chamber.
+Retrieved source labels: ['data/current_affairs/politics_us_congress.pdf', 'data/current_affairs/politics_us_congress.pdf', 'data/current_affairs/politics_us_congress.pdf', 'data/current_affairs/politics_us_congress.pdf']
+====================================================================================================
+[sport] Why is the official marathon distance 42.195 kilometres?
+Answer: The official marathon distance of 42.195 kilometres (26 miles 385 yards) was established following the 1908 Olympic Games in London. The race was laid out from Windsor Castle to the Olympic stadium, and the finish line was moved to the royal box, resulting in this specific distance. This distance was subsequently adopted by the international athletics federation in 1921, making it the standard.
+
+Based on the provided context:
+
+*   [sport_marathon.pdf; chunk: 10] mentions the race was laid out from Windsor Castle to the Olympic stadium and measured 26 miles and 385 yards (42.195 km).
+*   [sport_marathon.pdf; chunk: 11] states that the international athletics federation adopted 42.195 kilometres as the official marathon distance in 1921.
+Retrieved source labels: ['data/current_affairs/sport_marathon.pdf', 'data/current_affairs/sport_marathon.pdf', 'data/current_affairs/sport_marathon.pdf', 'data/current_affairs/sport_marathon.pdf']
+====================================================================================================
+[cooking] How long does the bulk fermentation of sourdough take, and how do I know it is finished?
+Answer: Based on the provided context:
+
+The bulk fermentation of sourdough takes about **4 to 6 hours** at a dough temperature of 24 to 26 degrees Celsius [cooking_sourdough_bread.pdf chunk 20].
+
+Bulk fermentation is finished when the dough has grown by about **50 percent**, looks **domed**, and shows **bubbles on the surface and sides** [cooking_sourdough_bread.pdf chunk 21].
+Retrieved source labels: ['data/lifestyle/cooking_sourdough_bread.pdf', 'data/lifestyle/cooking_sourdough_bread.pdf', 'data/lifestyle/cooking_sourdough_bread.pdf', 'data/lifestyle/cooking_sourdough_bread.pdf']
+====================================================================================================
+[travel] How do I get from Kansai International Airport to Kyoto, and how long does it take?
+Answer: The easiest way to reach Kyoto from Kansai International Airport is the JR Haruka limited express train. It travels directly to Kyoto Station and takes about 75 minutes [file_name.pdf].
+Retrieved source labels: ['data/lifestyle/travel_kyoto_guide.pdf', 'data/lifestyle/travel_kyoto_guide.pdf', 'data/lifestyle/travel_kyoto_guide.pdf', 'data/lifestyle/travel_kyoto_guide.pdf']
+</pre>
 </div>
 </div>
 </div>
@@ -8496,7 +8743,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>   <span class="c1"># regular expressions, to find file names in the answers</span>
@@ -8505,18 +8752,18 @@ a.anchor-link {
     <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>   <span class="c1"># keep only the last part of the path</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cited_files</span><span class="p">(</span><span class="n">answer</span><span class="p">):</span>   <span class="c1"># the PDF file names the model cited, in order, without repeats</span>
-    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([\w\-]+\.pdf)"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)))</span>   <span class="c1"># find '&lt;name&gt;.pdf'; dict.fromkeys drops repeats (Qwen LangGraph lab)</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([\w\-]+\.pdf)"</span><span class="p">,</span> <span class="n">answer</span><span class="p">)))</span>   <span class="c1"># find every '&lt;name&gt;.pdf'; dict.fromkeys drops repeats and keeps the order</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a7ec804a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7ec804a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>   <span class="c1"># tables</span>
@@ -8537,6 +8784,208 @@ a.anchor-link {
 <span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>   <span class="c1"># list of dictionaries -&gt; table</span>
 <span class="n">summary</span>                        <span class="c1"># show the table</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div class="colab-df-container" id="df-340b7a36-1ee3-4bbd-bf07-e937fa3c8d2b">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>subject</th>
+<th>expected source</th>
+<th>top retrieved file</th>
+<th>retrieved correct</th>
+<th>cited file(s)</th>
+<th>cited correct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>politics</td>
+<td>politics_us_congress.pdf</td>
+<td>politics_us_congress.pdf</td>
+<td>True</td>
+<td>(none)</td>
+<td>False</td>
+</tr>
+<tr>
+<th>1</th>
+<td>sport</td>
+<td>sport_marathon.pdf</td>
+<td>sport_marathon.pdf</td>
+<td>True</td>
+<td>sport_marathon.pdf</td>
+<td>True</td>
+</tr>
+<tr>
+<th>2</th>
+<td>cooking</td>
+<td>cooking_sourdough_bread.pdf</td>
+<td>cooking_sourdough_bread.pdf</td>
+<td>True</td>
+<td>cooking_sourdough_bread.pdf</td>
+<td>True</td>
+</tr>
+<tr>
+<th>3</th>
+<td>travel</td>
+<td>travel_kyoto_guide.pdf</td>
+<td>travel_kyoto_guide.pdf</td>
+<td>True</td>
+<td>file_name.pdf</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="colab-df-buttons">
+<div class="colab-df-container">
+<button class="colab-df-convert" onclick="convertToInteractive('df-340b7a36-1ee3-4bbd-bf07-e937fa3c8d2b')" style="display:none;" title="Convert this dataframe to an interactive table.">
+<svg height="24px" viewbox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+<path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"></path>
+</svg>
+</button>
+<style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+<script>
+      const buttonEl =
+        document.querySelector('#df-340b7a36-1ee3-4bbd-bf07-e937fa3c8d2b button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-340b7a36-1ee3-4bbd-bf07-e937fa3c8d2b');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+</div>
+<div id="id_8f144cd2-a418-43e6-b55e-ed624e413ea2">
+<style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+<button class="colab-df-generate" onclick="generateWithVariable('summary')" style="display:none;" title="Generate code using this dataframe.">
+<svg height="24px" viewbox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"></path>
+</svg>
+</button>
+<script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_8f144cd2-a418-43e6-b55e-ed624e413ea2 button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('summary');
+      }
+      })();
+    </script>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
